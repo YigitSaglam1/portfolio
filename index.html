@@ -53,6 +53,8 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 .where{margin:14px 0 0;color:var(--soft);font-size:15px}
 .frame{position:relative;min-height:320px;height:100%;background:#05070c;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
 .frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame.photo{background:#2a2f38}
+.frame.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 .frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#dfe6f5;font-size:13.5px}
 .hero figure{margin:0}
 .sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:22px}
@@ -169,17 +171,17 @@ dialog img{max-width:100%;max-height:88vh}
 dialog form{position:absolute;top:8px;right:8px}
 dialog form button{min-width:44px;min-height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:22px;cursor:pointer}
 @media (max-width:980px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:860px){.hero,.res,.contact,.pc-head{grid-template-columns:minmax(0,1fr)}.hero .frame{min-height:240px;height:auto;aspect-ratio:16/10}.cover{border-right:0;border-bottom:1px solid var(--edge)}.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tiles a:nth-child(3){display:none}}
+@media (max-width:860px){.hero,.res,.contact,.pc-head{grid-template-columns:minmax(0,1fr)}.hero .frame{min-height:240px;height:auto;aspect-ratio:16/10}.hero .frame.photo{aspect-ratio:1/1}.cover{border-right:0;border-bottom:1px solid var(--edge)}.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tiles a:nth-child(3){display:none}}
 @media (max-width:640px){.brand{font-size:0;gap:0}.brand::after{content:"AYS";font-size:19px;margin-left:12px}.navl a{padding:8px 9px}.hls,.more,.tl,.skills,.areas,.tiles{grid-template-columns:minmax(0,1fr)}.tiles a:nth-child(3){display:block}.row{grid-template-columns:minmax(0,1fr)}.bar-r{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.4em}.det{width:100%;justify-content:center}}
 #ruler{display:none}
 @media (min-width:1100px){
 body{position:relative}
-#ruler{display:block;position:absolute;top:0;bottom:0;right:0;width:46px;z-index:5;pointer-events:none;border-left:1px solid var(--edge);background-color:color-mix(in srgb,var(--paper) 82%,transparent);
+#ruler{display:block;position:absolute;top:0;bottom:0;right:0;width:46px;z-index:5;overflow:hidden;pointer-events:none;border-left:1px solid var(--edge);background-color:color-mix(in srgb,var(--paper) 82%,transparent);
 background-image:repeating-linear-gradient(to bottom,var(--ink) 0 1px,transparent 1px 100px),repeating-linear-gradient(to bottom,var(--soft) 0 1px,transparent 1px 50px),repeating-linear-gradient(to bottom,var(--soft) 0 1px,transparent 1px 10px);
 background-size:24px 100%,15px 100%,8px 100%;background-position:right top;background-repeat:no-repeat}
 #ruler span{position:absolute;right:27px;transform:translateY(-50%);font:500 10.5px "IBM Plex Mono",monospace;color:var(--soft)}
 #ruler span:first-child{transform:none;top:72px!important;color:var(--mark)}
-#pin{display:flex;position:fixed;right:0;top:50%;z-index:6;pointer-events:none;align-items:center;transform:translateY(-50%)}
+#pin{display:flex;position:fixed;right:0;top:0;z-index:11;pointer-events:none;align-items:center;will-change:transform}
 #pin b{font:500 11px "IBM Plex Mono",monospace;color:#fff;background:var(--mark);padding:2px 6px;border-radius:4px;margin-right:4px;white-space:nowrap}
 #pin i{width:0;height:0;border:7px solid transparent;border-right:10px solid var(--mark)}
 #pin::after{content:"";position:absolute;right:0;width:46px;top:50%;height:2px;background:var(--mark);transform:translateY(-50%)}
@@ -347,8 +349,7 @@ const home=ps=>{const by=id=>ps.find(p=>p.id===id);
   <p class="pitch">${T('I have always wanted to know how things work, and then build them myself. Machines and games come from the same curiosity for me. I trained as a mechatronics engineer and hold an M.Sc. in Electrical and Electronics Engineering. I learn new fields quickly, build systems that hold up, finish what I start and work easily with people from other disciplines. My favourite moment in any project is the first time it runs.','Bir şeyin nasıl çalıştığını anlamak, sonra da kendim kurmak hep ilgimi çekti; makineler de oyunlar da bu meraktan geliyor. Mekatronik mühendisiyim, Elektrik-Elektronik Mühendisliğinde yüksek lisans yaptım. Yeni bir alanı hızlı öğrenirim, sağlam duran sistemler kurarım, başladığımı bitiririm ve farklı disiplinlerden insanlarla rahat çalışırım. Bir projede en sevdiğim an, ilk kez çalıştığı an.')}</p>
   <p class="where">${T('Based in Ankara. Open to remote work and relocation.','Ankara\'da yaşıyorum. Uzaktan çalışmaya ve taşınmaya açığım.')}</p>
   <div class="cta"><a class="btn solid" href="#projects">${T('See my projects','Projelerimi gör')} →</a><a class="btn" href="mailto:${MAIL}">${T('Email me','E-posta gönder')}</a><a class="btn" href="#cv">CV</a></div></div>
- <figure class="frame"><video src="${A}periapsis.mp4#t=6" poster="${A}peri_8_5.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${T('Black hole rendered in my own C++ engine','Kendi C++ motorumda render edilen kara delik')}"></video>
- <figcaption>${T('Real-time black hole in my own C++ engine','Kendi C++ motorumda gerçek zamanlı kara delik')}</figcaption></figure>
+ <figure class="frame photo"><img src="${A}profile.jpg" alt="${T('Portrait of Abdullah Yiğit Sağlam','Abdullah Yiğit Sağlam portresi')}"></figure>
 </section>
 <section class="sheet"><div class="sec-h"><h2>${T('What I work on','Neler yapıyorum')}</h2></div>
  <div class="areas">${AREAS().map(([h,d,ids])=>`<a class="area" href="#projects/${ids[0]}"><h3>${h}</h3><p>${d}</p><span>${ids.map(i=>by(i).name).join(' · ')} →</span></a>`).join('')}</div></section>
@@ -415,10 +416,14 @@ document.getElementById('main').addEventListener('click',e=>{
  const f=e.target.closest('[data-f]');if(f){flt=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));document.querySelectorAll('.pcard').forEach(c=>c.hidden=flt!=='all'&&c.dataset.cat!==flt);return}
  const z=e.target.closest('[data-zoom]');if(z){const dl=document.getElementById('zoom'),im=dl.querySelector('img');im.src=z.dataset.zoom;im.alt=z.getAttribute('aria-label')||'';if(dl.showModal)dl.showModal();else window.open(z.dataset.zoom)}});
 document.getElementById('zoom').addEventListener('click',e=>{if(e.target.id==='zoom')e.target.close()});
-addEventListener('hashchange',()=>render());
+addEventListener('hashchange',()=>{render();requestAnimationFrame(()=>{marks();pos()})});
 const ru=document.getElementById('ruler'),pinb=document.querySelector('#pin b');let rh=0;
-const marks=()=>{const h=document.body.scrollHeight;if(h===rh)return;rh=h;let o='<span>cm</span>';for(let y=100;y<h;y+=100)o+=`<span style="top:${y}px">${y/100}</span>`;ru.innerHTML=o};
-let tk=0;const pos=()=>{tk=0;pinb.textContent=((scrollY+innerHeight/2)/100).toFixed(1)+' cm'};
+const docH=()=>Math.ceil(document.getElementById('foot').getBoundingClientRect().bottom+scrollY);
+const marks=()=>{const h=docH();if(h===rh)return;rh=h;let o='<span>cm</span>';for(let y=100;y<h;y+=100)o+=`<span style="top:${y}px">${y/100}</span>`;ru.innerHTML=o};
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,pin=document.getElementById('pin');
+let tk=0;const pos=()=>{tk=0;const vh=innerHeight,max=Math.max(0,document.documentElement.scrollHeight-vh),y=Math.min(Math.max(scrollY,0),max);
+ let f=.5;if(max<=0)f=0;else{const z=Math.min(vh*.6,max/2);if(y<z)f=.5*ease(y/z);else if(max-y<z)f=1-.5*ease((max-y)/z)}
+ const at=f*vh,h=pin.offsetHeight||22;pin.style.transform=`translateY(${Math.min(Math.max(at-h/2,0),vh-h)}px)`;pinb.textContent=((y+at)/100).toFixed(1)+' cm'};
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(pos)},{passive:true});
 if(window.ResizeObserver)new ResizeObserver(()=>{marks();pos()}).observe(document.body);else addEventListener('resize',()=>{marks();pos()});
 render();marks();pos();
