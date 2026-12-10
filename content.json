@@ -1,0 +1,1937 @@
+{
+ "home": {
+  "role": {
+   "en": "Engineer and developer for games, simulation and embedded systems",
+   "tr": "Oyun, simülasyon ve gömülü sistemler için mühendis ve geliştirici"
+  },
+  "pitch": {
+   "en": "I have always wanted to know how things work, and then build them myself. Machines and games come from the same curiosity for me. I trained as a mechatronics engineer and hold an M.Sc. in Electrical and Electronics Engineering. I learn new fields quickly, build systems that hold up, finish what I start and work easily with people from other disciplines. My favourite moment in any project is the first time it runs.",
+   "tr": "Bir şeyin nasıl çalıştığını anlamak, sonra da kendim kurmak hep ilgimi çekti; makineler de oyunlar da bu meraktan geliyor. Mekatronik mühendisiyim, Elektrik-Elektronik Mühendisliğinde yüksek lisans yaptım. Yeni bir alanı hızlı öğrenirim, sağlam duran sistemler kurarım, başladığımı bitiririm ve farklı disiplinlerden insanlarla rahat çalışırım. Bir projede en sevdiğim an, ilk kez çalıştığı an."
+  },
+  "location": {
+   "en": "Based in Ankara. Open to remote work and relocation.",
+   "tr": "Ankara'da yaşıyorum. Uzaktan çalışmaya ve taşınmaya açığım."
+  },
+  "photo": "assets/profile.jpg",
+  "areas": [
+   {
+    "title": {
+     "en": "Game development",
+     "tr": "Oyun geliştirme"
+    },
+    "text": {
+     "en": "Gameplay systems, architecture, multiplayer and tooling.",
+     "tr": "Oynanış sistemleri, mimari, çok oyunculu yapı ve araçlar."
+    },
+    "projects": [
+     "magicduel",
+     "pawduo"
+    ]
+   },
+   {
+    "title": {
+     "en": "Graphics and simulation",
+     "tr": "Grafik ve simülasyon"
+    },
+    "text": {
+     "en": "Shaders, real-time rendering and physics simulation.",
+     "tr": "Shader, gerçek zamanlı render ve fizik simülasyonu."
+    },
+    "projects": [
+     "periapsis",
+     "skies"
+    ]
+   },
+   {
+    "title": {
+     "en": "Embedded and hardware",
+     "tr": "Gömülü ve donanım"
+    },
+    "text": {
+     "en": "Circuits, sensors, PID control, CAD and test automation.",
+     "tr": "Devre, sensör, PID kontrol, CAD ve test otomasyonu."
+    },
+    "projects": [
+     "forklift",
+     "labview"
+    ]
+   },
+   {
+    "title": {
+     "en": "Signals and research",
+     "tr": "Sinyal ve araştırma"
+    },
+    "text": {
+     "en": "Signal processing, machine learning and experiment design.",
+     "tr": "Sinyal işleme, makine öğrenmesi ve deney tasarımı."
+    },
+    "projects": [
+     "bci"
+    ]
+   }
+  ],
+  "featured": [
+   "periapsis",
+   "bci",
+   "magicduel"
+  ]
+ },
+ "contact": {
+  "email": "yigitsaglameee@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/abdullah-yigit-saglam/",
+  "github": "https://github.com/YigitSaglam1",
+  "text": {
+   "en": "Game development, simulation, embedded or R&D roles, in Ankara, remote or with relocation.",
+   "tr": "Oyun geliştirme, simülasyon, gömülü sistemler ya da Ar-Ge rolleri; Ankara'da, uzaktan ya da taşınarak."
+  }
+ },
+ "projects": [
+  {
+   "id": "periapsis",
+   "hidden": false,
+   "cat": "games",
+   "name": {
+    "en": "Periapsis",
+    "tr": "Periapsis"
+   },
+   "kicker": {
+    "en": "Game engine · C++",
+    "tr": "Oyun motoru · C++"
+   },
+   "cover": [
+    "assets/peri_8_5.jpg"
+   ],
+   "coverStyle": "",
+   "summary": {
+    "en": "A C++ game engine I wrote from scratch, with a small space-station survival game and a real-time black hole running inside it.",
+    "tr": "Sıfırdan yazdığım bir C++ oyun motoru; içinde küçük bir uzay istasyonu hayatta kalma oyunu ve gerçek zamanlı bir kara delik çalışıyor."
+   },
+   "tags": [
+    "C++20",
+    "OpenGL",
+    "GLSL",
+    "SDL3"
+   ],
+   "key": {
+    "value": "249",
+    "label": {
+     "en": "commits, solo",
+     "tr": "commit, tek kişi"
+    }
+   },
+   "lead": {
+    "en": "I built Periapsis to find out whether I could write my own engine and make a small game in it. The black hole is there to put the shaders and the renderer under real load.",
+    "tr": "Periapsis'i kendi motorumu yazıp içinde küçük bir oyun kurgulayabildiğimi görmek için yaptım. Kara delik, shader ve render katmanını gerçek yük altında sınamak için orada."
+   },
+   "works": {
+    "en": "",
+    "tr": ""
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Role",
+      "tr": "Rol"
+     },
+     "value": {
+      "en": "Solo developer",
+      "tr": "Tek geliştirici"
+     }
+    },
+    {
+     "label": {
+      "en": "Period",
+      "tr": "Dönem"
+     },
+     "value": {
+      "en": "Aug 2026",
+      "tr": "Ağu 2026"
+     }
+    },
+    {
+     "label": {
+      "en": "Status",
+      "tr": "Durum"
+     },
+     "value": {
+      "en": "Engine test bed, vertical slice",
+      "tr": "Motor deneme alanı, vertical slice"
+     }
+    },
+    {
+     "label": {
+      "en": "Stack",
+      "tr": "Teknoloji"
+     },
+     "value": {
+      "en": "C++20 · SDL3 · OpenGL 3.3 · GLSL · CMake",
+      "tr": "C++20 · SDL3 · OpenGL 3.3 · GLSL · CMake"
+     }
+    }
+   ],
+   "numbers": [
+    {
+     "value": "0",
+     "label": {
+      "en": "warnings at -Wall -Wextra -Wpedantic",
+      "tr": "uyarı (-Wall -Wextra -Wpedantic)"
+     }
+    },
+    {
+     "value": "~8",
+     "label": {
+      "en": "coupled station simulations",
+      "tr": "birbirine bağlı simülasyon"
+     }
+    },
+    {
+     "value": "48 kHz",
+     "label": {
+      "en": "audio synthesised at runtime",
+      "tr": "çalışma anında sentezlenen ses"
+     }
+    },
+    {
+     "value": "1 seed",
+     "label": {
+      "en": "reproduces any run",
+      "tr": "her oyunu yeniden üretir"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "title": {
+      "en": "Physically based lensing",
+      "tr": "Fiziksel olarak doğru merceklenme"
+     },
+     "text": {
+      "en": "Light bending in the Schwarzschild metric is integrated numerically once on the CPU and stored in a lookup texture; per pixel, the shader only reads it.",
+      "tr": "Schwarzschild metriğinde ışığın sapması CPU'da bir kez sayısal olarak hesaplanıp bir arama dokusuna yazılıyor; shader piksel başına yalnızca okuyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Relativistic accretion disk",
+      "tr": "Göreli yığılma diski"
+     },
+     "text": {
+      "en": "Blackbody colour, Doppler shift, gravitational redshift and beaming; the station's orbital speed adds aberration.",
+      "tr": "Kara cisim rengi, Doppler kayması, kütleçekimsel kızıla kayma ve ışınlama; istasyonun yörünge hızı aberasyon ekliyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Coupled station systems",
+      "tr": "Birbirine bağlı istasyon sistemleri"
+     },
+     "text": {
+      "en": "Power, cooling, a two-zone gas model and life support affect each other. The simulation is the single authority; render and audio only read.",
+      "tr": "Güç, soğutma, iki bölmeli gaz modeli ve yaşam desteği birbirini etkiliyor. Simülasyon tek otorite; render ve ses yalnızca okuyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Nothing off the shelf",
+      "tr": "Hazır bileşen yok"
+     },
+     "text": {
+      "en": "Synthesised audio with occlusion between rooms, an OBJ loader, a bitmap-font HUD and a seeded scenario director.",
+      "tr": "Bölmeler arası oklüzyonlu sentez ses, OBJ yükleyici, bitmap font HUD ve seed'li senaryo yönetmeni."
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/peri_6_5.jpg",
+     "caption": {
+      "en": "Disk light bending around the shadow",
+      "tr": "Disk ışığı gölgenin etrafında bükülüyor"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/peri_9_5.jpg",
+     "caption": {
+      "en": "Lensed star field",
+      "tr": "Merceklenen yıldız alanı"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/peri_window.jpg",
+     "caption": {
+      "en": "Observation window inside the station",
+      "tr": "İstasyon içinden gözlem penceresi"
+     },
+     "style": ""
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "bci",
+   "hidden": false,
+   "cat": "eng",
+   "name": {
+    "en": "Game-driven brain–computer interface",
+    "tr": "Oyun destekli beyin-bilgisayar arayüzü"
+   },
+   "kicker": {
+    "en": "M.Sc. thesis · EEG · deep learning",
+    "tr": "Yüksek lisans tezi · EEG · derin öğrenme"
+   },
+   "cover": [
+    "assets/bci_lab.jpg"
+   ],
+   "coverStyle": "",
+   "summary": {
+    "en": "My M.Sc. thesis: a runner game you play with brain signals. 16-channel EEG recorded during play, commands classified with an LSTM.",
+    "tr": "Yüksek lisans tezim: beyin sinyalleriyle oynanan bir koşu oyunu. Oyun sırasında 16 kanal EEG kaydı, komutlar LSTM ile sınıflandırıldı."
+   },
+   "tags": [
+    "Unity",
+    "OpenBCI",
+    "MATLAB",
+    "LSTM"
+   ],
+   "key": {
+    "value": "87.8%",
+    "label": {
+     "en": "accuracy",
+     "tr": "doğruluk"
+    }
+   },
+   "lead": {
+    "en": "Rehabilitation tasks are repetitive and people lose motivation. I built a three-lane runner in Unity whose four moves are the four BCI commands, recorded EEG while participants played, and classified the commands with an LSTM.",
+    "tr": "Rehabilitasyon görevleri tekrarlı ve motivasyon düşüyor. Unity'de dört hareketi dört BCI komutu olan üç şeritli bir koşu oyunu yaptım, katılımcılar oynarken EEG kaydettim ve komutları LSTM ile sınıflandırdım."
+   },
+   "works": {
+    "en": "",
+    "tr": ""
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Role",
+      "tr": "Rol"
+     },
+     "value": {
+      "en": "Sole author: design, software, experiments, analysis",
+      "tr": "Tek yazar: tasarım, yazılım, deney, analiz"
+     }
+    },
+    {
+     "label": {
+      "en": "Period",
+      "tr": "Dönem"
+     },
+     "value": {
+      "en": "2024 – 2026",
+      "tr": "2024 – 2026"
+     }
+    },
+    {
+     "label": {
+      "en": "Status",
+      "tr": "Durum"
+     },
+     "value": {
+      "en": "Thesis defended, June 2026",
+      "tr": "Tez savunuldu, Haziran 2026"
+     }
+    },
+    {
+     "label": {
+      "en": "Stack",
+      "tr": "Teknoloji"
+     },
+     "value": {
+      "en": "Unity · C# · OpenBCI · MATLAB",
+      "tr": "Unity · C# · OpenBCI · MATLAB"
+     }
+    }
+   ],
+   "numbers": [
+    {
+     "value": "87.81%",
+     "label": {
+      "en": "subject-wise accuracy",
+      "tr": "katılımcı bazında doğruluk"
+     }
+    },
+    {
+     "value": "87.01%",
+     "label": {
+      "en": "macro F1-score",
+      "tr": "makro F1-skoru"
+     }
+    },
+    {
+     "value": "16 ch",
+     "label": {
+      "en": "EEG at 125 Hz",
+      "tr": "EEG, 125 Hz"
+     }
+    },
+    {
+     "value": "4.40 / 5",
+     "label": {
+      "en": "engagement (fatigue 0.20)",
+      "tr": "katılım (yorgunluk 0,20)"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "title": {
+      "en": "The game is the experiment",
+      "tr": "Deneyin kendisi olan oyun"
+     },
+     "text": {
+      "en": "Jump, slide and two lane changes. 30 s trials, 5 s rest, five iterations; every move is stored as a label next to the EEG.",
+      "tr": "Zıplama, kayma ve iki şerit değiştirme. 30 sn deneme, 5 sn dinlenme, beş tekrar; her hareket EEG'nin yanına etiket olarak yazılıyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Signal pipeline",
+      "tr": "Sinyal hattı"
+     },
+     "text": {
+      "en": "50 Hz notch, 8–30 Hz band-pass, 0.2 s windows with 85% overlap, idle windows removed, sequences into an LSTM.",
+      "tr": "50 Hz çentik, 8–30 Hz bant geçiren filtre, %85 örtüşmeli 0,2 sn pencereler, boşta pencereler çıkarıldı, diziler LSTM'e."
+     }
+    },
+    {
+     "title": {
+      "en": "Honest evaluation",
+      "tr": "Dürüst değerlendirme"
+     },
+     "text": {
+      "en": "Five healthy participants, 5-fold cross-validation, subject-wise and pooled results reported separately. A feasibility study, not a clinical trial.",
+      "tr": "Beş sağlıklı katılımcı, 5 katlı çapraz doğrulama, katılımcı bazlı ve havuzlanmış sonuçlar ayrı. Klinik değil, uygulanabilirlik çalışması."
+     }
+    },
+    {
+     "title": {
+      "en": "More experiment software",
+      "tr": "Diğer deney yazılımları"
+     },
+     "text": {
+      "en": "An SSVEP stimulus app with configurable frequencies, timing and event logs, and a shape-matching EEG game prototype.",
+      "tr": "Frekans, süre ve olay günlüğü ayarlanabilen bir SSVEP uyaran uygulaması ve şekil eşleştirmeli bir EEG oyun prototipi."
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/eeg_setup.jpg",
+     "caption": {
+      "en": "SSVEP app: frequency and timing setup",
+      "tr": "SSVEP uygulaması: frekans ve süre kurulumu"
+     },
+     "style": "fit"
+    },
+    {
+     "src": "assets/eeg_stim.jpg",
+     "caption": {
+      "en": "SSVEP stimulus screen",
+      "tr": "SSVEP uyaran ekranı"
+     },
+     "style": "fit"
+    },
+    {
+     "src": "assets/ss_fit.jpg",
+     "caption": {
+      "en": "Shape-matching EEG game prototype",
+      "tr": "Şekil eşleştirmeli EEG oyun prototipi"
+     },
+     "style": ""
+    }
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "Paper (DOI)",
+      "tr": "Bildiri (DOI)"
+     },
+     "url": "https://doi.org/10.1117/12.3096307"
+    },
+    {
+     "label": {
+      "en": "Experiment app on GitHub",
+      "tr": "Deney uygulaması (GitHub)"
+     },
+     "url": "https://github.com/YigitSaglam1/Experiment_GUI"
+    }
+   ]
+  },
+  {
+   "id": "magicduel",
+   "hidden": false,
+   "cat": "games",
+   "name": {
+    "en": "MagicDuel",
+    "tr": "MagicDuel"
+   },
+   "kicker": {
+    "en": "Multiplayer · netcode · game systems",
+    "tr": "Çok oyunculu · netcode · oyun sistemleri"
+   },
+   "cover": [
+    "assets/md_gravity.jpg"
+   ],
+   "coverStyle": "",
+   "summary": {
+    "en": "First-person 1v1 and 3v3 spell duels with server-authoritative multiplayer. A solo greybox prototype.",
+    "tr": "Sunucu-otoriter çok oyunculu, birinci şahıs 1v1 ve 3v3 büyü düelloları. Tek başıma geliştirdiğim greybox prototip."
+   },
+   "tags": [
+    "Unity 6",
+    "C#",
+    "Photon Fusion 2"
+   ],
+   "key": {
+    "value": "600+",
+    "label": {
+     "en": "automated tests",
+     "tr": "otomatik test"
+    }
+   },
+   "lead": {
+    "en": "I built a deterministic single-player core first and put server-authoritative netcode on top of it.",
+    "tr": "Önce deterministik tek oyunculu çekirdeği kurdum, sunucu-otoriter netcode'u onun üstüne koydum."
+   },
+   "works": {
+    "en": "**Working today:** multiplayer lobby, dedicated-server framework, 1v1 and 3v3 duels, all spells, movement and server sync.",
+    "tr": "**Şu an çalışanlar:** çok oyunculu lobi, dedicated server altyapısı, 1v1 ve 3v3 düellolar, tüm büyüler, hareket ve sunucu senkronu."
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Role",
+      "tr": "Rol"
+     },
+     "value": {
+      "en": "Solo developer",
+      "tr": "Tek geliştirici"
+     }
+    },
+    {
+     "label": {
+      "en": "Period",
+      "tr": "Dönem"
+     },
+     "value": {
+      "en": "Nov 2026 – now",
+      "tr": "Kas 2026 – sürüyor"
+     }
+    },
+    {
+     "label": {
+      "en": "Status",
+      "tr": "Durum"
+     },
+     "value": {
+      "en": "Greybox prototype",
+      "tr": "Greybox prototip"
+     }
+    },
+    {
+     "label": {
+      "en": "Stack",
+      "tr": "Teknoloji"
+     },
+     "value": {
+      "en": "Unity 6 · C# · Photon Fusion 2",
+      "tr": "Unity 6 · C# · Photon Fusion 2"
+     }
+    }
+   ],
+   "numbers": [
+    {
+     "value": "50 Hz",
+     "label": {
+      "en": "fixed simulation step",
+      "tr": "sabit simülasyon adımı"
+     }
+    },
+    {
+     "value": "11",
+     "label": {
+      "en": "spells",
+      "tr": "büyü"
+     }
+    },
+    {
+     "value": "200 ms",
+     "label": {
+      "en": "lag compensation window",
+      "tr": "gecikme telafisi penceresi"
+     }
+    },
+    {
+     "value": "1v1 · 3v3",
+     "label": {
+      "en": "match modes",
+      "tr": "maç modu"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "title": {
+      "en": "Fixed step without drift",
+      "tr": "Kaymayan sabit adım"
+     },
+     "text": {
+      "en": "Time comes from an integer tick counter, catch-up is bounded so a slow frame never spirals, and rendering interpolates between steps.",
+      "tr": "Zaman tamsayı tick sayacından geliyor; yetişme sınırlı, yavaş kare sarmala girmiyor; render adımlar arasında enterpole ediliyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Server authority",
+      "tr": "Sunucu otoritesi"
+     },
+     "text": {
+      "en": "Client prediction, lag compensation, line-of-sight fog of war, dedicated-server mode and a lobby.",
+      "tr": "İstemci tahmini, gecikme telafisi, görüşe dayalı sis, dedicated server modu ve lobi."
+     }
+    },
+    {
+     "title": {
+      "en": "Rules as data",
+      "tr": "Veri olarak kurallar"
+     },
+     "text": {
+      "en": "Every number lives in JSON; a validator refuses to start a duel on a broken config.",
+      "tr": "Bütün sayılar JSON'da; doğrulayıcı hatalı yapılandırmada düelloyu başlatmıyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Bots through the player's door",
+      "tr": "Oyuncuyla aynı kapıdan botlar"
+     },
+     "text": {
+      "en": "Bots use the same command API as players, with perception delay and no vision through walls. Every round leaves CSV telemetry.",
+      "tr": "Botlar oyuncuyla aynı komut API'sini kullanıyor; algı gecikmesi var, duvar arkasını görmüyorlar. Her raunt CSV telemetri bırakıyor."
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/md_meteor.jpg",
+     "caption": {
+      "en": "Meteor at full charge",
+      "tr": "Meteor, tam güç"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/md_barrier.jpg",
+     "caption": {
+      "en": "Rune barrier breaking",
+      "tr": "Rünlü bariyerin kırılması"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/md_prism.jpg",
+     "caption": {
+      "en": "Prism merge",
+      "tr": "Prizma, birleşme anı"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/md_pulse.jpg",
+     "caption": {
+      "en": "Pulse wave",
+      "tr": "Darbe dalgası"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/md_swarm.jpg",
+     "caption": {
+      "en": "Swarm before launch",
+      "tr": "Sürü, fırlatmadan önce"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/md_forest.jpg",
+     "caption": {
+      "en": "Forest arena",
+      "tr": "Orman arenası"
+     },
+     "style": ""
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "labview",
+   "hidden": false,
+   "cat": "eng",
+   "name": {
+    "en": "Automated motor test bench",
+    "tr": "Otomatik motor test tezgâhı"
+   },
+   "kicker": {
+    "en": "Test automation · LabVIEW",
+    "tr": "Test otomasyonu · LabVIEW"
+   },
+   "cover": [
+    "assets/lv_01.jpg"
+   ],
+   "coverStyle": "white",
+   "summary": {
+    "en": "A LabVIEW test executive for an electric motor: staged speed tests, a separate safety layer, fault injection and data logging.",
+    "tr": "Bir elektrik motoru için LabVIEW test yürütücüsü: kademeli hız testleri, ayrı güvenlik katmanı, hata enjeksiyonu ve veri kaydı."
+   },
+   "tags": [
+    "LabVIEW",
+    "NI-DAQmx",
+    "Modbus TCP",
+    "Python"
+   ],
+   "key": {
+    "value": "9 / 9",
+    "label": {
+     "en": "scenarios passed",
+     "tr": "senaryo geçti"
+    }
+   },
+   "lead": {
+    "en": "A staged sequence at 1000, 2000 and 3000 RPM with three interchangeable measurement sources, safety interlocks and TDMS logging.",
+    "tr": "1000, 2000 ve 3000 RPM kademeli test; üç değiştirilebilir ölçüm kaynağı, güvenlik kilitleri ve TDMS kaydı."
+   },
+   "works": {
+    "en": "",
+    "tr": ""
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Role",
+      "tr": "Rol"
+     },
+     "value": {
+      "en": "Solo developer",
+      "tr": "Tek geliştirici"
+     }
+    },
+    {
+     "label": {
+      "en": "Period",
+      "tr": "Dönem"
+     },
+     "value": {
+      "en": "Aug 2026",
+      "tr": "Ağu 2026"
+     }
+    },
+    {
+     "label": {
+      "en": "Status",
+      "tr": "Durum"
+     },
+     "value": {
+      "en": "Complete, simulated NI hardware",
+      "tr": "Tamamlandı, simüle NI donanımı"
+     }
+    },
+    {
+     "label": {
+      "en": "Stack",
+      "tr": "Teknoloji"
+     },
+     "value": {
+      "en": "LabVIEW · NI-DAQmx · Modbus TCP · TDMS",
+      "tr": "LabVIEW · NI-DAQmx · Modbus TCP · TDMS"
+     }
+    }
+   ],
+   "numbers": [
+    {
+     "value": "3",
+     "label": {
+      "en": "measurement sources",
+      "tr": "ölçüm kaynağı"
+     }
+    },
+    {
+     "value": "5",
+     "label": {
+      "en": "logged channels",
+      "tr": "kayıtlı kanal"
+     }
+    },
+    {
+     "value": "4",
+     "label": {
+      "en": "injectable faults",
+      "tr": "enjekte edilebilir arıza"
+     }
+    },
+    {
+     "value": "3",
+     "label": {
+      "en": "speed stages",
+      "tr": "hız kademesi"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "title": {
+      "en": "State-machine executive",
+      "tr": "Durum makinesi yürütücü"
+     },
+     "text": {
+      "en": "Idle, three speed stages, complete, fault and shutdown, with settling windows so delayed feedback causes no false failures.",
+      "tr": "Bekleme, üç hız kademesi, tamamlanma, arıza ve kapanma; gecikmeli geri besleme sahte hata üretmesin diye yerleşme pencereleri."
+     }
+    },
+    {
+     "title": {
+      "en": "Source-independent measurement",
+      "tr": "Kaynaktan bağımsız ölçüm"
+     },
+     "text": {
+      "en": "A software simulator, DAQmx on simulated NI hardware and a Python Modbus TCP drive all produce the same data type.",
+      "tr": "Yazılım simülatörü, simüle NI donanımında DAQmx ve Python Modbus TCP sürücü aynı veri tipini üretiyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Acceptance apart from safety",
+      "tr": "Kabul ile güvenlik ayrı"
+     },
+     "text": {
+      "en": "Acceptance limits fail the test; safety trips stop it and command zero. Communication loss forces a fault.",
+      "tr": "Kabul limitleri testi başarısız sayıyor; güvenlik ihlalleri durdurup sıfır komut veriyor. Haberleşme kaybı arızaya zorluyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Fault injection",
+      "tr": "Hata enjeksiyonu"
+     },
+     "text": {
+      "en": "Overcurrent, overtemperature, vibration and speed-sensor failure, each documented with captures.",
+      "tr": "Aşırı akım, aşırı sıcaklık, titreşim ve hız sensörü arızası; her biri ekran görüntüleriyle belgelendi."
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/lv_03.jpg",
+     "caption": {
+      "en": "Injected fault, TEST FAILED",
+      "tr": "Enjekte arıza, TEST FAILED"
+     },
+     "style": "white"
+    },
+    {
+     "src": "assets/lv_04.jpg",
+     "caption": {
+      "en": "Main block diagram",
+      "tr": "Ana blok diyagramı"
+     },
+     "style": "white"
+    }
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "GitHub",
+      "tr": "GitHub"
+     },
+     "url": "https://github.com/YigitSaglam1/LabVIEW-Motor-Test-Bench"
+    }
+   ]
+  },
+  {
+   "id": "pawduo",
+   "hidden": false,
+   "cat": "games",
+   "name": {
+    "en": "PawDuo",
+    "tr": "PawDuo"
+   },
+   "kicker": {
+    "en": "Mobile puzzle · content pipeline",
+    "tr": "Mobil bulmaca · içerik hattı"
+   },
+   "cover": [
+    "assets/pd_home.jpg",
+    "assets/pd_board.jpg",
+    "assets/pd_league.jpg"
+   ],
+   "coverStyle": "trio",
+   "summary": {
+    "en": "An animal-themed mobile logic puzzle with 1,000 levels from a tested, deterministic level generator. Version 1 is complete.",
+    "tr": "1.000 seviyesi test edilmiş, deterministik bir üreticiden gelen hayvan temalı mobil mantık bulmacası. V1 tamam."
+   },
+   "tags": [
+    "Unity 6",
+    "C#",
+    ".NET",
+    "NUnit",
+    "Python"
+   ],
+   "key": {
+    "value": "1,000",
+    "label": {
+     "en": "levels",
+     "tr": "seviye"
+    }
+   },
+   "lead": {
+    "en": "A Binairo-style puzzle backed by a content pipeline that is deterministic, tested and cross-checked. I am currently talking to publishing studios.",
+    "tr": "Deterministik, test edilmiş ve çapraz doğrulanmış bir içerik hattına dayanan Binairo tarzı bulmaca. Şu an yayıncı stüdyolarla görüşüyorum."
+   },
+   "works": {
+    "en": "",
+    "tr": ""
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Role",
+      "tr": "Rol"
+     },
+     "value": {
+      "en": "Solo developer",
+      "tr": "Tek geliştirici"
+     }
+    },
+    {
+     "label": {
+      "en": "Period",
+      "tr": "Dönem"
+     },
+     "value": {
+      "en": "Nov 2026",
+      "tr": "Kas 2026"
+     }
+    },
+    {
+     "label": {
+      "en": "Status",
+      "tr": "Durum"
+     },
+     "value": {
+      "en": "V1 complete, pitching to publishers",
+      "tr": "V1 tamam, yayıncılarla görüşülüyor"
+     }
+    },
+    {
+     "label": {
+      "en": "Stack",
+      "tr": "Teknoloji"
+     },
+     "value": {
+      "en": "Unity 6 · C# · .NET CLI · NUnit · Python",
+      "tr": "Unity 6 · C# · .NET CLI · NUnit · Python"
+     }
+    }
+   ],
+   "numbers": [
+    {
+     "value": "~437",
+     "label": {
+      "en": "automated tests",
+      "tr": "otomatik test"
+     }
+    },
+    {
+     "value": "19",
+     "label": {
+      "en": "league tiers",
+      "tr": "lig kademesi"
+     }
+    },
+    {
+     "value": "5",
+     "label": {
+      "en": "solver techniques",
+      "tr": "çözücü tekniği"
+     }
+    },
+    {
+     "value": "76",
+     "label": {
+      "en": "logged design decisions",
+      "tr": "kayıtlı tasarım kararı"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "title": {
+      "en": "Engine-free core",
+      "tr": "Motordan bağımsız çekirdek"
+     },
+     "text": {
+      "en": "Game logic never touches UnityEngine; the same source builds in Unity and in a headless .NET tool, with the same tests.",
+      "tr": "Oyun mantığı UnityEngine'e dokunmuyor; aynı kaynak Unity'de ve başsız bir .NET aracında, aynı testlerle derleniyor."
+     }
+    },
+    {
+     "title": {
+      "en": "A solver that thinks like a player",
+      "tr": "Oyuncu gibi düşünen çözücü"
+     },
+     "text": {
+      "en": "One deduction per step in fixed priority; a separate counter confirms every puzzle has exactly one solution.",
+      "tr": "Sabit öncelikle adım başına tek çıkarım; ayrı bir sayaç her bulmacanın tek çözümü olduğunu doğruluyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Measured difficulty",
+      "tr": "Ölçülen zorluk"
+     },
+     "text": {
+      "en": "The solve trace becomes a 0–100 score with an integer-only model, identical on every platform.",
+      "tr": "Çözüm izi, her platformda aynı sonucu veren tamsayılı bir modelle 0–100 puana dönüşüyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Byte-identical builds",
+      "tr": "Byte düzeyinde aynı çıktı"
+     },
+     "text": {
+      "en": "Every content build is reproducible, and an independent Python validator compares it byte by byte.",
+      "tr": "Her içerik derlemesi tekrar üretilebilir; bağımsız bir Python doğrulayıcı byte byte karşılaştırıyor."
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/pd_tutorial.jpg",
+     "caption": {
+      "en": "Teaching hint",
+      "tr": "Öğreten ipucu"
+     },
+     "style": "tall"
+    },
+    {
+     "src": "assets/pd_missions.jpg",
+     "caption": {
+      "en": "Missions",
+      "tr": "Görevler"
+     },
+     "style": "tall"
+    },
+    {
+     "src": "assets/pd_board.jpg",
+     "caption": {
+      "en": "Puzzle board",
+      "tr": "Bulmaca tahtası"
+     },
+     "style": "tall"
+    },
+    {
+     "src": "assets/pd_league.jpg",
+     "caption": {
+      "en": "Daily league",
+      "tr": "Günlük lig"
+     },
+     "style": "tall"
+    }
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "pawduogame.com",
+      "tr": "pawduogame.com"
+     },
+     "url": "https://pawduogame.com"
+    }
+   ]
+  },
+  {
+   "id": "forklift",
+   "hidden": false,
+   "cat": "eng",
+   "name": {
+    "en": "Autonomous mecanum forklift",
+    "tr": "Mecanum tekerlekli otonom forklift"
+   },
+   "kicker": {
+    "en": "Robotics · electronics · CAD",
+    "tr": "Robotik · elektronik · CAD"
+   },
+   "cover": [
+    "assets/fk_proto.jpg"
+   ],
+   "coverStyle": "",
+   "summary": {
+    "en": "Final-year project, team of five: an autonomous forklift on mecanum wheels. I did the electrical design, the CAD model and LIDAR code.",
+    "tr": "Beş kişilik bitirme projesi: mecanum tekerlekli otonom forklift. Elektrik tasarımı, CAD modeli ve LIDAR kodu bendeydi."
+   },
+   "tags": [
+    "Raspberry Pi",
+    "LIDAR",
+    "SolidWorks",
+    "Android"
+   ],
+   "key": {
+    "value": "1",
+    "label": {
+     "en": "working prototype",
+     "tr": "çalışan prototip"
+    }
+   },
+   "lead": {
+    "en": "We designed, built and delivered a working prototype with a Raspberry Pi controller and LIDAR mapping.",
+    "tr": "Raspberry Pi denetleyicili, LIDAR ile haritalama yapan çalışan bir prototip tasarlayıp üretip teslim ettik."
+   },
+   "works": {
+    "en": "",
+    "tr": ""
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "My part",
+      "tr": "Benim payım"
+     },
+     "value": {
+      "en": "Circuit and electrical layout, mechanical CAD, LIDAR code, Android app",
+      "tr": "Devre ve elektrik yerleşimi, mekanik CAD, LIDAR kodu, Android uygulaması"
+     }
+    },
+    {
+     "label": {
+      "en": "Team",
+      "tr": "Ekip"
+     },
+     "value": {
+      "en": "5 people",
+      "tr": "5 kişi"
+     }
+    },
+    {
+     "label": {
+      "en": "Period",
+      "tr": "Dönem"
+     },
+     "value": {
+      "en": "Sep 2022 – Jun 2023",
+      "tr": "Eyl 2022 – Haz 2023"
+     }
+    },
+    {
+     "label": {
+      "en": "Stack",
+      "tr": "Teknoloji"
+     },
+     "value": {
+      "en": "Raspberry Pi · LIDAR · SolidWorks · Android",
+      "tr": "Raspberry Pi · LIDAR · SolidWorks · Android"
+     }
+    }
+   ],
+   "numbers": [
+    {
+     "value": "4",
+     "label": {
+      "en": "mecanum wheels, omnidirectional",
+      "tr": "mecanum teker, her yöne hareket"
+     }
+    },
+    {
+     "value": "5",
+     "label": {
+      "en": "people in the team",
+      "tr": "kişilik ekip"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "title": {
+      "en": "Electrical design",
+      "tr": "Elektrik tasarımı"
+     },
+     "text": {
+      "en": "I drew the complete circuit and electrical layout: power distribution, motor drivers, sensors and controller.",
+      "tr": "Devre ve elektrik yerleşiminin tamamını çizdim: güç dağıtımı, motor sürücüleri, sensörler ve denetleyici."
+     }
+    },
+    {
+     "title": {
+      "en": "Mechanical design",
+      "tr": "Mekanik tasarım"
+     },
+     "text": {
+      "en": "I modelled the whole machine in SolidWorks before the frame and lift were assembled.",
+      "tr": "Şase ve kaldırma mekanizması kurulmadan önce makinenin tamamını SolidWorks'te modelledim."
+     }
+    },
+    {
+     "title": {
+      "en": "Mapping and control",
+      "tr": "Haritalama ve kontrol"
+     },
+     "text": {
+      "en": "Contributed to the LIDAR scanning and mapping code, and wrote an Android app to drive it by hand.",
+      "tr": "LIDAR tarama ve haritalama koduna katkı verdim; elle sürmek için bir Android uygulaması yazdım."
+     }
+    },
+    {
+     "title": {
+      "en": "From model to machine",
+      "tr": "Modelden makineye"
+     },
+     "text": {
+      "en": "CAD, wiring, assembly and testing in the workshop, ending in a live demonstration.",
+      "tr": "CAD, kablolama, montaj ve atölyede test; sonunda canlı gösterim."
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/fk_cad.jpg",
+     "caption": {
+      "en": "SolidWorks model",
+      "tr": "SolidWorks modeli"
+     },
+     "style": "white"
+    },
+    {
+     "src": "assets/fk_cad_side.jpg",
+     "caption": {
+      "en": "Side view with forks",
+      "tr": "Yandan görünüş, çatal"
+     },
+     "style": "white"
+    },
+    {
+     "src": "assets/fk_chassis.jpg",
+     "caption": {
+      "en": "Chassis, motors and wiring",
+      "tr": "Şase, motorlar ve kablolama"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/fk_frame.jpg",
+     "caption": {
+      "en": "Lift frame and forks",
+      "tr": "Kaldırma çerçevesi ve çatal"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/fk_build.jpg",
+     "caption": {
+      "en": "Assembly in the workshop",
+      "tr": "Atölyede montaj"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/fk_proto2.jpg",
+     "caption": {
+      "en": "Prototype, front",
+      "tr": "Prototip, önden"
+     },
+     "style": ""
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "skies",
+   "hidden": false,
+   "cat": "games",
+   "name": {
+    "en": "Ocean, clouds and a balloon",
+    "tr": "Okyanus, bulutlar ve bir balon"
+   },
+   "kicker": {
+    "en": "Graphics · compute shaders · physics",
+    "tr": "Grafik · compute shader · fizik"
+   },
+   "cover": [
+    "assets/sky_glint.jpg"
+   ],
+   "coverStyle": "",
+   "summary": {
+    "en": "A GPU ocean, volumetric clouds and hot-air balloon physics for a flying game, built with compute shaders in Unity.",
+    "tr": "Bir uçuş oyunu için GPU'da okyanus, hacimli bulutlar ve sıcak hava balonu fiziği; Unity'de compute shader'larla."
+   },
+   "tags": [
+    "Unity 6",
+    "URP",
+    "HLSL",
+    "Compute"
+   ],
+   "key": {
+    "value": "12",
+    "label": {
+     "en": "compute shaders",
+     "tr": "compute shader"
+    }
+   },
+   "lead": {
+    "en": "Rendering and flight tech for a hot-air balloon game: an FFT ocean, procedural clouds and a day cycle, with a balloon that rises on heat and drifts on wind.",
+    "tr": "Sıcak hava balonu oyunu için render ve uçuş teknolojisi: FFT okyanus, prosedürel bulutlar ve gün döngüsü; ısıyla yükselen, rüzgârla sürüklenen bir balon."
+   },
+   "works": {
+    "en": "",
+    "tr": ""
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Role",
+      "tr": "Rol"
+     },
+     "value": {
+      "en": "Solo developer",
+      "tr": "Tek geliştirici"
+     }
+    },
+    {
+     "label": {
+      "en": "Period",
+      "tr": "Dönem"
+     },
+     "value": {
+      "en": "Oct 2026",
+      "tr": "Eki 2026"
+     }
+    },
+    {
+     "label": {
+      "en": "Status",
+      "tr": "Durum"
+     },
+     "value": {
+      "en": "Tech prototype",
+      "tr": "Teknoloji prototipi"
+     }
+    },
+    {
+     "label": {
+      "en": "Stack",
+      "tr": "Teknoloji"
+     },
+     "value": {
+      "en": "Unity 6 · URP Render Graph · HLSL",
+      "tr": "Unity 6 · URP Render Graph · HLSL"
+     }
+    }
+   ],
+   "numbers": [
+    {
+     "value": "±20 km",
+     "label": {
+      "en": "crack-free horizon",
+      "tr": "çatlaksız ufuk"
+     }
+    },
+    {
+     "value": "4",
+     "label": {
+      "en": "sea states",
+      "tr": "deniz durumu"
+     }
+    },
+    {
+     "value": "50 Hz",
+     "label": {
+      "en": "flight physics",
+      "tr": "uçuş fiziği"
+     }
+    },
+    {
+     "value": "½ res",
+     "label": {
+      "en": "cloud pass",
+      "tr": "bulut geçişi"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "title": {
+      "en": "Two-band FFT ocean",
+      "tr": "İki bantlı FFT okyanus"
+     },
+     "text": {
+      "en": "Short waves and long swell, inverse FFT entirely on the GPU, with choppy horizontal displacement.",
+      "tr": "Kısa dalga ve uzun soluğan; ters FFT tamamen GPU'da, yatay (choppy) yer değiştirmeli."
+     }
+    },
+    {
+     "title": {
+      "en": "Buoyancy without stalling",
+      "tr": "GPU'yu durdurmadan yüzdürme"
+     },
+     "text": {
+      "en": "Asynchronous readback brings wave height to the CPU for four-point buoyancy without a GPU stall.",
+      "tr": "Asenkron geri okuma, dört noktalı yüzdürme için dalga yüksekliğini GPU'yu bekletmeden CPU'ya getiriyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Procedural clouds",
+      "tr": "Prosedürel bulutlar"
+     },
+     "text": {
+      "en": "Blended signed-distance shapes turned into meshes, rendered at half resolution with depth-aware compositing and fog inside.",
+      "tr": "Birleşen mesafe alanı şekilleri ağa dönüşüyor; yarım çözünürlükte, derinliğe duyarlı birleştirme ve içeride sis."
+     }
+    },
+    {
+     "title": {
+      "en": "The balloon itself",
+      "tr": "Balonun kendisi"
+     },
+     "text": {
+      "en": "Envelope heat turns into lift every step; wind changes with altitude, and the basket is walkable while moving.",
+      "tr": "Zarf ısısı her adımda kaldırmaya dönüşüyor; rüzgâr irtifaya göre değişiyor, hareketli sepette yürünebiliyor."
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/sky_clouds.jpg",
+     "caption": {
+      "en": "Clouds from cloud altitude",
+      "tr": "Bulut irtifasından bulutlar"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/sky_waves.jpg",
+     "caption": {
+      "en": "Close waves and reflection",
+      "tr": "Yakın plan dalgalar"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/sky_noon.jpg",
+     "caption": {
+      "en": "Same scene at noon",
+      "tr": "Aynı sahne öğlen"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/sky_night.jpg",
+     "caption": {
+      "en": "Day cycle: night",
+      "tr": "Gün döngüsü: gece"
+     },
+     "style": ""
+    }
+   ],
+   "links": []
+  }
+ ],
+ "more": [
+  {
+   "name": {
+    "en": "BalanceGraph",
+    "tr": "BalanceGraph"
+   },
+   "meta": {
+    "en": "Unity Asset Store tool · 2026",
+    "tr": "Unity Asset Store aracı · 2026"
+   },
+   "text": {
+    "en": "A node-based editor for balancing game mechanics with Monte Carlo runs and side-by-side comparison.",
+    "tr": "Monte Carlo koşuları ve yan yana karşılaştırmayla oyun mekaniği dengelemek için düğüm tabanlı editör."
+   },
+   "url": "https://assetstore.unity.com/packages/tools/visual-scripting/balancegraph-363614",
+   "linkLabel": {
+    "en": "Asset Store",
+    "tr": "Asset Store"
+   }
+  },
+  {
+   "name": {
+    "en": "Ser BubbleHelm",
+    "tr": "Ser BubbleHelm"
+   },
+   "meta": {
+    "en": "Team game · developer, one of three designers",
+    "tr": "Ekip oyunu · geliştirici, üç tasarımcıdan biri"
+   },
+   "text": {
+    "en": "A team project with a live Steam page; release date to be announced.",
+    "tr": "Steam sayfası yayında olan bir ekip projesi; çıkış tarihi henüz belli değil."
+   },
+   "url": "https://store.steampowered.com/app/4280770/Ser_BubbleHelm/",
+   "linkLabel": {
+    "en": "Steam",
+    "tr": "Steam"
+   }
+  },
+  {
+   "name": {
+    "en": "MAYZA",
+    "tr": "MAYZA"
+   },
+   "meta": {
+    "en": "Co-developer · 2026 – now",
+    "tr": "Ortak geliştirici · 2026 – sürüyor"
+   },
+   "text": {
+    "en": "An AI exam-prep platform for accounting qualification exams, built by two developers and used by active users.",
+    "tr": "Muhasebe yeterlilik sınavları için yapay zekâ destekli hazırlık platformu; iki geliştirici olarak yaptık, aktif kullanıcıları var."
+   },
+   "url": "https://mayza.lumiverion.com",
+   "linkLabel": {
+    "en": "mayza.lumiverion.com",
+    "tr": "mayza.lumiverion.com"
+   }
+  },
+  {
+   "name": {
+    "en": "Deus Ex Detective",
+    "tr": "Deus Ex Detective"
+   },
+   "meta": {
+    "en": "Game jam · 2023",
+    "tr": "Oyun jam'i · 2023"
+   },
+   "text": {
+    "en": "Made with one teammate on the UI; top 25 at Mağara Jam among more than 4,000 participants.",
+    "tr": "UI'da bir ekip arkadaşıyla; 4.000'i aşkın katılımcılı Mağara Jam'de ilk 25."
+   },
+   "url": "https://opensystemgames.itch.io/deus-ex-detective",
+   "linkLabel": {
+    "en": "itch.io",
+    "tr": "itch.io"
+   }
+  },
+  {
+   "name": {
+    "en": "Color Mayhem",
+    "tr": "Color Mayhem"
+   },
+   "meta": {
+    "en": "Published mobile game · 2023",
+    "tr": "Yayımlanmış mobil oyun · 2023"
+   },
+   "text": {
+    "en": "A colour-matching runner I made and released alone, with an online leaderboard.",
+    "tr": "Tek başıma yapıp yayımladığım, çevrimiçi skor tablolu renk eşleştirme koşu oyunu."
+   },
+   "url": "https://opensystemgames.itch.io/color-mayhem",
+   "linkLabel": {
+    "en": "itch.io",
+    "tr": "itch.io"
+   }
+  },
+  {
+   "name": {
+    "en": "Ultrasonic scanner",
+    "tr": "Ultrasonik tarayıcı"
+   },
+   "meta": {
+    "en": "Arduino · 2021",
+    "tr": "Arduino · 2021"
+   },
+   "text": {
+    "en": "A scanning and mapping system built around an ultrasonic sensor.",
+    "tr": "Ultrasonik sensörle çalışan tarama ve haritalama sistemi."
+   },
+   "url": "https://www.youtube.com/watch?v=Jgc2ridEr9U",
+   "linkLabel": {
+    "en": "Video",
+    "tr": "Video"
+   }
+  }
+ ],
+ "experience": [
+  {
+   "dates": {
+    "en": "Jul – Aug 2022",
+    "tr": "Tem – Ağu 2022"
+   },
+   "title": {
+    "en": "R&D intern",
+    "tr": "Ar-Ge stajyeri"
+   },
+   "org": {
+    "en": "KSB Pompa Armatür, Ankara",
+    "tr": "KSB Pompa Armatür, Ankara"
+   },
+   "text": {
+    "en": "With my supervisor, designed and built a machine that noticeably reduced the radial runout of pump impellers. Technical drawings, test and measurement systems, motor tests.",
+    "tr": "Süpervizörümle birlikte pompa çarklarının radyal salgısını fark edilir ölçüde azaltan bir makine tasarlayıp ürettik. Teknik resim, test ve ölçüm sistemleri, motor testleri."
+   }
+  },
+  {
+   "dates": {
+    "en": "Feb – Mar 2022",
+    "tr": "Şub – Mar 2022"
+   },
+   "title": {
+    "en": "R&D intern",
+    "tr": "Ar-Ge stajyeri"
+   },
+   "org": {
+    "en": "InterProbe Bilgi Teknolojileri, Ankara",
+    "tr": "InterProbe Bilgi Teknolojileri, Ankara"
+   },
+   "text": {
+    "en": "Researched machine-learning methods, adapted an open-source repository to a new target system and took an experimental project to report and presentation (Python, Bash).",
+    "tr": "Makine öğrenmesi yöntemlerini araştırdım, açık kaynak bir repoyu yeni bir hedef sisteme uyarladım, deneysel bir projeyi rapor ve sunuma kadar yürüttüm (Python, Bash)."
+   }
+  },
+  {
+   "dates": {
+    "en": "Aug 2022 – Feb 2023",
+    "tr": "Ağu 2022 – Şub 2023"
+   },
+   "title": {
+    "en": "Student mentor",
+    "tr": "Öğrenci mentörü"
+   },
+   "org": {
+    "en": "Izmir University of Economics",
+    "tr": "İzmir Ekonomi Üniversitesi"
+   },
+   "text": {
+    "en": "Guided first-year mechatronics students through the department and orientation.",
+    "tr": "Mekatronik birinci sınıf öğrencilerine bölüm ve oryantasyon sürecinde rehberlik ettim."
+   }
+  }
+ ],
+ "education": [
+  {
+   "dates": {
+    "en": "Sep 2024 – Jun 2026",
+    "tr": "Eyl 2024 – Haz 2026"
+   },
+   "title": {
+    "en": "M.Sc. Electrical and Electronics Engineering",
+    "tr": "Elektrik ve Elektronik Mühendisliği, yüksek lisans"
+   },
+   "org": {
+    "en": "Izmir University of Economics · GPA 3.79 / 4",
+    "tr": "İzmir Ekonomi Üniversitesi · GNO 3,79 / 4"
+   },
+   "text": {
+    "en": "Thesis on game-driven EEG brain–computer interfaces.",
+    "tr": "Oyun destekli EEG beyin-bilgisayar arayüzleri üzerine tez."
+   }
+  },
+  {
+   "dates": {
+    "en": "Sep 2019 – Jun 2023",
+    "tr": "Eyl 2019 – Haz 2023"
+   },
+   "title": {
+    "en": "B.Sc. Mechatronics Engineering",
+    "tr": "Mekatronik Mühendisliği, lisans"
+   },
+   "org": {
+    "en": "Izmir University of Economics",
+    "tr": "İzmir Ekonomi Üniversitesi"
+   },
+   "text": {
+    "en": "Final project: autonomous mecanum-wheel forklift.",
+    "tr": "Bitirme projesi: mecanum tekerlekli otonom forklift."
+   }
+  }
+ ],
+ "research": {
+  "results": [
+   {
+    "label": {
+     "en": "Subject-wise accuracy",
+     "tr": "Katılımcı bazında doğruluk"
+    },
+    "value": 87.81
+   },
+   {
+    "label": {
+     "en": "Window accuracy",
+     "tr": "Pencere doğruluğu"
+    },
+    "value": 87.43
+   },
+   {
+    "label": {
+     "en": "Weighted F1",
+     "tr": "Ağırlıklı F1"
+    },
+    "value": 87.41
+   },
+   {
+    "label": {
+     "en": "Macro F1",
+     "tr": "Makro F1"
+    },
+    "value": 87.01
+   }
+  ],
+  "resultsTitle": {
+   "en": "M.Sc. thesis, LSTM results with 5-fold cross-validation",
+   "tr": "Yüksek lisans tezi, 5 katlı çapraz doğrulamayla LSTM sonuçları"
+  },
+  "publications": [
+   {
+    "title": {
+     "en": "Video game-driven EEG signal classification for rehabilitation applications using LSTM networks",
+     "tr": "Video game-driven EEG signal classification for rehabilitation applications using LSTM networks"
+    },
+    "venue": {
+     "en": "ICMV 2025, conference paper",
+     "tr": "ICMV 2025, konferans bildirisi"
+    },
+    "url": "https://doi.org/10.1117/12.3096307",
+    "linkLabel": {
+     "en": "DOI 10.1117/12.3096307",
+     "tr": "DOI 10.1117/12.3096307"
+    }
+   },
+   {
+    "title": {
+     "en": "Deep-learning-driven classification of bone fractures for emergency and disaster response applications",
+     "tr": "Deep-learning-driven classification of bone fractures for emergency and disaster response applications"
+    },
+    "venue": {
+     "en": "ICMV 2025, conference paper",
+     "tr": "ICMV 2025, konferans bildirisi"
+    },
+    "url": "https://doi.org/10.1117/12.3096315",
+    "linkLabel": {
+     "en": "DOI 10.1117/12.3096315",
+     "tr": "DOI 10.1117/12.3096315"
+    }
+   },
+   {
+    "title": {
+     "en": "Thesis: Video Game-Enhanced Deep Learning Framework for EEG-Based BCIs in Rehabilitation",
+     "tr": "Tez: Rehabilitasyon için EEG Tabanlı BBA'larda Video Oyun Destekli Derin Öğrenme Modeli"
+    },
+    "venue": {
+     "en": "Izmir University of Economics, June 2026. National Thesis Center no. 10719014.",
+     "tr": "İzmir Ekonomi Üniversitesi, Haziran 2026. Ulusal Tez Merkezi no. 10719014."
+    },
+    "url": "#projects/bci",
+    "linkLabel": {
+     "en": "Project →",
+     "tr": "Proje →"
+    }
+   }
+  ]
+ },
+ "skills": [
+  {
+   "group": {
+    "en": "Programming",
+    "tr": "Programlama"
+   },
+   "items": [
+    {
+     "en": "C++",
+     "tr": "C++"
+    },
+    {
+     "en": "C#",
+     "tr": "C#"
+    },
+    {
+     "en": "Python",
+     "tr": "Python"
+    },
+    {
+     "en": "MATLAB",
+     "tr": "MATLAB"
+    },
+    {
+     "en": "Java / Kotlin",
+     "tr": "Java / Kotlin"
+    },
+    {
+     "en": "Git",
+     "tr": "Git"
+    }
+   ]
+  },
+  {
+   "group": {
+    "en": "Games and graphics",
+    "tr": "Oyun ve grafik"
+   },
+   "items": [
+    {
+     "en": "Unity",
+     "tr": "Unity"
+    },
+    {
+     "en": "Unreal Engine",
+     "tr": "Unreal Engine"
+    },
+    {
+     "en": "HLSL",
+     "tr": "HLSL"
+    },
+    {
+     "en": "OpenGL / GLSL",
+     "tr": "OpenGL / GLSL"
+    },
+    {
+     "en": "Compute shaders",
+     "tr": "Compute shader"
+    },
+    {
+     "en": "Photon Fusion",
+     "tr": "Photon Fusion"
+    },
+    {
+     "en": "Blender",
+     "tr": "Blender"
+    }
+   ]
+  },
+  {
+   "group": {
+    "en": "Embedded and hardware",
+    "tr": "Gömülü ve donanım"
+   },
+   "items": [
+    {
+     "en": "Raspberry Pi",
+     "tr": "Raspberry Pi"
+    },
+    {
+     "en": "Arduino",
+     "tr": "Arduino"
+    },
+    {
+     "en": "Sensors",
+     "tr": "Sensörler"
+    },
+    {
+     "en": "LIDAR",
+     "tr": "LIDAR"
+    },
+    {
+     "en": "PID control",
+     "tr": "PID kontrol"
+    },
+    {
+     "en": "Altium",
+     "tr": "Altium"
+    },
+    {
+     "en": "KiCAD",
+     "tr": "KiCAD"
+    },
+    {
+     "en": "SolidWorks",
+     "tr": "SolidWorks"
+    }
+   ]
+  },
+  {
+   "group": {
+    "en": "Test and measurement",
+    "tr": "Test ve ölçüm"
+   },
+   "items": [
+    {
+     "en": "LabVIEW",
+     "tr": "LabVIEW"
+    },
+    {
+     "en": "NI-DAQmx",
+     "tr": "NI-DAQmx"
+    },
+    {
+     "en": "Modbus TCP",
+     "tr": "Modbus TCP"
+    },
+    {
+     "en": "TDMS",
+     "tr": "TDMS"
+    },
+    {
+     "en": "Fault injection",
+     "tr": "Hata enjeksiyonu"
+    }
+   ]
+  },
+  {
+   "group": {
+    "en": "Signals and ML",
+    "tr": "Sinyal ve ML"
+   },
+   "items": [
+    {
+     "en": "EEG / BCI",
+     "tr": "EEG / BCI"
+    },
+    {
+     "en": "OpenBCI",
+     "tr": "OpenBCI"
+    },
+    {
+     "en": "Digital filtering",
+     "tr": "Sayısal filtreleme"
+    },
+    {
+     "en": "LSTM / CNN",
+     "tr": "LSTM / CNN"
+    },
+    {
+     "en": "RAG",
+     "tr": "RAG"
+    }
+   ]
+  },
+  {
+   "group": {
+    "en": "Other",
+    "tr": "Diğer"
+   },
+   "items": [
+    {
+     "en": "Next.js",
+     "tr": "Next.js"
+    },
+    {
+     "en": "FastAPI",
+     "tr": "FastAPI"
+    },
+    {
+     "en": "PostgreSQL",
+     "tr": "PostgreSQL"
+    },
+    {
+     "en": "Jira",
+     "tr": "Jira"
+    },
+    {
+     "en": "Turkish (native)",
+     "tr": "Türkçe (ana dil)"
+    },
+    {
+     "en": "English (B2)",
+     "tr": "İngilizce (B2)"
+    }
+   ]
+  }
+ ]
+}

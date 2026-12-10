@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site paneli · Abdullah Yiğit Sağlam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0b1c37);--grid:light-dark(#e3e8ef,#132b52);--paper:light-dark(#fff,#0f2445);--ink:light-dark(#121722,#e9eefa);--soft:light-dark(#4f5868,#a9b7d3);--rule:light-dark(#d5dbe4,#26406b);--edge:light-dark(#cbd5e6,#2b4877);--blue:light-dark(#2f5bff,#8fb2ff);--tint:light-dark(#eef2ff,#17305c);--field:light-dark(#fbfcfe,#0b1d3a);--act:#2f5bff;--act2:#1c3fd6;--mark:#ff5a1f;--bad:light-dark(#c62828,#ff8a80);--ok:light-dark(#1b7f3b,#7fe0a0);--navy:#0c1a33;--tape:linear-gradient(90deg,#2f5bff 0 72%,#ff5a1f 72%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;margin:0;line-height:1.1}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--tape)}
+.bar{display:flex;align-items:center;gap:10px;min-height:60px;padding:0 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "IBM Plex Sans Condensed",sans-serif;margin-right:auto;white-space:nowrap}
+.brand::before{content:"";width:13px;height:13px;background:var(--mark);box-shadow:4px 4px 0 #2f5bff}
+#status{font-size:14px;color:#b8c5e3;display:flex;align-items:center;gap:8px}
+#status i{width:9px;height:9px;border-radius:50%;background:#7fe0a0}
+#status.dirty i{background:var(--mark)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:1.5px solid var(--edge);border-radius:9px;background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--blue);background:var(--tint)}
+.btn.solid{background:var(--act);border-color:var(--act);color:#fff}
+.btn.solid:hover{background:var(--act2);border-color:var(--act2)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.small{min-height:34px;padding:0 10px;font-size:14px}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--edge);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer;font-size:15px;flex:none}
+.ib:hover{border-color:var(--blue);background:var(--tint)}
+.ib.danger:hover{border-color:var(--bad);color:var(--bad)}
+:is(.btn,.ib,input,select,textarea,summary,nav button):focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;max-width:1280px;margin:0 auto;padding:22px 18px 80px}
+nav{position:sticky;top:82px;align-self:start;display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--edge);border-radius:14px;padding:10px}
+nav button{text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--soft)}
+nav button:hover{background:var(--tint);color:var(--ink)}
+nav button[aria-current=true]{background:var(--act);color:#fff}
+nav hr{border:0;border-top:1px solid var(--rule);margin:6px 4px}
+main{min-width:0}
+.panel{position:relative;background:var(--paper);border:1px solid var(--edge);border-radius:16px;padding:24px;overflow:hidden}
+.panel::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--tape)}
+.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:18px}
+.ph h2{font-size:30px}
+.ph p{margin:4px 0 0;color:var(--soft)}
+.fld{margin:0 0 16px}
+.fld>label,.fld>.lb{display:block;font-weight:600;margin-bottom:6px}
+.fld small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+input[type=text],input[type=url],input[type=email],input[type=number],input[type=password],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--edge);border-radius:8px;background:var(--field)}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.bi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bi label{display:flex;flex-direction:column;gap:4px}
+.bi label span{font:500 11.5px "IBM Plex Mono",monospace;color:var(--soft)}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+.chk input{width:18px;height:18px}
+.grp{border:1px solid var(--rule);border-radius:12px;padding:14px 14px 2px;margin-bottom:16px}
+.grp>.lb{font-weight:600;margin-bottom:10px}
+.list{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+details.it{border:1px solid var(--edge);border-radius:12px;background:var(--paper)}
+details.it>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;list-style:none}
+details.it>summary::-webkit-details-marker{display:none}
+details.it>summary .ttl{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.it>summary .ttl::before{content:"▸ ";color:var(--soft)}
+details.it[open]>summary .ttl::before{content:"▾ "}
+details.it>.body{padding:6px 14px 4px;border-top:1px solid var(--rule)}
+.row2{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row2 .bi{flex:1}
+.imgs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.img{width:150px;border:1px solid var(--edge);border-radius:10px;overflow:hidden;background:var(--paper)}
+.img img{display:block;width:100%;height:100px;object-fit:cover;background:#05070c}
+.img .ctl{display:flex;gap:4px;padding:6px;justify-content:space-between}
+.img code{display:block;font-size:11px;padding:0 6px 6px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.img1{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.img1 img{width:160px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--edge);background:#05070c}
+.img1 .side{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips span{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border:1px solid var(--edge);border-radius:999px;background:var(--tint);font-weight:600;font-size:14px}
+.chips button{border:0;background:none;cursor:pointer;color:var(--soft);width:24px;height:24px;border-radius:50%}
+.chips button:hover{background:var(--paper);color:var(--ink)}
+.plist{display:flex;flex-direction:column;gap:10px}
+.prow{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--edge);border-radius:12px;background:var(--paper)}
+.prow.drag{opacity:.4}
+.prow.over{box-shadow:0 -3px 0 var(--mark)}
+.prow .h{cursor:grab;color:var(--soft);font-size:18px;padding:0 4px;user-select:none}
+.prow img{width:96px;height:60px;object-fit:cover;border-radius:8px;background:#05070c;flex:none}
+.prow .nm{flex:1;min-width:0}
+.prow .nm b{display:block;font-size:16px}
+.prow .nm span{display:block;color:var(--soft);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow.off{background:repeating-linear-gradient(45deg,var(--paper) 0 10px,var(--tint) 10px 20px)}
+.badge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--soft)}
+.prow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.login{max-width:640px;margin:60px auto;padding:0 18px}
+.login ol{padding-left:20px;margin:10px 0 18px}
+.login li{margin:6px 0}
+.err{color:var(--bad);font-weight:600;margin:8px 0 0}
+.note{padding:12px 14px;border-left:4px solid var(--mark);background:var(--tint);border-radius:0 8px 8px 0;margin:0 0 16px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:min(92vw,620px);display:none}
+#toast.show{display:block}
+#toast.bad{background:#8e1c1c}
+.busy{position:fixed;inset:0;z-index:40;background:rgba(5,10,20,.45);display:none;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:17px}
+.busy.show{display:flex}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;flex-direction:row;flex-wrap:wrap}nav hr{display:none}.bi{grid-template-columns:1fr}.prow img{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar"><span class="brand">Site paneli</span><span id="status"></span><span id="topbtns" style="display:flex;gap:8px;flex-wrap:wrap"></span></div></header>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="busy" id="busy"></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script>
+{
+const O='YigitSaglam1',R='portfolio',BR='main',API='https://api.github.com',FILE='content.json';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let tok='';try{tok=localStorage.getItem('cms-token')||sessionStorage.getItem('cms-token')||''}catch(e){}
+let C=null,sha=null,orig='',staged={},view='projects',edit=-1;const opened=new Set();
+
+/* ---------- schemas ---------- */
+const BI={t:'bi'},BIM={t:'bi',m:1};
+const S={
+ project:[{k:'name',l:'Proje adı',...BI},{k:'id',t:'text',l:'Bağlantı adı (id)',h:'Adres çubuğunda görünür: #projects/bu-ad. Küçük harf, rakam ve tire.'},
+  {k:'hidden',t:'check',l:'Sitede gizle'},{k:'cat',t:'select',l:'Filtre grubu',o:[['games','Oyun ve grafik'],['eng','Mühendislik ve araştırma']]},
+  {k:'kicker',l:'Üst satır (kategori)',...BI,h:'Örn. Oyun motoru · C++'},{k:'summary',l:'Kısa özet (kartta görünür)',...BIM},
+  {k:'cover',t:'images',l:'Kapak resmi',h:'İlk resim kapak olur. "Üç telefon" düzeninde ilk üç resim yan yana gösterilir.'},
+  {k:'coverStyle',t:'select',l:'Kapak düzeni',o:[['','Kırp ve doldur'],['white','Beyaz zemin, resmin tamamı'],['trio','Üç telefon ekranı yan yana']]},
+  {k:'tags',t:'tags',l:'Etiketler',h:'Virgülle ayırın: Unity, C#, Photon'},
+  {k:'key',t:'group',l:'Karttaki öne çıkan sayı',f:[{k:'value',t:'text',l:'Değer',h:'Örn. 87.8%'},{k:'label',l:'Açıklama',...BI}]},
+  {k:'lead',l:'Detay giriş paragrafı',...BIM},{k:'works',l:'Vurgu kutusu (isteğe bağlı)',...BIM,h:'**kalın** yazmak için iki yıldız kullanın.'},
+  {k:'highlights',t:'list',l:'Öne çıkanlar',ti:'title',f:[{k:'title',l:'Başlık',...BI},{k:'text',l:'Metin',...BIM}]},
+  {k:'facts',t:'list',l:'Proje künyesi',ti:'label',f:[{k:'label',l:'Etiket',...BI},{k:'value',l:'Değer',...BI}]},
+  {k:'numbers',t:'list',l:'Sayılar',ti:'value',f:[{k:'value',t:'text',l:'Değer'},{k:'label',l:'Açıklama',...BI}]},
+  {k:'gallery',t:'list',l:'Galeri',ti:'caption',f:[{k:'src',t:'image',l:'Resim'},{k:'caption',l:'Altyazı',...BI},{k:'style',t:'select',l:'Görünüm',o:[['','Kırp ve doldur'],['fit','Siyah zeminde tamamı'],['white','Beyaz zeminde tamamı'],['tall','Dikey telefon ekranı']]}]},
+  {k:'links',t:'list',l:'Bağlantılar',ti:'label',f:[{k:'label',l:'Düğme yazısı',...BI},{k:'url',t:'url',l:'Adres'}]}],
+ home:[{k:'role',l:'Unvan',...BI},{k:'pitch',l:'Giriş yazısı',...BIM},{k:'location',l:'Konum satırı',...BI},{k:'photo',t:'image',l:'Fotoğraf',max:1000},
+  {k:'areas',t:'list',l:'"Neler yapıyorum" kartları',ti:'title',f:[{k:'title',l:'Başlık',...BI},{k:'text',l:'Metin',...BIM},{k:'projects',t:'projects',l:'Bağlı projeler',h:'Karta tıklayınca ilk projeye gider.'}]},
+  {k:'featured',t:'projects',l:'Öne çıkan projeler (ana sayfa)',h:'En iyi görünüm için üç proje.'}],
+ contact:[{k:'email',t:'email',l:'E-posta'},{k:'linkedin',t:'url',l:'LinkedIn adresi'},{k:'github',t:'url',l:'GitHub adresi'},{k:'text',l:'İletişim yazısı',...BIM}],
+ more:{t:'list',l:'Diğer çalışmalar',ti:'name',f:[{k:'name',l:'Ad',...BI},{k:'meta',l:'Alt satır',...BI,h:'Örn. Takım oyunu · 2026'},{k:'text',l:'Açıklama',...BIM},{k:'url',t:'url',l:'Bağlantı (isteğe bağlı)'},{k:'linkLabel',l:'Bağlantı yazısı',...BI}]},
+ experience:{t:'list',l:'Deneyim',ti:'title',f:[{k:'dates',l:'Tarih',...BI},{k:'title',l:'Pozisyon',...BI},{k:'org',l:'Kurum',...BI},{k:'text',l:'Açıklama',...BIM}]},
+ education:{t:'list',l:'Eğitim',ti:'title',f:[{k:'dates',l:'Tarih',...BI},{k:'title',l:'Bölüm',...BI},{k:'org',l:'Okul',...BI},{k:'text',l:'Açıklama',...BIM}]},
+ research:[{k:'resultsTitle',l:'Sonuç grafiği başlığı',...BI},{k:'results',t:'list',l:'Sonuç çubukları (yüzde)',ti:'label',f:[{k:'label',l:'Etiket',...BI},{k:'value',t:'number',l:'Değer (0–100)'}]},
+  {k:'publications',t:'list',l:'Yayınlar',ti:'title',f:[{k:'title',l:'Başlık',...BI},{k:'venue',l:'Yer / açıklama',...BI},{k:'url',t:'url',l:'Bağlantı'},{k:'linkLabel',l:'Bağlantı yazısı',...BI}]}],
+ skills:{t:'list',l:'Yetkinlik grupları',ti:'group',f:[{k:'group',l:'Grup adı',...BI},{k:'items',t:'bilist',l:'Öğeler'}]}};
+const VIEWS=[['home','Ana sayfa'],['projects','Projeler'],['more','Diğer çalışmalar'],['-'],['experience','Deneyim'],['education','Eğitim'],['research','Araştırma'],['skills','Yetkinlikler'],['-'],['contact','İletişim']];
+
+/* ---------- helpers ---------- */
+const get=(p)=>p.split('.').reduce((o,k)=>o==null?o:o[k],C);
+const set=(p,v)=>{const ks=p.split('.'),last=ks.pop();const o=ks.reduce((o,k)=>o[k],C);o[last]=v};
+const blank=f=>{switch(f.t){case'bi':return{en:'',tr:''};case'list':case'images':case'tags':case'bilist':case'projects':return[];case'check':return false;case'number':return 0;
+ case'select':return f.o[0][0];case'group':return Object.fromEntries(f.f.map(x=>[x.k,blank(x)]));default:return''}};
+const tx=v=>v&&typeof v==='object'?(v.tr||v.en||''):String(v??'');
+const src=p=>staged[p]?staged[p].url:(/^(https?:|data:)/.test(p)?p:'../'+p);
+const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.className='show'+(bad?' bad':'');clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',bad?9000:5000)};
+const busy=m=>{const b=$('#busy');b.textContent=m||'';b.classList.toggle('show',!!m)};
+const dirty=()=>C&&(JSON.stringify(C)!==orig||Object.keys(staged).length>0);
+const status=()=>{const s=$('#status');if(!C){s.innerHTML='';return}const d=dirty();s.className=d?'dirty':'';s.innerHTML=`<i></i>${d?'Yayınlanmamış değişiklikler var':'Site ile aynı'}`;
+ $('#pub')&&($('#pub').disabled=!d);$('#undo')&&($('#undo').disabled=!d)};
+let saveT=0;const touch=()=>{status();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('cms-draft',JSON.stringify({sha,c:C,staged,t:Date.now()}))}catch(e){try{localStorage.setItem('cms-draft',JSON.stringify({sha,c:C,staged:{},t:Date.now()}))}catch(x){}}},400)};
+
+/* ---------- GitHub ---------- */
+const gh=async(path,opt={})=>{const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+ if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const e=new Error(m||('HTTP '+r.status));e.status=r.status;throw e}return r.status===204?null:r.json()};
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const enc=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b)};
+const loadRemote=async()=>{const f=await gh(`/repos/${O}/${R}/contents/${FILE}?ref=${BR}&t=${Date.now()}`);return{sha:f.sha,c:JSON.parse(dec(f.content))}};
+
+const login=async(remember)=>{busy('Bağlanılıyor…');
+ try{const repo=await gh(`/repos/${O}/${R}`);if(repo.permissions&&!repo.permissions.push)throw Object.assign(new Error('Bu anahtarın repoya yazma izni yok.'),{status:403});
+  const r=await loadRemote();sha=r.sha;C=r.c;orig=JSON.stringify(C);staged={};
+  try{(remember?localStorage:sessionStorage).setItem('cms-token',tok);(remember?sessionStorage:localStorage).removeItem('cms-token')}catch(e){}
+  let d=null;try{d=JSON.parse(localStorage.getItem('cms-draft')||'null')}catch(e){}
+  if(d&&d.c&&JSON.stringify(d.c)!==orig){
+   if(d.sha===sha&&confirm('Bu cihazda yayınlanmamış bir taslak bulundu ('+new Date(d.t).toLocaleString('tr-TR')+'). Geri yüklensin mi?\n\nİptal derseniz taslak silinir.')){C=d.c;staged=d.staged||{}}
+   else if(d.sha!==sha){toast('Eski bir taslak vardı ama site o zamandan beri değişti; taslak kullanılmadı.')}
+   if(C!==d.c)localStorage.removeItem('cms-draft')}
+  busy();shell();
+ }catch(e){busy();tok='';try{localStorage.removeItem('cms-token');sessionStorage.removeItem('cms-token')}catch(x){}
+  loginView(e.status===401?'Anahtar geçersiz ya da süresi dolmuş.':e.status===404?'Repo bulunamadı. Anahtara "portfolio" reposunun erişimini verdiğinizden emin olun.':e.message)}};
+
+const publish=async()=>{const errs=validate();if(errs.length){toast(errs[0],true);return}
+ if(!confirm('Değişiklikler canlı siteye gönderilsin mi?\nSite yaklaşık 1 dakika içinde güncellenir.'))return;
+ busy('Yayınlanıyor…');
+ try{const cur=await loadRemote();
+  if(cur.sha!==sha&&!confirm('Site içeriği siz paneli açtıktan sonra başka bir yerden değişmiş. Yine de sizin sürümünüz yazılsın mı?')){busy();return}
+  const json=JSON.stringify(C,null,1)+'\n';
+  const files=[{path:FILE,b64:enc(json)}].concat(Object.entries(staged).filter(([p])=>json.includes('"'+p+'"')).map(([p,v])=>({path:p,b64:v.b64})));
+  const ref=await gh(`/repos/${O}/${R}/git/ref/heads/${BR}`);const head=ref.object.sha;
+  const cm=await gh(`/repos/${O}/${R}/git/commits/${head}`);
+  const tree=[];for(const f of files){busy('Yükleniyor: '+f.path);const b=await gh(`/repos/${O}/${R}/git/blobs`,{method:'POST',body:JSON.stringify({content:f.b64,encoding:'base64'})});tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha})}
+  busy('Kaydediliyor…');
+  const nt=await gh(`/repos/${O}/${R}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:cm.tree.sha,tree})});
+  const nc=await gh(`/repos/${O}/${R}/git/commits`,{method:'POST',body:JSON.stringify({message:'Site içeriği panelden güncellendi'+(files.length>1?` (${files.length-1} resim)`:''),tree:nt.sha,parents:[head]})});
+  await gh(`/repos/${O}/${R}/git/refs/heads/${BR}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
+  const r=await loadRemote();sha=r.sha;orig=JSON.stringify(C);staged={};try{localStorage.removeItem('cms-draft')}catch(e){}
+  busy();status();toast('Yayınlandı. Site yaklaşık 1 dakika içinde güncellenir.');
+ }catch(e){busy();toast('Yayınlanamadı: '+(e.status===409||e.status===422?'site aynı anda başka yerden güncellendi, tekrar deneyin.':e.message),true)}};
+
+const validate=()=>{const e=[],ids=new Set();C.projects.forEach((p,i)=>{const n='Proje '+(i+1);
+ if(!/^[a-z0-9][a-z0-9-]*$/.test(p.id||''))e.push(n+': bağlantı adı yalnızca küçük harf, rakam ve tire içermeli.');
+ if(ids.has(p.id))e.push(n+': "'+p.id+'" bağlantı adı iki projede kullanılmış.');ids.add(p.id);
+ if(!tx(p.name).trim())e.push(n+': proje adı boş.');if(!p.cover.length)e.push((tx(p.name)||n)+': kapak resmi yok.')});return e};
+
+/* ---------- images ---------- */
+let upTarget=null;
+const pickImage=(cb,max)=>{upTarget={cb,max};const f=$('#file');f.value='';f.click()};
+$('#file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file||!upTarget)return;busy('Resim hazırlanıyor…');
+ try{const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)});
+  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const max=upTarget.max||1400,sc=Math.min(1,max/img.naturalWidth),w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc);
+  const cv=Object.assign(document.createElement('canvas'),{width:w,height:h}),x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+  const out=cv.toDataURL('image/jpeg',.84);
+  const base=(file.name.replace(/\.[^.]+$/,'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'resim').slice(0,40);
+  const path=`assets/up-${base}-${Date.now().toString(36)}.jpg`;
+  staged[path]={b64:out.split(',')[1],url:out};upTarget.cb(path);busy();touch();draw();
+ }catch(err){busy();toast('Bu dosya resim olarak açılamadı.',true)}});
+
+/* ---------- field rendering ---------- */
+const lbl=f=>f.l?`<div class="lb">${esc(f.l)}</div>`:'';
+const hint=f=>f.h?`<small>${esc(f.h)}</small>`:'';
+const field=(f,p)=>{const v=get(p);switch(f.t){
+ case'bi':{const tag=f.m?'textarea':'input';const one=l=>f.m?`<textarea data-p="${p}.${l}" rows="4">${esc(v?.[l])}</textarea>`:`<input type="text" data-p="${p}.${l}" value="${esc(v?.[l])}">`;
+  return `<div class="fld">${lbl(f)}<div class="bi"><label><span>EN</span>${one('en')}</label><label><span>TR</span>${one('tr')}</label></div>${hint(f)}</div>`}
+ case'text':case'url':case'email':return `<div class="fld"><label for="f-${p}">${esc(f.l)}</label><input id="f-${p}" type="${f.t}" data-p="${p}" value="${esc(v)}">${hint(f)}</div>`;
+ case'number':return `<div class="fld"><label for="f-${p}">${esc(f.l)}</label><input id="f-${p}" type="number" step="any" data-p="${p}" data-num value="${esc(v)}">${hint(f)}</div>`;
+ case'check':return `<div class="fld"><label class="chk"><input type="checkbox" data-p="${p}" data-bool${v?' checked':''}>${esc(f.l)}</label>${hint(f)}</div>`;
+ case'select':return `<div class="fld"><label for="f-${p}">${esc(f.l)}</label><select id="f-${p}" data-p="${p}">${f.o.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('')}</select>${hint(f)}</div>`;
+ case'tags':return `<div class="fld"><label for="f-${p}">${esc(f.l)}</label><input id="f-${p}" type="text" data-p="${p}" data-tags value="${esc((v||[]).map(tx).join(', '))}">${hint(f)}</div>`;
+ case'image':return `<div class="fld">${lbl(f)}<div class="img1">${v?`<img src="${esc(src(v))}" alt="">`:''}<div class="side"><input type="text" data-p="${p}" value="${esc(v)}" aria-label="${esc(f.l)} yolu"><div><button class="btn small" data-a="up1" data-p2="${p}"${f.max?` data-max="${f.max}"`:''}>Resim yükle</button></div></div></div>${hint(f)}</div>`;
+ case'images':return `<div class="fld">${lbl(f)}<div class="imgs">${(v||[]).map((s,i)=>`<div class="img"><img src="${esc(src(s))}" alt=""><code title="${esc(s)}">${esc(s)}</code><div class="ctl"><button class="ib" data-a="up" data-p2="${p}.${i}" aria-label="Sola">←</button><button class="ib" data-a="down" data-p2="${p}.${i}" aria-label="Sağa">→</button><button class="ib danger" data-a="del" data-p2="${p}.${i}" aria-label="Kaldır">✕</button></div></div>`).join('')}</div><button class="btn small" data-a="upadd" data-p2="${p}">+ Resim yükle</button>${hint(f)}</div>`;
+ case'group':return `<div class="grp">${lbl(f)}${f.f.map(x=>field(x,p+'.'+x.k)).join('')}</div>`;
+ case'bilist':return `<div class="fld">${lbl(f)}${(v||[]).map((it,i)=>`<div class="row2"><div class="bi"><label><span>EN</span><input type="text" data-p="${p}.${i}.en" value="${esc(it.en)}"></label><label><span>TR</span><input type="text" data-p="${p}.${i}.tr" value="${esc(it.tr)}"></label></div><button class="ib" data-a="up" data-p2="${p}.${i}" aria-label="Yukarı">↑</button><button class="ib danger" data-a="del" data-p2="${p}.${i}" aria-label="Sil">✕</button></div>`).join('')}<button class="btn small" data-a="addbi" data-p2="${p}">+ Öğe ekle</button></div>`;
+ case'projects':{const all=C.projects;const sel=(v||[]).filter(id=>all.some(x=>x.id===id));
+  return `<div class="fld">${lbl(f)}<div class="chips">${sel.map((id,i)=>`<span>${esc(tx(all.find(x=>x.id===id).name))}<button data-a="up" data-p2="${p}.${(v||[]).indexOf(id)}" aria-label="Öne al">↑</button><button data-a="del" data-p2="${p}.${(v||[]).indexOf(id)}" aria-label="Kaldır">✕</button></span>`).join('')||'<em style="color:var(--soft)">Seçili proje yok</em>'}</div>
+  <select data-addp="${p}" aria-label="Proje ekle"><option value="">+ Proje ekle…</option>${all.filter(x=>!sel.includes(x.id)).map(x=>`<option value="${esc(x.id)}">${esc(tx(x.name))}</option>`).join('')}</select>${hint(f)}</div>`}
+ case'list':{const a=v||[];return `<div class="fld">${lbl(f)}<div class="list">${a.map((it,i)=>{const ip=p+'.'+i;return `<details class="it" data-o="${ip}"${opened.has(ip)?' open':''}><summary><span class="ttl">${esc(tx(it[f.ti])||'(boş)')}</span>
+   <button class="ib" data-a="up" data-p2="${ip}" aria-label="Yukarı">↑</button><button class="ib" data-a="down" data-p2="${ip}" aria-label="Aşağı">↓</button><button class="ib danger" data-a="del" data-p2="${ip}" aria-label="Sil">✕</button></summary>
+   <div class="body">${f.f.map(x=>field(x,ip+'.'+x.k)).join('')}</div></details>`}).join('')}</div>
+   <button class="btn small" data-a="add" data-p2="${p}" data-s="${esc(JSON.stringify(f.f.map(x=>x.k)))}">+ Ekle</button></div>`}
+ }return''};
+const fieldDefs={};const reg=(p,f)=>{fieldDefs[p]=f};
+
+/* ---------- views ---------- */
+const projectsView=()=>`<div class="panel"><div class="ph"><div><h2>Projeler</h2><p>Sürükleyerek ya da oklarla sıralayın. Sıra, Projeler sayfasındaki sıradır.</p></div><button class="btn solid" data-a="newp">+ Yeni proje</button></div>
+ <div class="plist" id="plist">${C.projects.map((p,i)=>`<div class="prow${p.hidden?' off':''}" draggable="true" data-i="${i}"><span class="h" aria-hidden="true">⋮⋮</span><img src="${esc(p.cover[0]?src(p.cover[0]):'')}" alt="">
+  <div class="nm"><b>${esc(tx(p.name)||'(adsız)')} ${p.hidden?'<span class="badge">Gizli</span>':''}</b><span>${esc(tx(p.summary))}</span></div>
+  <div class="acts"><button class="ib" data-a="pup" data-i="${i}" aria-label="Yukarı">↑</button><button class="ib" data-a="pdown" data-i="${i}" aria-label="Aşağı">↓</button>
+  <button class="btn small" data-a="phide" data-i="${i}">${p.hidden?'Göster':'Gizle'}</button><button class="btn small solid" data-a="pedit" data-i="${i}">Düzenle</button><button class="ib danger" data-a="pdel" data-i="${i}" aria-label="Sil">✕</button></div></div>`).join('')}</div></div>`;
+const projectView=()=>{const p=C.projects[edit];return `<div class="panel"><div class="ph"><div><button class="btn small" data-a="back">← Projeler</button><h2 style="margin-top:12px">${esc(tx(p.name)||'Yeni proje')}</h2></div>
+ <div style="display:flex;gap:8px"><button class="btn small" data-a="pdup" data-i="${edit}">Kopyasını oluştur</button><button class="btn small danger" data-a="pdel" data-i="${edit}">Projeyi sil</button></div></div>
+ <p class="note">Önce Türkçe ve İngilizce iki alanı da doldurun; boş bırakılan Türkçe alanlarda İngilizce metin görünür.</p>
+ ${S.project.map(f=>field(f,`projects.${edit}.${f.k}`)).join('')}</div>`};
+const formView=(title,desc,defs,base)=>`<div class="panel"><div class="ph"><div><h2>${title}</h2>${desc?`<p>${desc}</p>`:''}</div></div>${Array.isArray(defs)?defs.map(f=>field(f,base+'.'+f.k)).join(''):field({...defs,l:''},base)}</div>`;
+const draw=()=>{const y=scrollY;const m=$('#main');if(!m)return;
+ m.innerHTML=view==='projects'?projectsView():view==='project'?projectView():
+  view==='home'?formView('Ana sayfa','Giriş yazısı, fotoğraf, alan kartları ve öne çıkan projeler.',S.home,'home'):
+  view==='contact'?formView('İletişim','Her sayfanın altındaki iletişim kutusu.',S.contact,'contact'):
+  view==='research'?formView('Araştırma','CV sayfasındaki sonuçlar ve yayınlar.',S.research,'research'):
+  formView(VIEWS.find(v=>v[0]===view)[1],view==='more'?'Projeler sayfasının altındaki kısa liste.':'CV sayfasında görünür.',S[view],view);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view||(view==='project'&&b.dataset.v==='projects')));
+ scrollTo(0,y);status()};
+
+/* ---------- structure ---------- */
+const parentOf=p=>{const ks=p.split('.');const i=+ks.pop();return[get(ks.join('.')),i]};
+const findDef=(p)=>{const ks=p.split('.');let defs=null,root=ks[0];
+ if(root==='projects'){defs={t:'list',f:S.project};ks.shift()}else if(Array.isArray(S[root])){defs={t:'group',f:S[root]};ks.shift()}else{defs=S[root];ks.shift()}
+ let d=defs;for(const k of ks){if(d.t==='list'){if(/^\d+$/.test(k)){d={t:'group',f:d.f};continue}}if(d.t==='group'){d=d.f.find(x=>x.k===k);if(!d)return null}}return d};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!C)return;const a=b.dataset.a,p=b.dataset.p2,i=+b.dataset.i;
+ if(b.closest('summary'))e.preventDefault();
+ const mv=(arr,from,to)=>{if(to<0||to>=arr.length)return;arr.splice(to,0,arr.splice(from,1)[0])};
+ switch(a){
+  case'up':case'down':{const[arr,k]=parentOf(p);mv(arr,k,a==='up'?k-1:k+1);break}
+  case'del':{const[arr,k]=parentOf(p);const v=arr[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&!confirm('Bu öğe silinsin mi?'))return;arr.splice(k,1);break}
+  case'add':{const d=findDef(p);const arr=get(p);arr.push(Object.fromEntries(d.f.map(x=>[x.k,blank(x)])));opened.add(p+'.'+(arr.length-1));break}
+  case'addbi':get(p).push({en:'',tr:''});break;
+  case'up1':pickImage(path=>set(p,path),+b.dataset.max||0);return;
+  case'upadd':pickImage(path=>get(p).push(path));return;
+  case'newp':{const n=Object.fromEntries(S.project.map(x=>[x.k,blank(x)]));n.id='yeni-proje-'+(C.projects.length+1);n.hidden=true;C.projects.unshift(n);edit=0;view='project';toast('Yeni proje gizli olarak eklendi. Hazır olunca "Sitede gizle" işaretini kaldırın.');break}
+  case'pedit':edit=i;view='project';draw();scrollTo(0,0);return;
+  case'back':view='projects';break;
+  case'pup':case'pdown':mv(C.projects,i,a==='pup'?i-1:i+1);break;
+  case'phide':C.projects[i].hidden=!C.projects[i].hidden;break;
+  case'pdup':{const c=JSON.parse(JSON.stringify(C.projects[i]));c.id=c.id+'-kopya';c.hidden=true;c.name={en:tx(c.name.en)+' (copy)',tr:tx(c.name.tr)+' (kopya)'};C.projects.splice(i+1,0,c);edit=i+1;break}
+  case'pdel':{const p0=C.projects[i];if(!confirm('"'+tx(p0.name)+'" projesi silinsin mi? Yayınlamadan önce "Değişiklikleri geri al" ile geri getirebilirsiniz.'))return;
+   C.projects.splice(i,1);C.home.featured=C.home.featured.filter(x=>x!==p0.id);C.home.areas.forEach(a=>a.projects=a.projects.filter(x=>x!==p0.id));view='projects';break}
+  case'pub':publish();return;
+  case'undo':if(confirm('Yayınlanmamış tüm değişiklikler silinsin mi?')){C=JSON.parse(orig);staged={};try{localStorage.removeItem('cms-draft')}catch(x){}if(view==='project')view='projects';draw()}return;
+  case'prev':{let j=JSON.stringify(C);for(const[k,v]of Object.entries(staged))j=j.split('"'+k+'"').join('"'+v.url+'"');try{localStorage.setItem('cms-preview',j)}catch(x){try{localStorage.setItem('cms-preview',JSON.stringify(C))}catch(y){}toast('Önizlemeye yeni resimler sığmadı; yayınlandıktan sonra görünecekler.')}window.open('../?preview=1#'+(view==='project'?'projects/'+C.projects[edit].id:view==='projects'||view==='more'?'projects':['experience','education','research','skills'].includes(view)?'cv':''),'cms-preview');return}
+  case'out':if(dirty()&&!confirm('Yayınlanmamış değişiklikler bu cihazda taslak olarak kalır. Çıkış yapılsın mı?'))return;tok='';C=null;try{localStorage.removeItem('cms-token');sessionStorage.removeItem('cms-token')}catch(x){}loginView();return;
+  default:return}
+ touch();draw()});
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.p||!C)return;let v=el.value;
+ if('bool' in el.dataset)v=el.checked;else if('num' in el.dataset)v=el.value===''?0:Number(el.value);else if('tags' in el.dataset)v=el.value.split(',').map(s=>s.trim()).filter(Boolean);
+ const p=el.dataset.p;if(/^projects\.\d+\.id$/.test(p)){const old=get(p);v=v.toLowerCase();C.home.featured=C.home.featured.map(x=>x===old?v:x);C.home.areas.forEach(a=>a.projects=a.projects.map(x=>x===old?v:x))}
+ set(p,v);touch();
+ if(el.tagName==='SELECT'||el.type==='checkbox'||(el.dataset.p.endsWith('.src')||/\.photo$/.test(el.dataset.p)))draw();
+ else{const d=el.closest('details.it');if(d){const f=findDef(d.dataset.o.split('.').slice(0,-1).join('.'));if(f&&f.ti){const it=get(d.dataset.o);d.querySelector('.ttl').textContent=tx(it[f.ti])||'(boş)'}}}});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-addp]');if(!s||!s.value)return;get(s.dataset.addp).push(s.value);touch();draw()});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.it'))d.open?opened.add(d.dataset.o):opened.delete(d.dataset.o)},true);
+let dragI=-1;
+document.addEventListener('dragstart',e=>{const r=e.target.closest('.prow');if(!r)return;dragI=+r.dataset.i;r.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',r.dataset.i)}catch(x){}});
+document.addEventListener('dragover',e=>{const r=e.target.closest('.prow');if(!r||dragI<0)return;e.preventDefault();document.querySelectorAll('.prow.over').forEach(x=>x.classList.remove('over'));r.classList.add('over')});
+document.addEventListener('drop',e=>{const r=e.target.closest('.prow');if(!r||dragI<0)return;e.preventDefault();const to=+r.dataset.i;const it=C.projects.splice(dragI,1)[0];C.projects.splice(to,0,it);dragI=-1;touch();draw()});
+document.addEventListener('dragend',()=>{dragI=-1;document.querySelectorAll('.prow').forEach(x=>x.classList.remove('drag','over'))});
+addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+
+/* ---------- shells ---------- */
+const shell=()=>{$('#topbtns').innerHTML=`<button class="btn ghost" data-a="prev">Önizle</button><button class="btn ghost" id="undo" data-a="undo">Değişiklikleri geri al</button><button class="btn solid" id="pub" data-a="pub">Yayınla</button><button class="btn ghost" data-a="out">Çıkış</button>`;
+ $('#app').innerHTML=`<div class="wrap"><nav aria-label="Bölümler">${VIEWS.map(([k,t])=>k==='-'?'<hr>':`<button data-v="${k}">${t}</button>`).join('')}<hr><a class="btn small" href="../" target="_blank" rel="noopener">Siteyi aç ↗</a></nav><main id="main"></main></div>`;
+ $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;draw();scrollTo(0,0)});
+ draw()};
+const loginView=(err)=>{$('#topbtns').innerHTML='';status();
+ $('#app').innerHTML=`<div class="login"><div class="panel"><h2 style="font-size:30px">Giriş</h2>
+ <p>Panel, değişiklikleri doğrudan GitHub'daki <b>${O}/${R}</b> reposuna kaydeder. Bunun için bir kez GitHub erişim anahtarı oluşturmanız gerekir:</p>
+ <ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub'da yeni anahtar sayfasını açın ↗</a> (Fine-grained token).</li>
+ <li><b>Repository access</b> → <i>Only select repositories</i> → <b>portfolio</b>.</li>
+ <li><b>Permissions</b> → <b>Contents</b> → <i>Read and write</i>. Başka izin gerekmez.</li>
+ <li>Anahtarı oluşturup aşağıya yapıştırın.</li></ol>
+ <form id="lf"><div class="fld"><label for="tk">GitHub erişim anahtarı</label><input id="tk" type="password" autocomplete="off" spellcheck="false" required></div>
+ <label class="chk" style="margin-bottom:16px"><input type="checkbox" id="rm" checked> Bu cihazda hatırla</label>
+ <button class="btn solid" type="submit">Giriş yap</button>${err?`<p class="err">${esc(err)}</p>`:''}</form>
+ <p style="color:var(--soft);font-size:13.5px;margin:18px 0 0">Anahtar yalnızca bu tarayıcıda saklanır ve sadece GitHub'a gönderilir. Paylaşılan bir bilgisayarda "hatırla" işaretini kaldırın.</p></div></div>`;
+ $('#lf').addEventListener('submit',e=>{e.preventDefault();tok=$('#tk').value.trim();if(tok)login($('#rm').checked)})};
+if(tok)login(!!(()=>{try{return localStorage.getItem('cms-token')}catch(e){}})());else loginView();
+}
+</script>
+</body>
+</html>
