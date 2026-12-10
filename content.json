@@ -87,189 +87,6 @@
  },
  "projects": [
   {
-   "id": "periapsis",
-   "hidden": false,
-   "cat": "games",
-   "name": {
-    "en": "Periapsis",
-    "tr": "Periapsis"
-   },
-   "kicker": {
-    "en": "Game engine · C++",
-    "tr": "Oyun motoru · C++"
-   },
-   "cover": [
-    "assets/peri_8_5.jpg"
-   ],
-   "coverStyle": "",
-   "summary": {
-    "en": "A C++ game engine I wrote from scratch, with a small space-station survival game and a real-time black hole running inside it.",
-    "tr": "Sıfırdan yazdığım bir C++ oyun motoru; içinde küçük bir uzay istasyonu hayatta kalma oyunu ve gerçek zamanlı bir kara delik çalışıyor."
-   },
-   "tags": [
-    "C++20",
-    "OpenGL",
-    "GLSL",
-    "SDL3"
-   ],
-   "key": {
-    "value": "249",
-    "label": {
-     "en": "commits, solo",
-     "tr": "commit, tek kişi"
-    }
-   },
-   "lead": {
-    "en": "I built Periapsis to find out whether I could write my own engine and make a small game in it. The black hole is there to put the shaders and the renderer under real load.",
-    "tr": "Periapsis'i kendi motorumu yazıp içinde küçük bir oyun kurgulayabildiğimi görmek için yaptım. Kara delik, shader ve render katmanını gerçek yük altında sınamak için orada."
-   },
-   "works": {
-    "en": "",
-    "tr": ""
-   },
-   "facts": [
-    {
-     "label": {
-      "en": "Role",
-      "tr": "Rol"
-     },
-     "value": {
-      "en": "Solo developer",
-      "tr": "Tek geliştirici"
-     }
-    },
-    {
-     "label": {
-      "en": "Period",
-      "tr": "Dönem"
-     },
-     "value": {
-      "en": "Aug 2026",
-      "tr": "Ağu 2026"
-     }
-    },
-    {
-     "label": {
-      "en": "Status",
-      "tr": "Durum"
-     },
-     "value": {
-      "en": "Engine test bed, vertical slice",
-      "tr": "Motor deneme alanı, vertical slice"
-     }
-    },
-    {
-     "label": {
-      "en": "Stack",
-      "tr": "Teknoloji"
-     },
-     "value": {
-      "en": "C++20 · SDL3 · OpenGL 3.3 · GLSL · CMake",
-      "tr": "C++20 · SDL3 · OpenGL 3.3 · GLSL · CMake"
-     }
-    }
-   ],
-   "numbers": [
-    {
-     "value": "0",
-     "label": {
-      "en": "warnings at -Wall -Wextra -Wpedantic",
-      "tr": "uyarı (-Wall -Wextra -Wpedantic)"
-     }
-    },
-    {
-     "value": "~8",
-     "label": {
-      "en": "coupled station simulations",
-      "tr": "birbirine bağlı simülasyon"
-     }
-    },
-    {
-     "value": "48 kHz",
-     "label": {
-      "en": "audio synthesised at runtime",
-      "tr": "çalışma anında sentezlenen ses"
-     }
-    },
-    {
-     "value": "1 seed",
-     "label": {
-      "en": "reproduces any run",
-      "tr": "her oyunu yeniden üretir"
-     }
-    }
-   ],
-   "highlights": [
-    {
-     "title": {
-      "en": "Physically based lensing",
-      "tr": "Fiziksel olarak doğru merceklenme"
-     },
-     "text": {
-      "en": "Light bending in the Schwarzschild metric is integrated numerically once on the CPU and stored in a lookup texture; per pixel, the shader only reads it.",
-      "tr": "Schwarzschild metriğinde ışığın sapması CPU'da bir kez sayısal olarak hesaplanıp bir arama dokusuna yazılıyor; shader piksel başına yalnızca okuyor."
-     }
-    },
-    {
-     "title": {
-      "en": "Relativistic accretion disk",
-      "tr": "Göreli yığılma diski"
-     },
-     "text": {
-      "en": "Blackbody colour, Doppler shift, gravitational redshift and beaming; the station's orbital speed adds aberration.",
-      "tr": "Kara cisim rengi, Doppler kayması, kütleçekimsel kızıla kayma ve ışınlama; istasyonun yörünge hızı aberasyon ekliyor."
-     }
-    },
-    {
-     "title": {
-      "en": "Coupled station systems",
-      "tr": "Birbirine bağlı istasyon sistemleri"
-     },
-     "text": {
-      "en": "Power, cooling, a two-zone gas model and life support affect each other. The simulation is the single authority; render and audio only read.",
-      "tr": "Güç, soğutma, iki bölmeli gaz modeli ve yaşam desteği birbirini etkiliyor. Simülasyon tek otorite; render ve ses yalnızca okuyor."
-     }
-    },
-    {
-     "title": {
-      "en": "Nothing off the shelf",
-      "tr": "Hazır bileşen yok"
-     },
-     "text": {
-      "en": "Synthesised audio with occlusion between rooms, an OBJ loader, a bitmap-font HUD and a seeded scenario director.",
-      "tr": "Bölmeler arası oklüzyonlu sentez ses, OBJ yükleyici, bitmap font HUD ve seed'li senaryo yönetmeni."
-     }
-    }
-   ],
-   "gallery": [
-    {
-     "src": "assets/peri_6_5.jpg",
-     "caption": {
-      "en": "Disk light bending around the shadow",
-      "tr": "Disk ışığı gölgenin etrafında bükülüyor"
-     },
-     "style": ""
-    },
-    {
-     "src": "assets/peri_9_5.jpg",
-     "caption": {
-      "en": "Lensed star field",
-      "tr": "Merceklenen yıldız alanı"
-     },
-     "style": ""
-    },
-    {
-     "src": "assets/peri_window.jpg",
-     "caption": {
-      "en": "Observation window inside the station",
-      "tr": "İstasyon içinden gözlem penceresi"
-     },
-     "style": ""
-    }
-   ],
-   "links": []
-  },
-  {
    "id": "bci",
    "hidden": false,
    "cat": "eng",
@@ -466,212 +283,6 @@
      "url": "https://github.com/YigitSaglam1/Experiment_GUI"
     }
    ]
-  },
-  {
-   "id": "magicduel",
-   "hidden": false,
-   "cat": "games",
-   "name": {
-    "en": "MagicDuel",
-    "tr": "MagicDuel"
-   },
-   "kicker": {
-    "en": "Multiplayer · netcode · game systems",
-    "tr": "Çok oyunculu · netcode · oyun sistemleri"
-   },
-   "cover": [
-    "assets/md_gravity.jpg"
-   ],
-   "coverStyle": "",
-   "summary": {
-    "en": "First-person 1v1 and 3v3 spell duels with server-authoritative multiplayer. A solo greybox prototype.",
-    "tr": "Sunucu-otoriter çok oyunculu, birinci şahıs 1v1 ve 3v3 büyü düelloları. Tek başıma geliştirdiğim greybox prototip."
-   },
-   "tags": [
-    "Unity 6",
-    "C#",
-    "Photon Fusion 2"
-   ],
-   "key": {
-    "value": "600+",
-    "label": {
-     "en": "automated tests",
-     "tr": "otomatik test"
-    }
-   },
-   "lead": {
-    "en": "I built a deterministic single-player core first and put server-authoritative netcode on top of it.",
-    "tr": "Önce deterministik tek oyunculu çekirdeği kurdum, sunucu-otoriter netcode'u onun üstüne koydum."
-   },
-   "works": {
-    "en": "**Working today:** multiplayer lobby, dedicated-server framework, 1v1 and 3v3 duels, all spells, movement and server sync.",
-    "tr": "**Şu an çalışanlar:** çok oyunculu lobi, dedicated server altyapısı, 1v1 ve 3v3 düellolar, tüm büyüler, hareket ve sunucu senkronu."
-   },
-   "facts": [
-    {
-     "label": {
-      "en": "Role",
-      "tr": "Rol"
-     },
-     "value": {
-      "en": "Solo developer",
-      "tr": "Tek geliştirici"
-     }
-    },
-    {
-     "label": {
-      "en": "Period",
-      "tr": "Dönem"
-     },
-     "value": {
-      "en": "Nov 2026 – now",
-      "tr": "Kas 2026 – sürüyor"
-     }
-    },
-    {
-     "label": {
-      "en": "Status",
-      "tr": "Durum"
-     },
-     "value": {
-      "en": "Greybox prototype",
-      "tr": "Greybox prototip"
-     }
-    },
-    {
-     "label": {
-      "en": "Stack",
-      "tr": "Teknoloji"
-     },
-     "value": {
-      "en": "Unity 6 · C# · Photon Fusion 2",
-      "tr": "Unity 6 · C# · Photon Fusion 2"
-     }
-    }
-   ],
-   "numbers": [
-    {
-     "value": "50 Hz",
-     "label": {
-      "en": "fixed simulation step",
-      "tr": "sabit simülasyon adımı"
-     }
-    },
-    {
-     "value": "11",
-     "label": {
-      "en": "spells",
-      "tr": "büyü"
-     }
-    },
-    {
-     "value": "200 ms",
-     "label": {
-      "en": "lag compensation window",
-      "tr": "gecikme telafisi penceresi"
-     }
-    },
-    {
-     "value": "1v1 · 3v3",
-     "label": {
-      "en": "match modes",
-      "tr": "maç modu"
-     }
-    }
-   ],
-   "highlights": [
-    {
-     "title": {
-      "en": "Fixed step without drift",
-      "tr": "Kaymayan sabit adım"
-     },
-     "text": {
-      "en": "Time comes from an integer tick counter, catch-up is bounded so a slow frame never spirals, and rendering interpolates between steps.",
-      "tr": "Zaman tamsayı tick sayacından geliyor; yetişme sınırlı, yavaş kare sarmala girmiyor; render adımlar arasında enterpole ediliyor."
-     }
-    },
-    {
-     "title": {
-      "en": "Server authority",
-      "tr": "Sunucu otoritesi"
-     },
-     "text": {
-      "en": "Client prediction, lag compensation, line-of-sight fog of war, dedicated-server mode and a lobby.",
-      "tr": "İstemci tahmini, gecikme telafisi, görüşe dayalı sis, dedicated server modu ve lobi."
-     }
-    },
-    {
-     "title": {
-      "en": "Rules as data",
-      "tr": "Veri olarak kurallar"
-     },
-     "text": {
-      "en": "Every number lives in JSON; a validator refuses to start a duel on a broken config.",
-      "tr": "Bütün sayılar JSON'da; doğrulayıcı hatalı yapılandırmada düelloyu başlatmıyor."
-     }
-    },
-    {
-     "title": {
-      "en": "Bots through the player's door",
-      "tr": "Oyuncuyla aynı kapıdan botlar"
-     },
-     "text": {
-      "en": "Bots use the same command API as players, with perception delay and no vision through walls. Every round leaves CSV telemetry.",
-      "tr": "Botlar oyuncuyla aynı komut API'sini kullanıyor; algı gecikmesi var, duvar arkasını görmüyorlar. Her raunt CSV telemetri bırakıyor."
-     }
-    }
-   ],
-   "gallery": [
-    {
-     "src": "assets/md_meteor.jpg",
-     "caption": {
-      "en": "Meteor at full charge",
-      "tr": "Meteor, tam güç"
-     },
-     "style": ""
-    },
-    {
-     "src": "assets/md_barrier.jpg",
-     "caption": {
-      "en": "Rune barrier breaking",
-      "tr": "Rünlü bariyerin kırılması"
-     },
-     "style": ""
-    },
-    {
-     "src": "assets/md_prism.jpg",
-     "caption": {
-      "en": "Prism merge",
-      "tr": "Prizma, birleşme anı"
-     },
-     "style": ""
-    },
-    {
-     "src": "assets/md_pulse.jpg",
-     "caption": {
-      "en": "Pulse wave",
-      "tr": "Darbe dalgası"
-     },
-     "style": ""
-    },
-    {
-     "src": "assets/md_swarm.jpg",
-     "caption": {
-      "en": "Swarm before launch",
-      "tr": "Sürü, fırlatmadan önce"
-     },
-     "style": ""
-    },
-    {
-     "src": "assets/md_forest.jpg",
-     "caption": {
-      "en": "Forest arena",
-      "tr": "Orman arenası"
-     },
-     "style": ""
-    }
-   ],
-   "links": []
   },
   {
    "id": "labview",
@@ -1441,6 +1052,395 @@
     }
    ],
    "links": []
+  },
+  {
+   "id": "magicduel",
+   "hidden": false,
+   "cat": "games",
+   "name": {
+    "en": "MagicDuel",
+    "tr": "MagicDuel"
+   },
+   "kicker": {
+    "en": "Multiplayer · netcode · game systems",
+    "tr": "Çok oyunculu · netcode · oyun sistemleri"
+   },
+   "cover": [
+    "assets/md_gravity.jpg"
+   ],
+   "coverStyle": "",
+   "summary": {
+    "en": "First-person 1v1 and 3v3 spell duels with server-authoritative multiplayer. A solo greybox prototype.",
+    "tr": "Sunucu-otoriter çok oyunculu, birinci şahıs 1v1 ve 3v3 büyü düelloları. Tek başıma geliştirdiğim greybox prototip."
+   },
+   "tags": [
+    "Unity 6",
+    "C#",
+    "Photon Fusion 2"
+   ],
+   "key": {
+    "value": "600+",
+    "label": {
+     "en": "automated tests",
+     "tr": "otomatik test"
+    }
+   },
+   "lead": {
+    "en": "I built a deterministic single-player core first and put server-authoritative netcode on top of it.",
+    "tr": "Önce deterministik tek oyunculu çekirdeği kurdum, sunucu-otoriter netcode'u onun üstüne koydum."
+   },
+   "works": {
+    "en": "**Working today:** multiplayer lobby, dedicated-server framework, 1v1 and 3v3 duels, all spells, movement and server sync.",
+    "tr": "**Şu an çalışanlar:** çok oyunculu lobi, dedicated server altyapısı, 1v1 ve 3v3 düellolar, tüm büyüler, hareket ve sunucu senkronu."
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Role",
+      "tr": "Rol"
+     },
+     "value": {
+      "en": "Solo developer",
+      "tr": "Tek geliştirici"
+     }
+    },
+    {
+     "label": {
+      "en": "Period",
+      "tr": "Dönem"
+     },
+     "value": {
+      "en": "Nov 2026 – now",
+      "tr": "Kas 2026 – sürüyor"
+     }
+    },
+    {
+     "label": {
+      "en": "Status",
+      "tr": "Durum"
+     },
+     "value": {
+      "en": "Greybox prototype",
+      "tr": "Greybox prototip"
+     }
+    },
+    {
+     "label": {
+      "en": "Stack",
+      "tr": "Teknoloji"
+     },
+     "value": {
+      "en": "Unity 6 · C# · Photon Fusion 2",
+      "tr": "Unity 6 · C# · Photon Fusion 2"
+     }
+    }
+   ],
+   "numbers": [
+    {
+     "value": "50 Hz",
+     "label": {
+      "en": "fixed simulation step",
+      "tr": "sabit simülasyon adımı"
+     }
+    },
+    {
+     "value": "11",
+     "label": {
+      "en": "spells",
+      "tr": "büyü"
+     }
+    },
+    {
+     "value": "200 ms",
+     "label": {
+      "en": "lag compensation window",
+      "tr": "gecikme telafisi penceresi"
+     }
+    },
+    {
+     "value": "1v1 · 3v3",
+     "label": {
+      "en": "match modes",
+      "tr": "maç modu"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "title": {
+      "en": "Fixed step without drift",
+      "tr": "Kaymayan sabit adım"
+     },
+     "text": {
+      "en": "Time comes from an integer tick counter, catch-up is bounded so a slow frame never spirals, and rendering interpolates between steps.",
+      "tr": "Zaman tamsayı tick sayacından geliyor; yetişme sınırlı, yavaş kare sarmala girmiyor; render adımlar arasında enterpole ediliyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Server authority",
+      "tr": "Sunucu otoritesi"
+     },
+     "text": {
+      "en": "Client prediction, lag compensation, line-of-sight fog of war, dedicated-server mode and a lobby.",
+      "tr": "İstemci tahmini, gecikme telafisi, görüşe dayalı sis, dedicated server modu ve lobi."
+     }
+    },
+    {
+     "title": {
+      "en": "Rules as data",
+      "tr": "Veri olarak kurallar"
+     },
+     "text": {
+      "en": "Every number lives in JSON; a validator refuses to start a duel on a broken config.",
+      "tr": "Bütün sayılar JSON'da; doğrulayıcı hatalı yapılandırmada düelloyu başlatmıyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Bots through the player's door",
+      "tr": "Oyuncuyla aynı kapıdan botlar"
+     },
+     "text": {
+      "en": "Bots use the same command API as players, with perception delay and no vision through walls. Every round leaves CSV telemetry.",
+      "tr": "Botlar oyuncuyla aynı komut API'sini kullanıyor; algı gecikmesi var, duvar arkasını görmüyorlar. Her raunt CSV telemetri bırakıyor."
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/md_meteor.jpg",
+     "caption": {
+      "en": "Meteor at full charge",
+      "tr": "Meteor, tam güç"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/md_barrier.jpg",
+     "caption": {
+      "en": "Rune barrier breaking",
+      "tr": "Rünlü bariyerin kırılması"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/md_prism.jpg",
+     "caption": {
+      "en": "Prism merge",
+      "tr": "Prizma, birleşme anı"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/md_pulse.jpg",
+     "caption": {
+      "en": "Pulse wave",
+      "tr": "Darbe dalgası"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/md_swarm.jpg",
+     "caption": {
+      "en": "Swarm before launch",
+      "tr": "Sürü, fırlatmadan önce"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/md_forest.jpg",
+     "caption": {
+      "en": "Forest arena",
+      "tr": "Orman arenası"
+     },
+     "style": ""
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "periapsis",
+   "hidden": false,
+   "cat": "games",
+   "name": {
+    "en": "Periapsis",
+    "tr": "Periapsis"
+   },
+   "kicker": {
+    "en": "Game engine · C++",
+    "tr": "Oyun motoru · C++"
+   },
+   "cover": [
+    "assets/peri_8_5.jpg"
+   ],
+   "coverStyle": "",
+   "summary": {
+    "en": "A C++ game engine I wrote from scratch, with a small space-station survival game and a real-time black hole running inside it.",
+    "tr": "Sıfırdan yazdığım bir C++ oyun motoru; içinde küçük bir uzay istasyonu hayatta kalma oyunu ve gerçek zamanlı bir kara delik çalışıyor."
+   },
+   "tags": [
+    "C++20",
+    "OpenGL",
+    "GLSL",
+    "SDL3"
+   ],
+   "key": {
+    "value": "249",
+    "label": {
+     "en": "commits, solo",
+     "tr": "commit, tek kişi"
+    }
+   },
+   "lead": {
+    "en": "I built Periapsis to find out whether I could write my own engine and make a small game in it. The black hole is there to put the shaders and the renderer under real load.",
+    "tr": "Periapsis'i kendi motorumu yazıp içinde küçük bir oyun kurgulayabildiğimi görmek için yaptım. Kara delik, shader ve render katmanını gerçek yük altında sınamak için orada."
+   },
+   "works": {
+    "en": "",
+    "tr": ""
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Role",
+      "tr": "Rol"
+     },
+     "value": {
+      "en": "Solo developer",
+      "tr": "Tek geliştirici"
+     }
+    },
+    {
+     "label": {
+      "en": "Period",
+      "tr": "Dönem"
+     },
+     "value": {
+      "en": "Aug 2026",
+      "tr": "Ağu 2026"
+     }
+    },
+    {
+     "label": {
+      "en": "Status",
+      "tr": "Durum"
+     },
+     "value": {
+      "en": "Engine test bed, vertical slice",
+      "tr": "Motor deneme alanı, vertical slice"
+     }
+    },
+    {
+     "label": {
+      "en": "Stack",
+      "tr": "Teknoloji"
+     },
+     "value": {
+      "en": "C++20 · SDL3 · OpenGL 3.3 · GLSL · CMake",
+      "tr": "C++20 · SDL3 · OpenGL 3.3 · GLSL · CMake"
+     }
+    }
+   ],
+   "numbers": [
+    {
+     "value": "0",
+     "label": {
+      "en": "warnings at -Wall -Wextra -Wpedantic",
+      "tr": "uyarı (-Wall -Wextra -Wpedantic)"
+     }
+    },
+    {
+     "value": "~8",
+     "label": {
+      "en": "coupled station simulations",
+      "tr": "birbirine bağlı simülasyon"
+     }
+    },
+    {
+     "value": "48 kHz",
+     "label": {
+      "en": "audio synthesised at runtime",
+      "tr": "çalışma anında sentezlenen ses"
+     }
+    },
+    {
+     "value": "1 seed",
+     "label": {
+      "en": "reproduces any run",
+      "tr": "her oyunu yeniden üretir"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "title": {
+      "en": "Physically based lensing",
+      "tr": "Fiziksel olarak doğru merceklenme"
+     },
+     "text": {
+      "en": "Light bending in the Schwarzschild metric is integrated numerically once on the CPU and stored in a lookup texture; per pixel, the shader only reads it.",
+      "tr": "Schwarzschild metriğinde ışığın sapması CPU'da bir kez sayısal olarak hesaplanıp bir arama dokusuna yazılıyor; shader piksel başına yalnızca okuyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Relativistic accretion disk",
+      "tr": "Göreli yığılma diski"
+     },
+     "text": {
+      "en": "Blackbody colour, Doppler shift, gravitational redshift and beaming; the station's orbital speed adds aberration.",
+      "tr": "Kara cisim rengi, Doppler kayması, kütleçekimsel kızıla kayma ve ışınlama; istasyonun yörünge hızı aberasyon ekliyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Coupled station systems",
+      "tr": "Birbirine bağlı istasyon sistemleri"
+     },
+     "text": {
+      "en": "Power, cooling, a two-zone gas model and life support affect each other. The simulation is the single authority; render and audio only read.",
+      "tr": "Güç, soğutma, iki bölmeli gaz modeli ve yaşam desteği birbirini etkiliyor. Simülasyon tek otorite; render ve ses yalnızca okuyor."
+     }
+    },
+    {
+     "title": {
+      "en": "Nothing off the shelf",
+      "tr": "Hazır bileşen yok"
+     },
+     "text": {
+      "en": "Synthesised audio with occlusion between rooms, an OBJ loader, a bitmap-font HUD and a seeded scenario director.",
+      "tr": "Bölmeler arası oklüzyonlu sentez ses, OBJ yükleyici, bitmap font HUD ve seed'li senaryo yönetmeni."
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/peri_6_5.jpg",
+     "caption": {
+      "en": "Disk light bending around the shadow",
+      "tr": "Disk ışığı gölgenin etrafında bükülüyor"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/peri_9_5.jpg",
+     "caption": {
+      "en": "Lensed star field",
+      "tr": "Merceklenen yıldız alanı"
+     },
+     "style": ""
+    },
+    {
+     "src": "assets/peri_window.jpg",
+     "caption": {
+      "en": "Observation window inside the station",
+      "tr": "İstasyon içinden gözlem penceresi"
+     },
+     "style": ""
+    }
+   ],
+   "links": []
   }
  ],
  "more": [
@@ -1465,25 +1465,6 @@
   },
   {
    "name": {
-    "en": "Ser BubbleHelm",
-    "tr": "Ser BubbleHelm"
-   },
-   "meta": {
-    "en": "Team game · developer, one of three designers",
-    "tr": "Ekip oyunu · geliştirici, üç tasarımcıdan biri"
-   },
-   "text": {
-    "en": "A team project with a live Steam page; release date to be announced.",
-    "tr": "Steam sayfası yayında olan bir ekip projesi; çıkış tarihi henüz belli değil."
-   },
-   "url": "https://store.steampowered.com/app/4280770/Ser_BubbleHelm/",
-   "linkLabel": {
-    "en": "Steam",
-    "tr": "Steam"
-   }
-  },
-  {
-   "name": {
     "en": "MAYZA",
     "tr": "MAYZA"
    },
@@ -1499,6 +1480,25 @@
    "linkLabel": {
     "en": "mayza.lumiverion.com",
     "tr": "mayza.lumiverion.com"
+   }
+  },
+  {
+   "name": {
+    "en": "Ser BubbleHelm",
+    "tr": "Ser BubbleHelm"
+   },
+   "meta": {
+    "en": "Team game · developer, one of three designers",
+    "tr": "Ekip oyunu · geliştirici, üç tasarımcıdan biri"
+   },
+   "text": {
+    "en": "A team project with a live Steam page; release date to be announced.",
+    "tr": "Steam sayfası yayında olan bir ekip projesi; çıkış tarihi henüz belli değil."
+   },
+   "url": "https://store.steampowered.com/app/4280770/Ser_BubbleHelm/",
+   "linkLabel": {
+    "en": "Steam",
+    "tr": "Steam"
    }
   },
   {
