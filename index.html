@@ -1,451 +1,386 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yiğit Sağlam portföy</title>
-<meta name="claude:search" content="Bir oyun ve simülasyon geliştiricisinin portföy sitesi. Her proje kendi sekmesinde, projeden alınmış gerçek görüntüler, oyun videosu, öne çıkan teknik başarılar ve sayılarla anlatılıyor. Özel motor, kara delik render'ı, bulmaca üretici, netcode, FFT okyanus, LabVIEW test tezgâhı ve EEG deneyleri içerir. Ayrıca basılı bir özgeçmiş sayfası gibi tasarlanmış bir CV sekmesi var. Seviye seçme ekranı gibi sekmeli bir proje dosyası.">
+<title>Abdullah Yiğit Sağlam</title>
+<meta name="claude:search" content="Personal portfolio of an engineer and game developer, laid out like an engineer's notebook: drawing sheets on graph paper, each project with a title block, real captures, figures and results. Covers a custom C++ engine with black-hole rendering, multiplayer spell duels, a puzzle content pipeline, an EEG brain-computer interface thesis, a LabVIEW motor test bench and an autonomous forklift. English and Turkish, with a capability matrix, experience timeline and publications.">
+<meta name="description" content="Abdullah Yiğit Sağlam: engineer and developer for games, simulation and embedded systems. Projects, research and CV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  occasion, for people hiring engineers: confident and precise, the work does the talking
-   IDEA   a game's level-select screen: every project is a stage with its own world, colour and real footage
-   PICTURE overview opens on a mosaic of real captures (black-hole video, spells, ocean, puzzle, EEG game); each tab opens on its own footage; the CV is a printed sheet
-   COLOUR white / near-black ground and ink; each project brings its own band and accent; site accent signal red
-   TYPE   Archivo expanded 800 display + Inter text
-   LAYOUT slim bar and tabs on top; overview: name and figures across the top, mosaic full width, cards below; CV: sheet with a skills rail, rail drops below on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#121317,#eceef2);--soft:light-dark(#555962,#a4a8b2);--rule:light-dark(#e4e5e9,#272a31);--chip:light-dark(#f2f3f5,#1a1c21);--paper:light-dark(#ffffff,#16181c);--acc:#e0442a}
+/* VOICE  work: a hiring engineer's portfolio, precise and calm, proof over adjectives
+   IDEA   an engineer's notebook: graph paper with drawing sheets laid on it; every project is a sheet with a title block, figures and measured results; at night it becomes a blueprint
+   PICTURE the hero sheet carries the black-hole render from the custom engine; below it a capability x project matrix shows which project proves which skill
+   COLOUR paper white / blueprint navy ground, ink, drafting blue leads, signal orange marks what matters
+   TYPE   IBM Plex Sans Condensed 700 display + IBM Plex Sans text, Plex Mono only inside title blocks
+   LAYOUT laptop: sticky bar; hero sheet split text | figure; matrix sheet full width; project sheets figure | title block, highlights under; phone stacks text, figure, then blocks */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0b1c37);--grid:light-dark(#e3e8ef,#132b52);--paper:light-dark(#ffffff,#0f2445);--ink:light-dark(#121722,#e9eefa);--soft:light-dark(#4f5868,#a9b7d3);--rule:light-dark(#d5dbe4,#26406b);--blue:light-dark(#1f45c4,#8fb2ff);--tint:light-dark(#eaf0ff,#17305c);--mark:#ff5a1f}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
-h1,h2,.word,.facts b,.nums b{font-stretch:112%}
-a{color:inherit}
-img,video{max-width:100%}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:14px}
-.word{font:800 21px/1 Archivo,sans-serif;letter-spacing:-.02em;text-decoration:none}
-.word small{font:500 14px Inter,sans-serif;letter-spacing:0;color:var(--soft);margin-left:12px}
-.links-top{display:flex;flex-wrap:wrap;gap:4px}
-.links-top a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;color:var(--soft)}
-.links-top a:hover{color:var(--ink);background:var(--chip)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:none;color:var(--ink);cursor:pointer;font-family:inherit}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
-.btn.solid:hover{background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--rule)}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:10px;background:none;color:var(--soft);font:600 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
-.tab i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.tab:hover{color:var(--ink);background:var(--chip)}
-.tab[aria-selected=true]{color:var(--ink);background:var(--chip);box-shadow:inset 0 -3px 0 var(--c)}
-.tab.cvt{margin-left:auto;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px}
-.tab.cvt[aria-selected=true]{background:var(--ink);color:var(--bg);box-shadow:none}
-.tab:focus-visible,.btn:focus-visible,.card:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px 64px;align-items:end}
-.intro h1{font-size:clamp(42px,6.4vw,76px);font-weight:800}
-.lede{font-size:18px;color:var(--soft);max-width:60ch;margin:18px 0 0}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;padding-bottom:4px}
-.facts div{border-top:2px solid var(--ink);padding-top:10px}
-.facts b{display:block;font:800 clamp(26px,3vw,36px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap}
-.facts span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--soft)}
-.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,clamp(150px,17vw,250px));gap:10px;margin-top:clamp(28px,4vw,44px)}
-.tile{position:relative;overflow:hidden;border-radius:12px;border:0;padding:0;background:#000;cursor:pointer;font:inherit}
-.tile.big{grid-column:span 2;grid-row:span 2}
-.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
-.tile span{position:absolute;left:10px;bottom:10px;padding:5px 11px;border-radius:8px;background:rgba(0,0,0,.64);color:#fff;font-weight:600;font-size:14px}
-.tile:hover img,.tile:hover video{transform:scale(1.04)}
-.hero{background:var(--band);color:var(--bink)}
-.hero .meta{color:color-mix(in srgb,var(--bink) 72%,var(--band))}
-.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-bottom:26px}
-h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}
-.pitch{font-size:18px;margin:14px 0 0;max-width:60ch}
-.meta{display:grid;grid-template-columns:auto auto;gap:4px 16px;font-size:14px;margin:0}
-.meta dt{opacity:.8}
-.meta dd{margin:0;font-weight:600;color:var(--bink)}
-.fig{position:relative;height:clamp(240px,40vw,540px);border-radius:14px;overflow:hidden;background:#000;margin:0}
-.fig>img,.fig>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.fig.contain>img{object-fit:contain;background:#fff}
-.fig figcaption,.gal figcaption{font-size:14px}
-.fig figcaption{position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.62);color:#fff}
-.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,20px)}
-.phones button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:clamp(10px,1.6vw,22px);overflow:hidden;box-shadow:0 0 0 2px color-mix(in srgb,var(--bink) 25%,transparent)}
-.phones img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
-.term{margin:0;padding:clamp(16px,2.4vw,28px);border-radius:14px;background:#0d1017;color:#d7dbe6;font:13.5px/1.6 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre}
-.term b{color:var(--c);font-weight:600}
-.term i{color:#7d8597;font-style:normal}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:16px;margin-top:26px}
-.nums b{display:block;font:800 clamp(28px,3.4vw,40px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap}
-.nums span{font-size:14px}
-.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
-.stack li{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--bink) 12%,transparent)}
-.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 56px}
-.body h3{grid-column:1/-1;font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
-.gal+h3{margin-top:8px}
-.gal{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin:4px 0 22px}
-.gal figure{margin:0}
-.gal .wide{grid-column:1/-1}
-.gal button{display:block;width:100%;padding:0;border:0;background:#000;border-radius:10px;overflow:hidden;cursor:zoom-in}
-.gal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease}
-.gal button:hover img{transform:scale(1.03)}
-.gal .wide img{aspect-ratio:auto;object-fit:contain;background:#fff}
-.gal .fit img{object-fit:contain;background:#000}
-.gal figcaption{margin-top:6px;color:var(--soft)}
-.hl{padding:18px 0;border-top:1px solid var(--rule)}
-.hl h4{margin:0 0 6px;font:700 17px/1.3 Archivo,sans-serif}
-.hl h4::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:10px;vertical-align:2px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--blue)}
+img,video{max-width:100%;display:block}
+.page{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.sheet{position:relative;background:var(--paper);border:1px solid var(--ink);margin-top:28px;padding:clamp(20px,3.4vw,44px)}
+.sheet::before,.sheet::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--mark)}
+.sheet::before{top:-8px;left:-8px;border-right:0;border-bottom:0}
+.sheet::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+.bar{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{font:700 19px "IBM Plex Sans Condensed",sans-serif;text-decoration:none;color:var(--ink);white-space:nowrap}
+.navl{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.navl::-webkit-scrollbar{display:none}
+.navl a{flex:none;padding:8px 10px;border-radius:6px;color:var(--soft);text-decoration:none;font-weight:500;font-size:15px}
+.navl a:hover{color:var(--ink);background:var(--tint)}
+.lang{display:flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;color:var(--ink);font:600 14px "IBM Plex Sans",sans-serif;min-width:44px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 44px;align-items:stretch}
+.hero h1{font-size:clamp(40px,5.4vw,64px)}
+.role{font:600 clamp(19px,2vw,23px)/1.3 "IBM Plex Sans Condensed",sans-serif;color:var(--blue);margin:14px 0 0}
+.pitch{font-size:17px;margin:16px 0 0;max-width:56ch}
+.where{margin:14px 0 0;color:var(--soft);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:none;cursor:pointer;font-family:inherit;overflow-wrap:anywhere}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--tint)}
+.btn.solid:hover{background:var(--blue);border-color:var(--blue)}
+.btn:focus-visible,.lang button:focus-visible,.navl a:focus-visible,.zb:focus-visible,.colh:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.fig{margin:0;display:flex;flex-direction:column;gap:8px}
+.frame{position:relative;flex:1;min-height:300px;background:#05070c;border:1px solid var(--ink);overflow:hidden}
+.frame>img,.frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame.contain>img{object-fit:contain;background:#fff}
+.cap{color:var(--soft);font-size:14px}
+.cap b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:500;margin-right:8px}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 44px;align-items:end;margin-bottom:24px}
+.sec-h h2{font-size:clamp(30px,3.6vw,42px)}
+.sec-h p{margin:0;color:var(--soft);max-width:62ch}
+.mwrap{overflow-x:auto}
+.matrix{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(7,minmax(74px,1fr));min-width:820px;border-top:1px solid var(--ink)}
+.matrix>*{border-bottom:1px solid var(--rule);padding:10px 8px;display:flex;align-items:center}
+.matrix .cell{justify-content:center}
+.colh{border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);font:600 14px/1.2 "IBM Plex Sans Condensed",sans-serif;justify-content:center;text-align:center;cursor:pointer;padding:12px 4px}
+.colh:hover{color:var(--blue);text-decoration:underline}
+.cap0{font-weight:600;font-size:15px}
+.on{width:18px;height:18px;background:var(--blue)}
+.on.key{background:var(--mark)}
+.off{width:6px;height:6px;border-radius:50%;background:var(--rule)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:12px;height:12px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 44px;margin-top:30px;padding-top:24px;border-top:1px solid var(--rule)}
+.about p{margin:0}
+.proj-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 36px}
+.proj-top .frame{min-height:clamp(240px,32vw,430px)}
+.kicker{color:var(--blue);font-weight:600;font-size:15px;margin:0 0 6px}
+.proj h2{font-size:clamp(30px,3.4vw,42px)}
+.proj .lead{margin:12px 0 0;font-size:17px}
+.tb{margin:18px 0 0;border:1px solid var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr)}
+.tb dt,.tb dd{margin:0;padding:7px 10px;border-bottom:1px solid var(--rule)}
+.tb dt{color:var(--soft);font-size:14px;border-right:1px solid var(--rule)}
+.tb dd{font-family:"IBM Plex Mono",monospace;font-size:13.5px}
+.tb dt:last-of-type,.tb dd:last-of-type{border-bottom:0}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;border-top:2px solid var(--ink)}
+.nums div{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.nums b{display:block;font:700 clamp(26px,2.8vw,34px)/1.05 "IBM Plex Sans Condensed",sans-serif;white-space:nowrap}
+.nums span{font-size:14px;color:var(--soft);line-height:1.35;display:block;margin-top:2px}
+.nums div:first-child b{color:var(--mark)}
+.hls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:26px}
+.hl{padding:16px 0;border-top:1px solid var(--rule)}
+.hl h4{font-size:19px;margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.hl h4::before{content:"";flex:none;width:9px;height:9px;background:var(--blue);transform:translateY(-2px)}
 .hl p{margin:0;color:var(--soft)}
-.note{grid-column:1/-1;margin:20px 0 0;padding:16px 20px;border-radius:12px;background:var(--chip);font-size:15px}
-.note b{font-weight:600}
-.links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.pager{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--rule)}
-.pager button{border:0;background:none;padding:6px 0;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
-.pager button:last-child{text-align:right;margin-left:auto}
-.pager small{display:block;color:var(--soft);font-size:14px}
-.pager b{font:800 20px/1.2 Archivo,sans-serif}
-.pager button:hover b{text-decoration:underline;text-underline-offset:3px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:22px}
-.card{display:flex;flex-direction:column;text-align:left;border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--chip);color:var(--ink);cursor:pointer;font:inherit}
-.card .mini{height:150px;background:var(--band);position:relative;overflow:hidden}
-.card .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.card .mini span{position:absolute;left:14px;bottom:10px;font:800 15px Archivo,sans-serif;color:var(--bink);opacity:.8}
-.card:hover .mini img{transform:scale(1.04)}
-.card div.t{padding:14px 16px 18px;border-top:4px solid var(--c)}
-.card b{font:800 20px/1.1 Archivo,sans-serif;letter-spacing:-.01em}
-.card p{margin:6px 0 0;font-size:14px;color:var(--soft)}
-.card:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.sec{font-size:clamp(26px,3vw,36px)}
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:20px}
-.skills h4{margin:0 0 6px;font:700 17px Archivo,sans-serif}
-.skills p{margin:0;color:var(--soft);font-size:15px}
-.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:16px}
-.others div{padding:14px 0;border-top:1px solid var(--rule)}
-.others b{font-weight:600}
-.others p{margin:4px 0 0;color:var(--soft);font-size:15px}
-.others a{font-weight:600;font-size:14px}
-.cvband{background:var(--chip)}
-.sheet{max-width:1120px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) 310px;overflow:hidden}
-.cvmain{padding:clamp(22px,4vw,48px)}
-.rail{padding:clamp(22px,3.4vw,40px) clamp(20px,2.6vw,32px);background:color-mix(in srgb,var(--acc) 6%,var(--paper));border-left:1px solid var(--rule)}
-.cvhead h2{font-size:clamp(32px,4vw,46px)}
-.cvhead .role{margin:10px 0 0;font-size:17px;color:var(--soft);max-width:58ch}
-.contacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.contacts a,.contacts span{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;background:var(--chip);font-size:14px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
-.contacts a:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
-.cvsec{margin-top:34px}
-.cvsec>h3{font-size:22px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.cvsec>p{margin:14px 0 0;max-width:72ch}
-.row{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:4px 22px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.row time{white-space:nowrap;color:var(--soft);font-size:14px;padding-top:2px;font-variant-numeric:tabular-nums}
-.row h4{font:700 17px/1.3 Archivo,sans-serif;letter-spacing:-.01em}
-.row .org{margin:2px 0 0;color:var(--soft);font-size:15px}
-.row ul{margin:8px 0 0;padding-left:18px}
-.row li{margin-top:3px}
-.row .lk{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px;font-weight:600}
-.badge{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:var(--acc);color:#fff;font:600 12.5px/1.7 Inter,sans-serif;letter-spacing:0;vertical-align:3px}
-.rail h3{font-size:18px;margin:26px 0 10px}
-.rail h3:first-child{margin-top:0}
-.rail p{margin:0;font-size:15px}
+.works{margin:18px 0 0;padding:14px 16px;background:var(--tint);font-size:15px}
+.works b{font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin-top:22px}
+.zb{display:block;width:100%;padding:0;border:1px solid var(--rule);background:#05070c;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.zb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.zb.fit img{object-fit:contain}
+.zb.white{background:#fff}
+.zb.white img{object-fit:contain}
+.zb:hover img{transform:scale(1.05)}
+.strip figure{margin:0}
+.strip figcaption{font-size:13.5px;color:var(--soft);margin-top:5px;line-height:1.35}
+.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-content:center;height:100%}
+.phones .zb{aspect-ratio:9/16;border-radius:14px}
+.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.more div{padding:16px 0;border-top:1px solid var(--rule)}
+.more h4{font-size:19px}
+.more .k{font-size:14px;color:var(--blue);font-weight:600;margin:2px 0 6px}
+.more p{margin:0;color:var(--soft);font-size:15px}
+.more a{display:inline-block;margin-top:6px;font-size:14px;font-weight:600}
+.res{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 44px}
+.bars{margin-top:10px}
+.bar-r{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.bar-r .t{height:14px;background:var(--tint);position:relative}
+.bar-r .t i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bar-r b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:18px;font-size:14px}
+.pipe span{padding:6px 10px;border:1px solid var(--ink);background:var(--paper)}
+.pipe em{font-style:normal;color:var(--mark);font-weight:700}
+.pub{padding:14px 0;border-top:1px solid var(--rule)}
+.pub h4{font-size:18px}
+.pub p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}
+.tl h3{font-size:26px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.row{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.row time{color:var(--soft);font-size:14px;white-space:nowrap;padding-top:2px;font-variant-numeric:tabular-nums}
+.row h4{font-size:18px}
+.row .o{margin:2px 0 0;color:var(--blue);font-weight:600;font-size:15px}
+.row p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px}
+.skills h4{font-size:18px;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.chips li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--rule)}
-.lang{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:4px 12px;font-size:15px;margin:0}
-.lang dd{margin:0;color:var(--soft)}
-.cvnote{max-width:1120px;margin:14px auto 0;font-size:14px;color:var(--soft)}
-dialog{max-width:min(96vw,1500px);padding:0;border:0;border-radius:12px;background:#000}
-dialog::backdrop{background:rgba(0,0,0,.82)}
-dialog img{display:block;max-width:100%;max-height:88vh}
+.chips li{font-size:13.5px;padding:3px 9px;border:1px solid var(--rule);background:var(--paper)}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 44px;align-items:center}
+.contact h2{font-size:clamp(30px,3.6vw,44px)}
+.contact p{margin:10px 0 0;color:var(--soft)}
+footer{max-width:1240px;margin:28px auto 0;padding:18px max(4vw,16px) 36px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+dialog{max-width:min(96vw,1500px);padding:0;border:1px solid var(--ink);background:#000}
+dialog::backdrop{background:rgba(5,10,20,.85)}
+dialog img{max-width:100%;max-height:88vh}
 dialog form{position:absolute;top:8px;right:8px}
-dialog form button{min-width:44px;min-height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:22px;cursor:pointer}
-footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
-footer .links-top a{min-height:36px}
-[hidden]{display:none!important}
-@media (max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{grid-template-columns:minmax(0,1fr)}.rail{border-left:0;border-top:1px solid var(--rule)}}
-@media (max-width:720px){.intro,.head{grid-template-columns:minmax(0,1fr)}.body,.others,.skills{grid-template-columns:minmax(0,1fr)}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(120px,30vw,190px)}.tile.big{grid-column:1/-1}.word small{display:none}}
-@media (max-width:600px){.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.phones button{scroll-snap-align:start}.row{grid-template-columns:minmax(0,1fr)}.facts{gap:18px}}
-@media (prefers-reduced-motion:no-preference){.panel{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
-@media (prefers-reduced-motion:reduce){.tile img,.tile video,.gal img,.card .mini img{transition:none}}
-@media print{header,nav,footer,.cvnote{display:none!important}.cvband{background:#fff;padding:0}.sheet{border:0;grid-template-columns:minmax(0,1fr) 250px}.panel{animation:none}}
+dialog form button{min-width:44px;min-height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:22px;cursor:pointer}
+@media (max-width:980px){.navl{display:none}.lang{margin-left:auto}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.hero,.proj-top,.res,.contact,.sec-h,.about{grid-template-columns:minmax(0,1fr)}.hero .frame{min-height:260px}}
+@media (max-width:640px){.hls,.more,.tl,.skills{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory}.phones .zb{scroll-snap-align:start}.bar-r{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.4em}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zb img{transition:none}}
+@media print{header,dialog{display:none}body{background:#fff}.sheet{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="band" style="padding-block:0"><div class="wrap bar">
-  <a class="word" href="#genel">Yiğit Sağlam<small>Oyun, simülasyon ve gömülü sistemler</small></a>
-  <div class="links-top"><a href="https://github.com/YigitSaglam1">GitHub</a><a href="https://www.linkedin.com/in/abdullah-yigit-saglam/">LinkedIn</a><a href="mailto:yigitsaglameee@gmail.com">E-posta</a></div>
+<header><div class="bar">
+ <a class="brand" href="#top">A. Yiğit Sağlam</a>
+ <nav class="navl" id="navl" aria-label="Sections"></nav>
+ <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="tr">TR</button></div>
 </div></header>
-<nav aria-label="Projeler"><div class="tabs" id="tabs" role="tablist"></div></nav>
-<main id="main"></main>
-<dialog id="zoom"><form method="dialog"><button aria-label="Kapat">×</button></form><img alt=""></dialog>
-<footer class="band"><div class="wrap"><span>Abdullah Yiğit Sağlam, Ankara. Çoğu kaynak kod özel repoda; kod incelemesi için iletişime geçebilirsiniz.</span><div class="links-top"><a href="https://github.com/YigitSaglam1">GitHub</a><a href="https://www.linkedin.com/in/abdullah-yigit-saglam/">LinkedIn</a><a href="mailto:yigitsaglameee@gmail.com">yigitsaglameee@gmail.com</a></div></div></footer>
-
+<main class="page" id="top"></main>
+<footer id="foot"></footer>
+<dialog id="zoom"><form method="dialog"><button aria-label="Close">×</button></form><img alt=""></dialog>
 <script>
 {
-const P = [
-{id:'periapsis',name:'Periapsis',band:'#07080d',bink:'#f3eee8',c:'#ff7a2f',
- pitch:'Kara deliğin yörüngesindeki bir istasyonda hayatta kalma oyunu. Motoru da oyunu da sıfırdan, C++ ile.',
- meta:[['Dönem','Ağustos 2026'],['Rol','Tek geliştirici'],['Durum','Vertical slice, sürüyor']],
- stack:['C++20','SDL3','OpenGL 3.3 / GLSL','GLM','CMake'],
- nums:[['249','commit'],['~8','birbirine bağlı simülasyon'],['0','uyarı (-Wall -Wextra -Wpedantic)'],['48 kHz','çalışma anında sentezlenen ses']],
- hl:[
- ['Fiziksel olarak doğru kütleçekimsel merceklenme','Schwarzschild metriğinde ışığın sapması CPU tarafında sayısal integrasyonla önceden hesaplanıp logaritmik örneklenmiş bir arama dokusuna yazılıyor. Shader piksel başına yalnızca okuyor; pahalı fizik bir kez, ucuz okuma her karede.'],
- ['Göreli yığılma diski','Disk, foton yolu boyunca izleniyor ve kara cisim rengi, Kepler Doppler kayması, kütleçekimsel kızıla kayma ve göreli ışınlama ile gölgeleniyor.'],
- ['Gözlemci de hareket ediyor','İstasyonun kendi yörünge hızı aberasyon ve Doppler olarak görüntüye yansıyor; öz zaman ile koordinat zamanı ayrı tutuluyor. Kenar yumuşatma yalnızca kritik eğrinin çevresinde, maliyet sadece gereken yerde.'],
- ['Birbirine bağlı istasyon sistemleri','Güç baraları ve sigortalar (yük atma ile), soğutma döngüsü, iki bölmeli gaz modeli (basınç, O₂, CO₂), yaşam desteği ve oyuncu fizyolojisi birbirini etkiliyor. Simülasyon tek otorite; render ve ses yalnızca okuyor.'],
- ['Deterministik senaryo yönetmeni','Olaylar kilitli, uygun, aktif ve çözülmüş aşamalarından geçiyor; önkoşullar, öncelik bantları ve seed\'li ağırlıklı seçim var. Her oyun tek bir seed\'den birebir yeniden üretilebiliyor; hata ayıklama için altın değerinde.'],
- ['Hazır motor yok','Ses tamamen kodla sentezleniyor (mesafe zayıflaması, stereo pan, bölmeler arası oklüzyon). OBJ yükleyici ve bitmap font HUD da projenin kendi kodu.']],
- links:[]},
-{id:'pawduo',name:'PawDuo',band:'#ffe2b8',bink:'#2a1a10',c:'#d9482b',
- pitch:'Hayvan temalı mobil Binairo bulmacası. Arkasında deterministik, test edilmiş ve çapraz doğrulanmış bir içerik üretim hattı var.',
- meta:[['Dönem','Kasım 2026'],['Rol','Tek geliştirici'],['Durum','V1 tamam, Android kapalı test']],
- stack:['Unity 6 · URP 2D','C# / .NET 10 CLI','NUnit','Python','AdMob + UMP','GameAnalytics'],
- nums:[['1.000','el ile seçilmiş seviye'],['~437','otomatik test'],['19','lig kademesi'],['76','kayıt altına alınmış tasarım kararı']],
- hl:[
- ['Motordan bağımsız çekirdek','Oyun mantığı UnityEngine\'e hiç referans vermiyor. Aynı kaynak hem Unity\'de hem de başsız bir .NET komut satırı aracında derleniyor; aynı testler iki ortamda da koşuyor.'],
- ['İnsan gibi düşünen çözücü','Her adımda tek bir mantıksal çıkarım yapılıyor; beş teknik sabit bir öncelik sırasıyla deneniyor. Her adım dayandığı hücreleri ve bağımlılık zincirinin derinliğini kaydediyor.'],
- ['Tekil çözümlü bulmaca üretimi','Tam bir ızgaradan ipuçları yalnızca çözücü izin verilen tekniklerle hâlâ çözebiliyorsa siliniyor. Ardından bağımsız bir geri izlemeli sayaç çözümün tek olduğunu ikinci kez doğruluyor.'],
- ['Ölçülebilir zorluk','Zorluk, çözüm izinden 0–100 arası bir puana dönüşüyor. Model sürümlü ve tamamen tamsayı aritmetiğiyle çalışıyor; platformlar arası kayan nokta farkı yok.'],
- ['Byte düzeyinde yeniden üretilebilir içerik','Bit-düzeyinde tutarlı bir RNG ve alan ayrımlı hash tabanlı seed türetme ile içerik derlemeleri her seferinde aynı çıkıyor. Farklı bir algoritma kullanan bağımsız bir Python doğrulayıcı tüm içeriği byte byte karşılaştırıyor.'],
- ['Öğreten ipuçları ve canlı servis','İpucu bir sonraki zorunlu hücreyi, tekniğin adını ve dayanak hücreleri gösteriyor. Günlük Lig (20 kişilik gruplar, terfi ve düşme), görevler, kozmetikler, onay akışlı reklamlar, analitik, bulut kayıt ve içerik sürümleri arası kayıt göçü.']],
- note:'Spec ve karar günlüğüyle yönetilen, AI destekli (Claude Code) bir iş akışıyla geliştirildi.',
- links:[['pawduogame.com','https://pawduogame.com'],['Web sitesi kaynağı','https://github.com/YigitSaglam1/pawduo-website']]},
-{id:'magicduel',name:'MagicDuel',band:'#1b2540',bink:'#eef1f8',c:'#7fb2ff',
- pitch:'Birinci şahıs, bire bir büyü düellosu. Önce deterministik tek oyunculu çekirdek, sonra üstüne sunucu-otoriter netcode.',
- meta:[['Dönem','Kasım–Aralık 2026'],['Rol','Tasarım ve geliştirme'],['Durum','Prototip, aktif']],
- stack:['Unity 6 · URP','C#','Input System','Photon Fusion 2','JSON config'],
- nums:[['50 Hz','sabit simülasyon adımı'],['600+','otomatik test (v2)'],['11','büyü'],['200 ms','gecikme telafisi penceresi']],
- hl:[
- ['Kaymayan sabit adımlı simülasyon','Zaman tamsayı tick sayacından türetiliyor, birikimli kayan nokta hatası yok. Kare başına yetişme sınırlı; yavaş bir kare oyunu yavaşlatıyor ama "ölüm sarmalına" sokmuyor. Render iki adım arasında enterpole ediliyor.'],
- ['Saf C# alan katmanı','Mana defteri değişmezleri koruyor; mana ya tamamen ayrılıyor ya hiç. Rün kurucu sıralı tepkimeler, nötrleşen çiftler ve enerji sınırıyla çalışıyor ve yan etkisiz bir önizleme sunuyor. Sahneye hiç bağımlılık yok.'],
- ['Veriyle yönetilen kurallar','Tüm sayılar JSON\'da. Kendi doğrulayıcısı hatalı bir yapılandırmada düelloyu hiç başlatmıyor ve spec\'te kilitlenmiş değerlerin değiştirilmesini engelliyor.'],
- ['Fiziği adil tutan çarpışma ve görüş','Mermiler süpürülmüş küre testiyle ince duvarlardan geçmiyor. Duman, yoğunluk ağırlıklı optik derinlikle görüşü kesiyor; aynı yoğunluk fonksiyonu görseli de sürüyor, yani görünen ile hesaplanan aynı.'],
- ['Oyuncuyla aynı kapıdan geçen botlar','Botlar oyuncuyla aynı komut API\'sini kullanıyor: seed\'li algı gecikmesi, görüş konisi, duvar ve duman arkasını görmeme. Her raunt CSV telemetri ve olay günlüğü bırakıyor.'],
- ['Lockstep\'ten sunucu otoritesine','Komut kayıt ve oynatma, durum özetleriyle lockstep doğrulaması, ardından sunucu-otoriter model: istemci tahmini, gecikme telafisi, görüşe dayalı sis (fog of war), dedicated server modu ve lobi.']],
- note:'Tasarım spec\'i, teknik mimari, kabul testleri ve faz raporlarıyla spec-driven ilerleyen, AI destekli (Claude Code) bir geliştirme süreci.',
- links:[]},
-{id:'skies',name:'Gökyüzü ve deniz',band:'#bfe3f5',bink:'#0c2a3c',c:'#0b6fa4',
- pitch:'Sıcak hava balonu oyunu için iki ayrı çalışma: GPU tabanlı okyanus, bulut ve gökyüzü render\'ı, ve ısıyla kalkan, rüzgârla sürüklenen balonun uçuş fiziği.',
- meta:[['Dönem','Ekim 2026'],['Rol','Tek geliştirici'],['Durum','Teknoloji prototipi']],
- stack:['Unity 6 · URP Render Graph','Compute shader','HLSL','C#'],
- nums:[['12','compute shader'],['±20 km','çatlaksız ufuk'],['4','deniz durumu'],['50 Hz','uçuş fiziği']],
- hl:[
- ['İki bantlı FFT okyanusu','Phillips spektrumundan üretilen biri kısa dalga, biri uzun soluğan iki bant; ters FFT tamamen GPU\'da, paylaşımlı bellekte. Sonuç dikey ve yatay (choppy) yer değiştirme.'],
- ['Kendini hatırlayan köpük','Dalga sıkışması ve tepe eğriliğinden doğan köpük zamansal bir geçmişte yayılıp sönüyor. Nesnelerin bıraktığı köpük dalganın hız alanında yarı-Lagrange adveksiyonla taşınıyor.'],
- ['GPU\'yu durdurmadan yüzdürme','Fizik için dalga yüksekliği, çift tamponlu asenkron geri okumayla CPU\'ya geliyor ve yatay kaymanın tersi yinelemeli olarak çözülüyor. Dört noktalı Arşimet kaldırması ve kritik sönüm.'],
- ['Ufka kadar LOD','Karo tabanlı LOD, T-birleşimleri giderilmiş ağ ve ufka uzanan çatlaksız bir halka. Gölgelendirme profilleri kamera irtifasına göre geçiş yapıyor.'],
- ['Prosedürel hacimli bulutlar','Elipsoid SDF\'ler yumuşak birleştirmeyle birleşip marching tetrahedra ile ağa dönüşüyor; editörde voksel tabanlı SDF pişiriliyor. Render Graph\'ta yarım çözünürlüklü HDR ve derinlik çıktısı, derinliğe duyarlı birleştirme; bulutun içinde Beer–Lambert sisi.'],
- ['Balonun kendisi','Zarf ısısı her fizik adımında entegre edilip kütleden bağımsız kaldırma ve sürüklemeye dönüşüyor; rüzgâr yönü irtifa bantlarına göre dönüyor. Hareketli sepette yürünebiliyor; zıpkın tek yönlü bir halat, vinci efektif kütleyi hesaba katan bir yay-sönümleyici.']],
- links:[]},
-{id:'labview',name:'Motor test tezgâhı',band:'#dfe3e7',bink:'#111417',c:'#e8251a',
- pitch:'Elektrik motoru için otomatik test tezgâhı: durum makinesiyle yürüyen test, ayrı bir güvenlik katmanı, hata enjeksiyonu ve kayıt.',
- meta:[['Dönem','Ağustos 2026'],['Rol','Tek geliştirici'],['Durum','Tamamlandı (simüle donanım)']],
- stack:['LabVIEW','NI-DAQmx','Modbus TCP','Python · PyModbus','TDMS'],
- nums:[['9 / 9','doğrulama senaryosu geçti'],['3','değiştirilebilir ölçüm kaynağı'],['5','ölçüm kanalı'],['4','enjekte edilebilen arıza']],
- hl:[
- ['Test yürütücü durum makinesi','Bekleme, üç hız kademesi, tamamlanma, arıza ve kapanma durumları. Güvenlik izlemesi ayrı bir katmanda çalışıyor ve testi her an arızaya zorlayıp motoru güvenli duruma alabiliyor.'],
- ['Kaynaktan bağımsız ölçüm','Yazılım simülatörü, DAQmx ve Modbus TCP aynı ölçüm veri tipini üretiyor; alt katmanlar verinin nereden geldiğini bilmiyor. Gerçek donanıma geçiş tek bir seçim.'],
- ['Saha protokolü','Sabit noktalı ölçeklemeli bir Modbus register haritası ve haberleşme kaybı tespiti; karşısında Python ile yazılmış sanal bir sürücü.'],
- ['Kabul ile güvenlik ayrı','Kabul hataları testi başarısız işaretliyor, güvenlik ihlalleri ise durduruyor. Durum değişiminden sonraki kısa yerleşme penceresi gecikmeli geri beslemeden sahte hata üretmiyor; güvenlik o sırada da açık.'],
- ['Hata enjeksiyonu ve kanıt','Aşırı akım, aşırı sıcaklık, yüksek titreşim ve hız sensörü arızası enjekte edilebiliyor. Kanallar metadata ile TDMS\'e yazılıyor; her senaryo ekran görüntüleriyle belgelenmiş.']],
- note:'Donanım NI simülasyon cihazları ve sanal bir Modbus sürücüsüyle temsil ediliyor; README bunu açıkça belirtiyor.',
- links:[['GitHub reposu','https://github.com/YigitSaglam1/LabVIEW-Motor-Test-Bench']]},
-{id:'bci',name:'EEG ve BCI deneyleri',band:'#f3f6f4',bink:'#10201d',c:'#0d7680',
- pitch:'Yüksek lisans tezi ve devamında beyin-bilgisayar arayüzü araştırması için deney yazılımı: uyaran oyunları, SSVEP uygulaması ve sınıflandırma hattı.',
- meta:[['Dönem','2025–2026'],['Rol','Deney yazılımı ve analiz'],['Durum','Veri toplama tamamlandı']],
- stack:['Unity · C#','OpenBCI','MATLAB','Deep Learning Toolbox'],
- nums:[['~25','kayıt oturumu'],['16','EEG kanalı'],['4','yön sınıfı'],['3','deney oyunu']],
- hl:[
- ['Örnek hassasiyetinde olay işaretleri','Oyundaki her girdi ve olay EEG örnek indeksine çevrilip işaret günlüğüne yazılıyor; kayıtlar ve oyun sonradan birebir hizalanabiliyor.'],
- ['Paylaşılan deney altyapısı','Tek bir deney yöneticisi birden çok oyunu sürüyor: örnekleme hızı, deneme sayısı, dinlenme süresi ve çıktı dosyası kurulum ekranından. Geri sayımlı dinlenmeli tekrar protokolü, otomatik kayıt.'],
- ['Kayıt cihazıyla senkron','Oyun, EEG kaydını harici bir süreçle dosya tabanlı bir komut kanalı üzerinden başlatıyor.'],
- ['4 sınıflı paradigmaya uygun tasarım','Kontroller sol, sağ, yukarı ve aşağı olmak üzere dört yöne indirgenmiş; oyun mekaniği doğrudan sınıflandırma problemine karşılık geliyor.'],
- ['SSVEP uyaran uygulaması','Her uyaran kendi frekansında yanıp sönüyor; konumlar blok başına döndürülerek dengeleniyor. Ayarlanabilir ipucu, uyaran ve dinlenme süreleri, zaman damgalı olay günlüğü.'],
- ['Sınıflandırma hattı','Sıfır fazlı çentik ve bant geçiren filtre, pencereleme ve normalizasyon, LSTM ve CNN modelleri, Bayes hiperparametre optimizasyonu ve çapraz doğrulama.']],
- links:[['Experiment_GUI reposu','https://github.com/YigitSaglam1/Experiment_GUI']]},
-{id:'brain',name:'GameDev Second Brain',band:'#1d2230',bink:'#eef0f5',c:'#e7c64a',
- pitch:'Oyun projelerinin kararlarını, derslerini ve bilgisini tutan bir bilgi kasası ve onu yöneten araç. AI ajanlar önceki kararları yeniden keşfetmek yerine yeniden kullanıyor.',
- meta:[['Dönem','Kasım–Aralık 2026'],['Rol','Tek geliştirici'],['Durum','Kullanımda']],
- stack:['Python 3.9+','Markdown / YAML','Obsidian','Claude Code hooks'],
- nums:[['0','dış bağımlılık'],['18','birim testi'],['4','skill'],['10','kayıt şablonu']],
- hl:[
- ['Bağımlılıksız CLI','Doğrulama, indeksleme, arama, yeni kayıt, bağlam yükleme ve proje bağlama komutları tek bir Python aracında.'],
- ['Kendi şema doğrulayıcısı','Elle yazılmış bir frontmatter ayrıştırıcısı; kayıt tipine göre şema, ID tekilliği, izinli durumlar ve kopuk wiki bağlantısı kontrolü.'],
- ['Ezmeyen, iz bırakmayan bağlama','Tek komut bir oyun reposunu kasaya bağlıyor; mevcut ayarları ve hook\'ları ezmeden birleştiriyor, oyun reposunun geçmişine hiçbir şey sızmıyor ve yönetici izni gerektirmiyor. Tekrar çalıştırmak güvenli.'],
- ['Kendini besleyen süreç','Oturum başında senkron durumu ve proje bağlamı yükleniyor, her düzenlemeden sonra kayıt doğrulanıyor. Netcode kararları ve dersleri burada yaşıyor.']],
- links:[]}
-];
-
-const OTHERS = [
- ['BalanceGraph · Unity Asset Store','Oyun mekaniği dengesi için düğüm tabanlı editör aracı: varlık, stat ve saldırıları görsel bir grafikte bağlayıp yüzlerce, binlerce Monte Carlo yinelemesiyle ortalama, medyan ve yüzdelik çıktısı alıyor.','https://assetstore.unity.com/packages/tools/visual-scripting/balancegraph-363614'],
- ['MAYZA · ortak geliştirici','SMMM/SGS sınavları için yapay zekâ destekli hazırlık platformu: Next.js ve FastAPI, pgvector ile RAG, kaynaklı ve doğrulanan beş seçenekli soru üretimi.','https://mayza.lumiverion.com'],
- ['Aktif ragdoll arena (takım)','Fizikle sürülen eller, her el için ayrı fare kontrolü, eklem koparılarak uzuv ayırma ve zırh parçası sistemi. Oyuncu ve düşman durum makineleri.'],
- ['ColorMayhem','Mobil renk eşleştirme koşu oyunu: çevrimiçi skor tablosu, ödüllü reklamla dirilme, prosedürel engel yerleşimi, zamanla artan zorluk.'],
- ['Sinematik ana menü (takım)','On üç Shader Graph: kara deliğe çekilip uzama (spaghettification) vertex deformasyonu, çöküş, çözülme, atmosfer; Timeline ve spline kamera.'],
- ['Bootcamp 2023 jam oyunu','İki günde tamamlanan tepeden bakışlı nişancı: hiyerarşik durum makineleri, NavMesh düşmanlar, ganimet ve zindan ilerlemesi.'],
- ['Prosedürel zindan ve mağara','Geri izlemeli rastgele DFS ile labirent oyma ve kural tabanlı oda yerleşimi; hücresel otomat mağaralar ve çok ajanlı yürüyüşçü üretici.'],
- ['Conn-pact','Django Channels ile gerçek zamanlı bire bir sohbet: WebSocket, Redis kanal katmanı, arkadaşlık istekleri ve okunmamış sayaçları.']
-];
-
-const SKILLS = [
- ['Grafik ve render','OpenGL ve GLSL, compute shader, URP Render Graph, FFT okyanus, SDF bulutlar, fiziksel tabanlı kara delik görselleştirme, Shader Graph.'],
- ['Simülasyon ve determinizm','Sabit adımlı döngüler, seed\'li RNG, byte-düzeyinde yeniden üretilebilir içerik, birbirine bağlı sistem simülasyonları.'],
- ['Oyun sistemleri ve netcode','Durum makineleri, veri güdümlü tasarım, istemci tahmini, gecikme telafisi, lockstep, bot yapay zekâsı.'],
- ['Test ve araçlar','NUnit, motordan bağımsız çekirdekler, bağımsız doğrulayıcılar, editör araçları, CLI\'lar, telemetri.'],
- ['Donanım ve ölçüm','LabVIEW, NI-DAQmx, Modbus TCP, güvenlik ve kabul mantığı, TDMS kayıt.'],
- ['Araştırma ve robotik','EEG ve BCI deney tasarımı, OpenBCI, sinyal işleme, MATLAB ile LSTM sınıflandırma; Raspberry Pi, LIDAR, sensör ve devre tasarımı.']
-];
-
 const A='assets/';
-const MEDIA = {
- periapsis:{hero:`<video src="${A}periapsis.mp4" poster="${A}peri_8_5.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Periapsis oyun içi kayıt: kara delik ve yığılma diski"></video>`,thumb:A+'peri_8_5.jpg',
-  gal:[[A+'peri_6_5.jpg','Kara delik, istasyon penceresinden; disk ışığı gölgenin etrafında bükülüyor'],[A+'peri_9_5.jpg','Yörünge ilerledikçe merceklenen yıldız alanı'],[A+'peri_window.jpg','İstasyon içinden gözlem penceresi; bitmap font HUD']]},
- pawduo:{phones:[[A+'pd_home.jpg','Ana ekran'],[A+'pd_board.jpg','Bulmaca tahtası'],[A+'pd_tutorial.jpg','Öğreten ipucu'],[A+'pd_league.jpg','Günlük Lig'],[A+'pd_missions.jpg','Görevler']],thumb:A+'pd_board.jpg',thumbPos:'center 30%'},
- magicduel:{hero:`<img src="${A}md_gravity.jpg" alt="MagicDuel: yerçekimi büyüsünün hapsetme aşaması"><figcaption>Yerçekimi büyüsü, hapsetme aşaması</figcaption>`,thumb:A+'md_gravity.jpg',
-  gal:[[A+'md_meteor.jpg','Meteor, tam güç'],[A+'md_swarm.jpg','Sürü, fırlatmaya hazır'],[A+'md_barrier.jpg','Rünlü bariyerin kırılması'],[A+'md_prism.jpg','Prizma, birleşme anı'],[A+'md_pulse.jpg','Darbe dalgası'],[A+'md_heal.jpg','İyileştirme, salınım'],[A+'md_forest.jpg','Orman arenası ve kuvvet alanı']]},
- skies:{hero:`<img src="${A}sky_glint.jpg" alt="PrettyClouds: gün batımında FFT okyanusu ve güneş yansıması"><figcaption>Gün batımı: güneş yansıması FFT dalgalarının üzerinde</figcaption>`,thumb:A+'sky_glint.jpg',
-  gal:[[A+'sky_clouds.jpg','Prosedürel bulutlar, bulut irtifasından'],[A+'sky_lowup.jpg','Bulut alanı, deniz seviyesinden'],[A+'sky_waves.jpg','Yakın plan dalgalar ve yansıma'],[A+'sky_noon.jpg','Aynı sahne öğle ışığında'],[A+'sky_night.jpg','Gün döngüsü: gece, yıldızlı gök']]},
- bci:{hero:`<img src="${A}ss_fit.jpg" alt="ShapeShifter tez deney oyunu"><figcaption>ShapeShifter: küp, duvardaki boşluğa uymak için şekil değiştiriyor</figcaption>`,thumb:A+'ss_fit.jpg',
-  gal:[[A+'ss_tall.jpg','Yukarı uzama: bir yön sınıfı'],[A+'ss_wide.jpg','Yana genişleme: başka bir yön sınıfı'],[A+'eeg_setup.jpg','SSVEP deney uygulaması: frekans ve süre kurulumu',2],[A+'eeg_stim.jpg','Uyaran ekranı: uyaran kendi frekansında yanıp sönüyor']]},
- labview:{hero:`<img src="${A}lv_01.jpg" alt="LabVIEW HMI: normal test, PASS"><figcaption>Operatör ekranı: normal test, PASS</figcaption>`,contain:true,thumb:A+'lv_01.jpg',
-  gal:[[A+'lv_03.jpg','Enjekte edilen arıza sonrası TEST FAILED'],[A+'lv_04.jpg','Ana blok diyagramı']]},
- brain:{term:`<i>$ python Scripts/brain.py search server</i>
-[ 15] LS-20261207-8642  <b>lesson/tested</b>    Client-side reconciliation needs one server step per client command
-      Inbox/client-side-reconciliation-needs-one-server-step-per-client-command.md
-[ 15] DEC-20261207-a792  <b>decision/accepted</b>  MagicDuel  Server-authoritative networking with lag compensation in MagicDuel
-      Projects/MagicDuel/Decisions/server-authoritative-networking-with-lag-compensation-in-magicduel.md
-[ 10] DEC-20261202-6f71  <b>decision/accepted</b>  MagicDuel  Online multiplayer with Photon Fusion 2 Host Mode in MagicDuel
-      Projects/MagicDuel/Decisions/online-multiplayer-with-photon-fusion-2-host-mode-in-magicduel.md
-<i>(3 sonuç daha)</i>
+let L='en';
+try{const s=localStorage.getItem('lang');if(s==='tr'||s==='en')L=s}catch(e){}
+const T=(en,tr)=>L==='tr'?tr:en;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const MAIL='yigitsaglameee@gmail.com',LI='https://www.linkedin.com/in/abdullah-yigit-saglam/',GH='https://github.com/YigitSaglam1';
 
-<i>$ python -m unittest discover -s Scripts/tests</i>
-----------------------------------------------------------------------
-Ran 18 tests in 1.055s
+const NAV=()=>[['about',T('About','Hakkımda')],['projects',T('Projects','Projeler')],['research',T('Research','Araştırma')],['experience',T('Experience','Deneyim')],['skills',T('Skills','Yetkinlikler')],['contact',T('Contact','İletişim')]];
 
-<b>OK</b>`}
-};
-const CV={
- edu:[['Eyl 2024 – Haz 2026','Elektrik ve Elektronik Mühendisliği, yüksek lisans','İzmir Ekonomi Üniversitesi','GNO 3,79',[
-   'Tez: Video Game-Enhanced Deep Learning Framework for EEG-Based Brain–Computer Interfaces in Rehabilitation Applications (YÖK Ulusal Tez Merkezi, ref. 10719014)',
-   'Oyun tabanlı EEG deneyleri, OpenBCI ile veri toplama, MATLAB ile LSTM sınıflandırma ve çapraz doğrulama',
-   'Literatür taraması ve sunum: açık kaynak büyük dil modelleri'],[['Sunum videosu','https://www.youtube.com/watch?v=SmWeIMrsaGM'],['EEG ve BCI sekmesi','#bci']]],
-  ['Eyl 2019 – Haz 2023','Mekatronik Mühendisliği, lisans','İzmir Ekonomi Üniversitesi','',[
-   'Bitirme projesi: mecanum tekerlekli otonom forklift',
-   'Dönem projeleri: ultrasonik tarayıcı ve haritalayıcı, RFID ile etkinleşen uzaktan kumandalı araç'],[]]],
- exp:[['Tem – Ağu 2022','Ar-Ge stajyeri','KSB Pompa Armatür, Ankara',[
-   'Pompa çarkının radyal salgısını azaltan bir makinenin geliştirilmesinde görev aldım',
-   'Teknik resim hazırlama ve okuma; test ve ölçüm sistemleriyle ürün kalitesinin doğrulanması',
-   'Motor iyileştirme çalışmaları için literatür incelemesi, araştırma çalışmalarının uygulanması ve motor testleri']],
-  ['Şub – Mar 2022','Ar-Ge stajyeri','InterProbe Bilgi Teknolojileri, Ankara',[
-   'Makine öğrenmesiyle tanıma ve yeniden yapılandırma yöntemleri üzerine araştırma',
-   'Mevcut bir açık kaynak repoyu farklı bir hedef sisteme uyarlayıp entegre ettim',
-   'Deneysel bir projeyi uçtan uca yürüttüm: geliştirme, test, raporlama ve sunum (Python, Bash)']]],
- proj:[['Ağu 2026','Otomatik motor test tezgâhı','LabVIEW test otomasyonu','',['Durum makinesiyle 1000, 2000 ve 3000 RPM kademeli test; ayrı güvenlik katmanı, hata enjeksiyonu, haberleşme kaybı tespiti',
-   'Üç değiştirilebilir ölçüm yolu: yazılım simülatörü, simüle NI cDAQ-9174 / NI 9205 ile DAQmx, Python ile sanal Modbus TCP sürücü',
-   'TDMS kaydı ve 9 senaryoluk doğrulama matrisi'],[['Proje sekmesi','#labview'],['GitHub','https://github.com/YigitSaglam1/LabVIEW-Motor-Test-Bench']]],
-  ['2026 – sürüyor','MAYZA','Yapay zekâ destekli sınav hazırlık platformu, ortak geliştirici','',['SMMM/SGS sınavları için kişiselleştirilmiş testler, deneme sınavları ve yapay zekâ asistanı',
-   'Next.js ve FastAPI, PostgreSQL ve S3 uyumlu depolama; pgvector ve Ollama ile RAG',
-   'Cevap anahtarı, açıklama, zorluk ve kaynak içeren JSON soru üretimi; otomatik doğrulama ve kalite kontrol'],[['mayza.lumiverion.com','https://mayza.lumiverion.com']]],
-  ['Mar – Nis 2026','BalanceGraph','Unity editör aracı','Asset Store',['Düğüm tabanlı görsel grafikle oyun mekaniği dengesi; yüzlerce, binlerce yinelemeli Monte Carlo simülasyonu',
-   'Alt grafik düğümleri, toplu karşılaştırma, grafik doğrulama, CSV/JSON dışa aktarım, geri al/yinele'],[['Unity Asset Store','https://assetstore.unity.com/packages/tools/visual-scripting/balancegraph-363614']]],
-  ['2023 – 2024','Yayımlanmış oyunlar','Unity / C#, tek geliştirici','',['Deus Ex Detective: 4.000\'i aşkın katılımcılı Mağara Jam\'de ilk 25 oyun arasında (Kasım 2023)',
-   'Promised Castleland (PC, 2023) ve Color Mayhem (mobil, 2023–2024)',
-   'Yayımlanmamış beş PC oyunu daha (Unity, Unreal Engine); OOP, tasarım kalıpları ve shader araçlarını bu projelerle öğrendim'],
-   [['Deus Ex Detective','https://opensystemgames.itch.io/deus-ex-detective'],['Promised Castleland','https://opensystemgames.itch.io/promised-castleland'],['Color Mayhem','https://opensystemgames.itch.io/color-mayhem'],['Omnicopia (Steam)','https://store.steampowered.com/app/3013790/Omnicopia/'],['Ser BubbleHelm (Steam)','https://store.steampowered.com/app/4280770/Ser_BubbleHelm/'],['Warrior Royale (video)','https://youtu.be/ozPSEyHEJmY']]],
-  ['Eyl 2022 – Haz 2023','Mecanum tekerlekli otonom forklift','Bitirme projesi','',['Ana denetleyici Raspberry Pi, LIDAR ile tarama ve haritalama',
-   'Tüm devre ve elektrik yerleşim tasarımı benim; LIDAR haritalama koduna katkı',
-   'SolidWorks\'te mekanik tasarımın tamamı; aracı elle sürmek için Android (Java) uygulaması'],[]],
-  ['2019 – 2021','Ultrasonik tarayıcı ve RFID\'li araç','Arduino projeleri','',['HC-SR05 ultrasonik sensörle tarama ve haritalama sistemi',
-   'RFID kart okuyucuyla kimlik doğrulayıp sistemlerini etkinleştiren üç tekerlekli uzaktan kumandalı araç'],[['Tarayıcı videosu','https://www.youtube.com/watch?v=Jgc2ridEr9U']]]],
- pubs:[['2025','Video game-driven EEG signal classification for rehabilitation applications using LSTM networks','ICMV, International Conference on Machine Vision','https://doi.org/10.1117/12.3096307'],
-  ['2025','Deep-learning-driven classification of bone fractures for emergency and disaster response applications','ICMV, International Conference on Machine Vision','https://doi.org/10.1117/12.3096315']],
- skills:[['Yazılım',['C#','C++','Python','MATLAB','Java / Kotlin','OOP ve tasarım kalıpları','Git']],
-  ['Oyun ve grafik',['Unity','Unreal Engine','Shader Graph / HLSL','OpenGL / GLSL','Blender']],
-  ['Gömülü ve donanım',['Raspberry Pi','Arduino','Sensör entegrasyonu','LIDAR','Devre ve PCB tasarımı','Altium','KiCAD','OrCAD','SolidWorks']],
-  ['Test otomasyonu',['LabVIEW','NI-DAQmx','NI MAX','Modbus TCP','TDMS','PyModbus','Hata enjeksiyonu']],
-  ['ML ve araştırma',['LSTM / CNN','EEG ve BCI','Çapraz doğrulama','RAG']],
-  ['Web',['Next.js','FastAPI','PostgreSQL']],
-  ['Süreç',['Jira','Miro','Spec ve karar günlüğü']]]
-};
-const lk=l=>l.length?`<div class="lk">${l.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}</div>`:'';
-const cvPanel=()=>`<section class="panel" style="--acc:#e0442a"><div class="band cvband">
- <article class="sheet"><div class="cvmain">
-  <div class="cvhead"><h2>Abdullah Yiğit Sağlam</h2><p class="role">Mekatronik mühendisi ve Elektrik-Elektronik Mühendisliği yüksek lisans mezunu. Robotik, gömülü sistemler, uygulamalı makine öğrenmesi, test otomasyonu ve oyun geliştirme.</p>
-  <div class="contacts"><span>Ankara, Türkiye</span><a href="mailto:yigitsaglameee@gmail.com">yigitsaglameee@gmail.com</a><a href="https://www.linkedin.com/in/abdullah-yigit-saglam/">LinkedIn</a><a href="https://github.com/YigitSaglam1">GitHub</a></div></div>
-  <section class="cvsec"><h3>Profil</h3><p>Otonom mobil robot tasarımından (sensör füzyonu, devre tasarımı, mekanik CAD) beyin-bilgisayar arayüzü, derin öğrenme ve oyun tabanlı deney tasarımını birleştiren fonlu akademik araştırmaya kadar donanım ile yazılımın sınırında çalışıyorum. Devre yerleşiminden MATLAB'de LSTM eğitimine, LabVIEW test yürütücüsünden kendi C++ oyun motoruma kadar işi baştan sona götürmeyi seviyorum. Kendi kendini yetiştirmiş bir yazılımcıyım; tam oyunları tek başıma geliştirip yayımladım.</p></section>
-  <section class="cvsec"><h3>Eğitim</h3>${CV.edu.map(([d,t,o,g,b,l])=>`<div class="row"><time>${d}</time><div><h4>${t}${g?`<span class="badge">${g}</span>`:''}</h4><p class="org">${o}</p><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${lk(l)}</div></div>`).join('')}</section>
-  <section class="cvsec"><h3>Deneyim</h3>${CV.exp.map(([d,t,o,b])=>`<div class="row"><time>${d}</time><div><h4>${t}</h4><p class="org">${o}</p><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}</section>
-  <section class="cvsec"><h3>Seçilmiş projeler</h3>${CV.proj.map(([d,t,o,g,b,l])=>`<div class="row"><time>${d}</time><div><h4>${t}${g?`<span class="badge">${g}</span>`:''}</h4><p class="org">${o}</p><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${lk(l)}</div></div>`).join('')}</section>
-  <section class="cvsec"><h3>Yayınlar</h3>${CV.pubs.map(([d,t,o,u])=>`<div class="row"><time>${d}</time><div><h4>${t}</h4><p class="org">${o}, konferans bildirisi</p>${lk([['DOI: '+u.replace('https://doi.org/',''),u]])}</div></div>`).join('')}</section>
+const P=()=>[
+{id:'periapsis',short:'Periapsis',kick:T('Game engine · C++','Oyun motoru · C++'),name:'Periapsis',
+ lead:T('A custom C++ engine written from scratch, to find out whether I could build one, with a small station-survival game running inside it. The black hole is there to put the shaders and the renderer under real load.','Sıfırdan yazdığım bir C++ oyun motoru ve içinde çalışan küçük bir istasyon hayatta kalma oyunu. Amacım kendi motorumu yazıp içinde bir oyun kurgulayabildiğimi görmekti; kara delik, shader ve render katmanını gerçek yük altında sınamak için orada.'),
+ tb:[[T('Role','Rol'),T('Solo developer','Tek geliştirici')],[T('Period','Dönem'),T('Aug 2026','Ağu 2026')],[T('Status','Durum'),T('Engine test bed, vertical slice','Motor deneme alanı, vertical slice')],[T('Stack','Teknoloji'),'C++20 · SDL3 · OpenGL 3.3 · GLSL · CMake']],
+ nums:[['249',T('commits','commit')],['0',T('warnings at -Wall -Wextra -Wpedantic','uyarı (-Wall -Wextra -Wpedantic)')],['~8',T('coupled station simulations','birbirine bağlı simülasyon')],['48 kHz',T('audio synthesised at runtime','çalışma anında sentezlenen ses')]],
+ hl:[[T('Physically based lensing','Fiziksel olarak doğru merceklenme'),T('Light bending in the Schwarzschild metric is integrated numerically on the CPU once and written to a log-sampled lookup texture. Per pixel, the shader only reads it.','Schwarzschild metriğinde ışığın sapması CPU\'da bir kez sayısal integrasyonla hesaplanıp logaritmik örneklenmiş bir arama dokusuna yazılıyor. Shader piksel başına yalnızca okuyor.')],
+  [T('Relativistic accretion disk','Göreli yığılma diski'),T('Blackbody colour, Doppler shift, gravitational redshift and relativistic beaming; the station\'s own orbital speed adds aberration to the view.','Kara cisim rengi, Doppler kayması, kütleçekimsel kızıla kayma ve göreli ışınlama; istasyonun yörünge hızı görüntüye aberasyon ekliyor.')],
+  [T('Coupled station systems','Birbirine bağlı istasyon sistemleri'),T('Power buses with fuses and load shedding, a cooling loop, a two-zone gas model (pressure, O₂, CO₂) and life support all affect each other. The simulation is the single authority; render and audio only read.','Sigortalı ve yük atmalı güç baraları, soğutma döngüsü, iki bölmeli gaz modeli (basınç, O₂, CO₂) ve yaşam desteği birbirini etkiliyor. Simülasyon tek otorite; render ve ses yalnızca okuyor.')],
+  [T('Nothing off the shelf','Hazır bileşen yok'),T('Runtime-synthesised audio with distance falloff and occlusion between rooms, an OBJ loader, a bitmap-font HUD and a seeded scenario director that reproduces any run from one seed.','Mesafe zayıflaması ve bölmeler arası oklüzyonlu kodla sentezlenen ses, OBJ yükleyici, bitmap font HUD ve her oyunu tek seed\'den yeniden üreten senaryo yönetmeni.')]],
+ hero:`<img src="${A}peri_8_5.jpg" alt="${T('Periapsis black hole render','Periapsis kara delik render\'ı')}">`,
+ cap:T('Black hole and accretion disk, seen from the station','İstasyondan görünen kara delik ve yığılma diski'),
+ strip:[[A+'peri_6_5.jpg',T('Disk light bending around the shadow','Disk ışığı gölgenin etrafında bükülüyor')],[A+'peri_9_5.jpg',T('Lensed star field as the orbit advances','Yörünge ilerledikçe merceklenen yıldız alanı')],[A+'peri_window.jpg',T('Observation window inside the station','İstasyon içinden gözlem penceresi')]]},
+
+{id:'bci',short:'EEG / BCI',kick:T('M.Sc. thesis · signal processing · deep learning','Yüksek lisans tezi · sinyal işleme · derin öğrenme'),name:T('Game-driven EEG brain–computer interface','Oyun destekli EEG beyin-bilgisayar arayüzü'),
+ lead:T('Rehabilitation tasks are repetitive and people lose motivation. I built a three-lane runner game in Unity whose four moves are the four commands of the BCI, recorded 16-channel EEG while participants played, and classified the commands with an LSTM.','Rehabilitasyon görevleri tekrarlı ve motivasyon zamanla düşüyor. Unity\'de dört hareketi BCI\'nin dört komutu olan üç şeritli bir koşu oyunu yaptım, katılımcılar oynarken 16 kanallı EEG kaydettim ve komutları LSTM ile sınıflandırdım.'),
+ tb:[[T('Role','Rol'),T('Sole author: design, software, experiments, analysis','Tek yazar: tasarım, yazılım, deney, analiz')],[T('Period','Dönem'),'2024 – 2026'],[T('Status','Durum'),T('Thesis defended, June 2026','Tez savunuldu, Haziran 2026')],[T('Stack','Teknoloji'),'Unity · C# · OpenBCI · MATLAB']],
+ nums:[['87.81%',T('mean subject-wise accuracy','katılımcı bazında ortalama doğruluk')],['87.01%',T('macro F1-score','makro F1-skoru')],['16 ch',T('EEG at 125 Hz, OpenBCI Cyton + Daisy','EEG, 125 Hz, OpenBCI Cyton + Daisy')],['4.40 / 5',T('engagement score (fatigue 0.20 / 5)','katılım skoru (yorgunluk 0,20 / 5)')]],
+ hl:[[T('The game is the experiment','Deneyin kendisi olan oyun'),T('Up jumps, down slides, left and right change lanes. 30 s trials, 5 s rest, five iterations per participant; every move is stored as a label next to the EEG samples.','Yukarı zıplama, aşağı kayma, sol ve sağ şerit değiştirme. 30 sn deneme, 5 sn dinlenme, katılımcı başına beş tekrar; her hareket EEG örneklerinin yanına etiket olarak yazılıyor.')],
+  [T('Signal pipeline','Sinyal hattı'),T('50 Hz notch and 8–30 Hz band-pass filtering, 0.2 s windows with 85% overlap, idle windows removed, multichannel sequences into an LSTM.','50 Hz çentik ve 8–30 Hz bant geçiren filtre, %85 örtüşmeli 0,2 sn pencereler, boşta pencerelerin çıkarılması, çok kanallı diziler LSTM\'e.')],
+  [T('Honest evaluation','Dürüst değerlendirme'),T('Five healthy participants (a sixth excluded for hardware noise), 5-fold cross-validation, subject-wise and pooled results reported separately. A feasibility study, not a clinical trial.','Beş sağlıklı katılımcı (altıncısı donanım gürültüsü nedeniyle çıkarıldı), 5 katlı çapraz doğrulama, katılımcı bazlı ve havuzlanmış sonuçlar ayrı raporlandı. Klinik değil, uygulanabilirlik çalışması.')],
+  [T('More experiment software','Diğer deney yazılımları'),T('An SSVEP stimulus application with per-stimulus frequencies, cue, stimulus and rest durations, block counts and time-stamped event logs, plus a shape-matching EEG game prototype.','Uyaran başına frekans, ipucu, uyaran ve dinlenme süreleri, blok sayısı ve zaman damgalı olay günlüğü olan bir SSVEP uyaran uygulaması ve şekil eşleştirmeli bir EEG oyun prototipi.')]],
+ hero:`<img src="${A}bci_lab.jpg" alt="${T('EEG recording session in the lab','Laboratuvarda EEG kayıt oturumu')}">`,
+ cap:T('Recording session: the participant plays while 16-channel EEG is captured','Kayıt oturumu: katılımcı oynarken 16 kanal EEG kaydediliyor'),
+ strip:[[A+'eeg_setup.jpg',T('SSVEP app: frequency and timing setup','SSVEP uygulaması: frekans ve süre kurulumu'),'fit'],[A+'eeg_stim.jpg',T('SSVEP stimulus screen','SSVEP uyaran ekranı'),'fit'],[A+'ss_fit.jpg',T('Shape-matching EEG game prototype','Şekil eşleştirmeli EEG oyun prototipi')]],
+ links:[[T('Paper (DOI)','Bildiri (DOI)'),'https://doi.org/10.1117/12.3096307'],[T('Experiment app on GitHub','Deney uygulaması (GitHub)'),'https://github.com/YigitSaglam1/Experiment_GUI']]},
+
+{id:'magicduel',short:'MagicDuel',kick:T('Multiplayer · netcode · game systems','Çok oyunculu · netcode · oyun sistemleri'),name:'MagicDuel',
+ lead:T('First-person spell duels, 1v1 and 3v3. A solo project, currently a greybox prototype: I built a deterministic single-player core first and put server-authoritative netcode on top of it.','Birinci şahıs büyü düelloları, 1v1 ve 3v3. Tek başıma geliştirdiğim, şu an greybox prototip: önce deterministik tek oyunculu çekirdeği kurdum, sunucu-otoriter netcode\'u onun üstüne koydum.'),
+ tb:[[T('Role','Rol'),T('Solo developer','Tek geliştirici')],[T('Period','Dönem'),T('Nov 2026 – now','Kas 2026 – sürüyor')],[T('Status','Durum'),T('Greybox prototype','Greybox prototip')],[T('Stack','Teknoloji'),'Unity 6 · C# · Photon Fusion 2']],
+ nums:[['600+',T('automated tests','otomatik test')],['50 Hz',T('fixed simulation step','sabit simülasyon adımı')],['11',T('spells','büyü')],['200 ms',T('lag compensation window','gecikme telafisi penceresi')]],
+ works:T('<b>Working today:</b> multiplayer lobby, dedicated-server framework, 1v1 and 3v3 duels, all spells, movement and server sync.','<b>Şu an çalışanlar:</b> çok oyunculu lobi, dedicated server altyapısı, 1v1 ve 3v3 düellolar, tüm büyüler, hareket mekanikleri ve sunucu senkronu.'),
+ hl:[[T('Fixed step without drift','Kaymayan sabit adım'),T('Time comes from an integer tick counter, catch-up per frame is bounded so a slow frame slows the game instead of spiralling, and rendering interpolates between steps.','Zaman tamsayı tick sayacından geliyor; kare başına yetişme sınırlı, yavaş kare oyunu sarmala sokmuyor; render adımlar arasında enterpole ediliyor.')],
+  [T('Server authority','Sunucu otoritesi'),T('Client prediction, lag compensation, line-of-sight fog of war, a dedicated-server mode and a lobby, after an earlier lockstep phase verified with state hashes.','İstemci tahmini, gecikme telafisi, görüşe dayalı sis, dedicated server modu ve lobi; öncesinde durum özetleriyle doğrulanan bir lockstep aşaması.')],
+  [T('Rules as data','Veri olarak kurallar'),T('Every number lives in JSON; a validator refuses to start a duel on a broken config and guards values locked in the spec.','Bütün sayılar JSON\'da; doğrulayıcı hatalı yapılandırmada düelloyu başlatmıyor ve spec\'te kilitli değerleri koruyor.')],
+  [T('Bots through the player\'s door','Oyuncuyla aynı kapıdan botlar'),T('Bots use the same command API as players, with seeded perception delay and no vision through walls or smoke. Every round leaves CSV telemetry.','Botlar oyuncuyla aynı komut API\'sini kullanıyor; seed\'li algı gecikmesi, duvar ve duman arkasını görmeme. Her raunt CSV telemetri bırakıyor.')]],
+ hero:`<img src="${A}md_gravity.jpg" alt="MagicDuel">`,cap:T('Gravity spell, capture phase','Yerçekimi büyüsü, hapsetme aşaması'),
+ strip:[[A+'md_meteor.jpg',T('Meteor at full charge','Meteor, tam güç')],[A+'md_barrier.jpg',T('Rune barrier breaking','Rünlü bariyerin kırılması')],[A+'md_prism.jpg',T('Prism merge','Prizma, birleşme anı')],[A+'md_pulse.jpg',T('Pulse wave','Darbe dalgası')],[A+'md_swarm.jpg',T('Swarm before launch','Sürü, fırlatmadan önce')],[A+'md_forest.jpg',T('Forest arena','Orman arenası')]]},
+
+{id:'labview',short:T('Test bench','Test tezgâhı'),kick:T('Test automation · LabVIEW · Modbus','Test otomasyonu · LabVIEW · Modbus'),name:T('Automated motor test bench','Otomatik motor test tezgâhı'),
+ lead:T('A LabVIEW test executive for an electric motor: a staged sequence at 1000, 2000 and 3000 RPM, a separate safety layer, fault injection and TDMS logging, with three interchangeable measurement sources.','Bir elektrik motoru için LabVIEW test yürütücüsü: 1000, 2000 ve 3000 RPM kademeli test, ayrı bir güvenlik katmanı, hata enjeksiyonu ve TDMS kaydı; üç değiştirilebilir ölçüm kaynağıyla.'),
+ tb:[[T('Role','Rol'),T('Solo developer','Tek geliştirici')],[T('Period','Dönem'),T('Aug 2026','Ağu 2026')],[T('Status','Durum'),T('Complete, simulated NI hardware','Tamamlandı, simüle NI donanımı')],[T('Stack','Teknoloji'),'LabVIEW · NI-DAQmx · Modbus TCP · PyModbus · TDMS']],
+ nums:[['9 / 9',T('validation scenarios passed','doğrulama senaryosu geçti')],['3',T('interchangeable measurement sources','değiştirilebilir ölçüm kaynağı')],['5',T('logged channels','kayıtlı kanal')],['4',T('injectable faults','enjekte edilebilir arıza')]],
+ hl:[[T('State-machine executive','Durum makinesi yürütücü'),T('Idle, three speed stages, complete, fault and shutdown, with settling windows so delayed feedback does not cause false failures.','Bekleme, üç hız kademesi, tamamlanma, arıza ve kapanma; gecikmeli geri besleme sahte hata üretmesin diye yerleşme pencereleri.')],
+  [T('Source-independent measurement','Kaynaktan bağımsız ölçüm'),T('A software simulator, NI-DAQmx on simulated cDAQ-9174 / NI 9205 and a Python Modbus TCP virtual drive all produce the same data type.','Yazılım simülatörü, simüle cDAQ-9174 / NI 9205 üzerinde DAQmx ve Python ile sanal Modbus TCP sürücü aynı veri tipini üretiyor.')],
+  [T('Acceptance apart from safety','Kabul ile güvenlik ayrı'),T('Acceptance limits fail the test; safety trips stop it and command zero. Communication loss forces a fault.','Kabul limitleri testi başarısız sayıyor; güvenlik ihlalleri durdurup sıfır komut veriyor. Haberleşme kaybı arızaya zorluyor.')],
+  [T('Fault injection and evidence','Hata enjeksiyonu ve kanıt'),T('Overcurrent, overtemperature, vibration and RPM sensor failure; every scenario documented with captures.','Aşırı akım, aşırı sıcaklık, titreşim ve hız sensörü arızası; her senaryo ekran görüntüleriyle belgelendi.')]],
+ hero:`<img src="${A}lv_01.jpg" alt="LabVIEW HMI">`,contain:1,cap:T('Operator screen: normal run, PASS','Operatör ekranı: normal test, PASS'),
+ strip:[[A+'lv_03.jpg',T('Injected fault, TEST FAILED','Enjekte arıza, TEST FAILED'),'white'],[A+'lv_04.jpg',T('Main block diagram','Ana blok diyagramı'),'white']],
+ links:[['GitHub','https://github.com/YigitSaglam1/LabVIEW-Motor-Test-Bench']]},
+
+{id:'pawduo',short:'PawDuo',kick:T('Mobile puzzle · content pipeline','Mobil bulmaca · içerik hattı'),name:'PawDuo',
+ lead:T('An animal-themed Binairo puzzle for mobile, backed by a deterministic, tested and cross-checked content pipeline. Version 1 is complete and I am currently talking to publishing studios.','Hayvan temalı mobil Binairo bulmacası; arkasında deterministik, test edilmiş ve çapraz doğrulanmış bir içerik hattı var. V1 tamam, şu an yayıncı stüdyolarla görüşüyorum.'),
+ tb:[[T('Role','Rol'),T('Solo developer','Tek geliştirici')],[T('Period','Dönem'),T('Nov 2026','Kas 2026')],[T('Status','Durum'),T('V1 complete, pitching to publishers','V1 tamam, yayıncılarla görüşülüyor')],[T('Stack','Teknoloji'),'Unity 6 · C# · .NET CLI · NUnit · Python']],
+ nums:[['1,000',T('hand-picked levels','el ile seçilmiş seviye')],['~437',T('automated tests','otomatik test')],['19',T('league tiers','lig kademesi')],['76',T('logged design decisions','kayıtlı tasarım kararı')]],
+ hl:[[T('Engine-free core','Motordan bağımsız çekirdek'),T('Game logic never references UnityEngine; the same source builds in Unity and in a headless .NET tool, and the same tests run in both.','Oyun mantığı UnityEngine\'e hiç dokunmuyor; aynı kaynak Unity\'de ve başsız bir .NET aracında derleniyor, aynı testler ikisinde de koşuyor.')],
+  [T('A solver that thinks like a player','Oyuncu gibi düşünen çözücü'),T('One logical deduction per step, five techniques in fixed priority; clues are removed only while the solver can still finish, and a separate backtracking counter confirms the solution is unique.','Her adımda tek çıkarım, sabit öncelikli beş teknik; ipuçları ancak çözücü hâlâ bitirebiliyorsa siliniyor, ayrı bir geri izlemeli sayaç çözümün tek olduğunu doğruluyor.')],
+  [T('Measured difficulty','Ölçülen zorluk'),T('The solve trace turns into a 0–100 score with a versioned, integer-only model, so there is no floating-point drift across platforms.','Çözüm izi sürümlü ve yalnızca tamsayılı bir modelle 0–100 puana dönüşüyor; platformlar arası kayan nokta farkı yok.')],
+  [T('Byte-identical builds','Byte düzeyinde aynı çıktı'),T('A bit-exact RNG and hash-derived seeds make every content build identical; an independent Python validator with a different algorithm compares it byte by byte.','Bit düzeyinde tutarlı RNG ve hash\'ten türetilen seed\'ler her içerik derlemesini aynı yapıyor; farklı algoritmalı bağımsız bir Python doğrulayıcı byte byte karşılaştırıyor.')]],
+ phones:[[A+'pd_home.jpg',T('Home','Ana ekran')],[A+'pd_board.jpg',T('Puzzle board','Bulmaca tahtası')],[A+'pd_tutorial.jpg',T('Teaching hint','Öğreten ipucu')],[A+'pd_league.jpg',T('Daily league','Günlük lig')],[A+'pd_missions.jpg',T('Missions','Görevler')]],
+ links:[['pawduogame.com','https://pawduogame.com']]},
+
+{id:'forklift',short:'Forklift',kick:T('Robotics · electronics · mechanical design','Robotik · elektronik · mekanik tasarım'),name:T('Autonomous mecanum-wheel forklift','Mecanum tekerlekli otonom forklift'),
+ lead:T('Final-year project in a team of five: an autonomous forklift on mecanum wheels with a Raspberry Pi controller and LIDAR mapping. We designed it, built it and delivered a working prototype.','Beş kişilik ekiple bitirme projesi: Raspberry Pi denetleyicili, LIDAR ile haritalama yapan mecanum tekerlekli otonom bir forklift. Tasarladık, ürettik ve çalışan bir prototip teslim ettik.'),
+ tb:[[T('My part','Benim payım'),T('Circuit and electrical layout, mechanical CAD, LIDAR code, Android app','Devre ve elektrik yerleşimi, mekanik CAD, LIDAR kodu, Android uygulaması')],[T('Team','Ekip'),T('5 people','5 kişi')],[T('Period','Dönem'),T('Sep 2022 – Jun 2023','Eyl 2022 – Haz 2023')],[T('Stack','Teknoloji'),'Raspberry Pi · LIDAR · SolidWorks · Android (Java)']],
+ nums:[['1',T('working prototype delivered','teslim edilen çalışan prototip')],['4',T('mecanum wheels, omnidirectional drive','mecanum teker, her yöne hareket')]],
+ hl:[[T('Electrical design','Elektrik tasarımı'),T('I drew the complete circuit and electrical layout: power distribution, motor drivers, sensors and the controller.','Devre ve elektrik yerleşiminin tamamını ben çizdim: güç dağıtımı, motor sürücüleri, sensörler ve denetleyici.')],
+  [T('Mechanical design','Mekanik tasarım'),T('I modelled the whole machine in SolidWorks before the aluminium frame and lift were assembled.','Alüminyum şase ve kaldırma mekanizması kurulmadan önce makinenin tamamını SolidWorks\'te modelledim.')],
+  [T('Mapping and control','Haritalama ve kontrol'),T('Contributed to the Raspberry Pi code that scans and maps with LIDAR, and wrote an Android app to drive the forklift by hand.','LIDAR ile tarama ve haritalama yapan Raspberry Pi koduna katkı verdim; forklifti elle sürmek için bir Android uygulaması yazdım.')],
+  [T('From model to machine','Modelden makineye'),T('CAD, wiring, assembly and testing in the university workshop, ending in a live demonstration of the finished prototype.','CAD, kablolama, montaj ve test üniversite atölyesinde; sonunda bitmiş prototipin canlı gösterimi.')]],
+ hero:`<img src="${A}fk_proto.jpg" alt="${T('Forklift prototype','Forklift prototipi')}">`,cap:T('The finished prototype on its demo table','Tamamlanan prototip, gösteri masasında'),
+ strip:[[A+'fk_cad.jpg',T('SolidWorks model','SolidWorks modeli'),'white'],[A+'fk_cad_side.jpg',T('Side view with forks','Yandan görünüş, çatal'),'white'],[A+'fk_chassis.jpg',T('Chassis, motors and wiring','Şase, motorlar ve kablolama')],[A+'fk_frame.jpg',T('Lift frame and forks','Kaldırma çerçevesi ve çatal')],[A+'fk_build.jpg',T('Assembly in the workshop','Atölyede montaj')],[A+'fk_proto2.jpg',T('Prototype, front','Prototip, önden')]]},
+
+{id:'skies',short:T('Ocean & sky','Okyanus'),kick:T('Graphics · compute shaders · physics','Grafik · compute shader · fizik'),name:T('Ocean, clouds and a balloon','Okyanus, bulutlar ve bir balon'),
+ lead:T('Rendering and flight tech for a hot-air balloon game: a GPU FFT ocean, procedural volumetric clouds and a day cycle, plus a balloon that rises on heat and drifts on wind.','Sıcak hava balonu oyunu için render ve uçuş teknolojisi: GPU\'da FFT okyanus, prosedürel hacimli bulutlar ve gün döngüsü; ısıyla yükselen, rüzgârla sürüklenen bir balon.'),
+ tb:[[T('Role','Rol'),T('Solo developer','Tek geliştirici')],[T('Period','Dönem'),T('Oct 2026','Eki 2026')],[T('Status','Durum'),T('Tech prototype','Teknoloji prototipi')],[T('Stack','Teknoloji'),'Unity 6 · URP Render Graph · HLSL · compute']],
+ nums:[['12',T('compute shaders','compute shader')],['±20 km',T('crack-free horizon','çatlaksız ufuk')],['4',T('sea states','deniz durumu')],['50 Hz',T('flight physics','uçuş fiziği')]],
+ hl:[[T('Two-band FFT ocean','İki bantlı FFT okyanus'),T('Short waves and long swell from a Phillips spectrum, inverse FFT entirely on the GPU in shared memory, with choppy horizontal displacement.','Phillips spektrumundan kısa dalga ve uzun soluğan; ters FFT tamamen GPU\'da paylaşımlı bellekte, yatay (choppy) yer değiştirmeli.')],
+  [T('Buoyancy without stalling the GPU','GPU\'yu durdurmadan yüzdürme'),T('Double-buffered async readback brings wave height to the CPU; horizontal displacement is inverted iteratively for four-point Archimedes buoyancy.','Çift tamponlu asenkron geri okuma dalga yüksekliğini CPU\'ya getiriyor; dört noktalı Arşimet kaldırması için yatay kayma yinelemeli olarak tersine çözülüyor.')],
+  [T('Procedural clouds','Prosedürel bulutlar'),T('Smooth-blended ellipsoid SDFs meshed with marching tetrahedra, rendered at half resolution in the Render Graph with depth-aware compositing and Beer–Lambert fog inside.','Yumuşak birleşen elipsoid SDF\'ler marching tetrahedra ile ağa dönüşüyor; Render Graph\'ta yarım çözünürlükte, derinliğe duyarlı birleştirme ve içeride Beer–Lambert sisi.')],
+  [T('The balloon itself','Balonun kendisi'),T('Envelope heat is integrated every step into lift and drag; wind turns with altitude bands, and the basket is walkable while moving.','Zarf ısısı her adımda kaldırma ve sürüklemeye dönüşüyor; rüzgâr irtifa bantlarına göre dönüyor, hareketli sepette yürünebiliyor.')]],
+ hero:`<img src="${A}sky_glint.jpg" alt="${T('FFT ocean at sunset','Gün batımında FFT okyanus')}">`,cap:T('Sunset glint on the FFT ocean','Gün batımında FFT dalgaları üzerinde güneş yansıması'),
+ strip:[[A+'sky_clouds.jpg',T('Clouds from cloud altitude','Bulut irtifasından bulutlar')],[A+'sky_waves.jpg',T('Close waves and reflection','Yakın plan dalgalar')],[A+'sky_noon.jpg',T('Same scene at noon','Aynı sahne öğlen')],[A+'sky_night.jpg',T('Day cycle: night','Gün döngüsü: gece')]]}
+];
+
+const CAPS=()=>[
+ [T('Game design, architecture and programming','Oyun tasarımı, mimarisi ve programlama'),['periapsis','magicduel','pawduo','bci'],'magicduel'],
+ [T('Shaders and real-time rendering','Shader ve gerçek zamanlı render'),['periapsis','skies'],'periapsis'],
+ [T('Simulation environments','Simülasyon ortamları'),['periapsis','skies','labview','magicduel'],'periapsis'],
+ [T('Networking and multiplayer','Ağ ve çok oyunculu sistemler'),['magicduel'],'magicduel'],
+ [T('Signal processing and sensor data','Sinyal işleme ve sensör verisi'),['bci','labview','forklift'],'bci'],
+ [T('Experiment design and lab setup','Deney tasarımı ve deney ortamı'),['bci','labview'],'bci'],
+ [T('Machine learning on time series','Zaman serilerinde makine öğrenmesi'),['bci'],'bci'],
+ [T('Embedded systems and circuit design','Gömülü sistemler ve devre tasarımı'),['forklift'],'forklift'],
+ [T('Mechanical design (CAD)','Mekanik tasarım (CAD)'),['forklift'],'forklift'],
+ [T('Test automation and safety logic','Test otomasyonu ve güvenlik mantığı'),['labview','pawduo','magicduel'],'labview'],
+ [T('Determinism and automated testing','Determinizm ve otomatik test'),['pawduo','magicduel','periapsis'],'pawduo']];
+
+const MORE=()=>[
+ ['BalanceGraph',T('Unity Asset Store tool · Mar–Apr 2026','Unity Asset Store aracı · Mar–Nis 2026'),T('A node-based editor for balancing game mechanics: connect entities, stats and attacks, run hundreds to thousands of Monte Carlo iterations, compare configurations side by side and export CSV or JSON.','Oyun mekaniği dengesi için düğüm tabanlı editör: varlık, stat ve saldırıları bağla, yüzlerce, binlerce Monte Carlo yinelemesi koştur, yapılandırmaları yan yana karşılaştır, CSV veya JSON dışa aktar.'),'https://assetstore.unity.com/packages/tools/visual-scripting/balancegraph-363614',T('Asset Store page','Asset Store sayfası')],
+ ['Ser BubbleHelm',T('Team game · game developer and one of three game designers','Ekip oyunu · oyun geliştirici ve üç oyun tasarımcısından biri'),T('A team project with a live Steam page; release date still to be announced.','Steam sayfası yayında olan bir ekip projesi; çıkış tarihi henüz belli değil.'),'https://store.steampowered.com/app/4280770/Ser_BubbleHelm/',T('Steam page','Steam sayfası')],
+ ['MAYZA',T('Co-developer · 2026 – now','Ortak geliştirici · 2026 – sürüyor'),T('An AI exam-prep platform for Turkish accounting qualification exams, built by two developers; I worked across every work package. Next.js and FastAPI, RAG with pgvector and Ollama, validated multiple-choice generation. In use by active users.','Türkiye\'deki SMMM/SGS sınavları için yapay zekâ destekli hazırlık platformu; iki geliştirici olarak yaptık, ben tüm iş paketlerinde yer aldım. Next.js ve FastAPI, pgvector ve Ollama ile RAG, doğrulanan çoktan seçmeli soru üretimi. Aktif kullanıcıları var.'),'https://mayza.lumiverion.com','mayza.lumiverion.com'],
+ ['Deus Ex Detective',T('Game jam · Nov 2023','Oyun jam\'i · Kas 2023'),T('Made with one teammate who helped with the UI; placed in the top 25 at Mağara Jam, out of more than 4,000 participants.','UI\'a yardım eden bir ekip arkadaşıyla yapıldı; 4.000\'i aşkın katılımcılı Mağara Jam\'de ilk 25\'e girdi.'),'https://opensystemgames.itch.io/deus-ex-detective','itch.io'],
+ ['Color Mayhem',T('Published mobile game · 2023–2024','Yayımlanmış mobil oyun · 2023–2024'),T('A colour-matching runner I developed and released on my own: online leaderboard, rewarded-ad revive, procedural obstacles and rising difficulty.','Tek başıma geliştirip yayımladığım renk eşleştirmeli koşu oyunu: çevrimiçi skor tablosu, ödüllü reklamla dirilme, prosedürel engeller, artan zorluk.'),'https://opensystemgames.itch.io/color-mayhem','itch.io'],
+ ['GameDev Second Brain',T('Python tool · 2026','Python aracı · 2026'),T('A dependency-free CLI and knowledge vault that keeps design decisions and lessons from my game projects so they are reused instead of rediscovered; own schema validator, 18 unit tests.','Oyun projelerimin tasarım kararlarını ve derslerini saklayan, bağımlılıksız bir CLI ve bilgi kasası; kendi şema doğrulayıcısı, 18 birim testi.'),'',''],
+ [T('Ultrasonic scanner and mapper','Ultrasonik tarayıcı ve haritalayıcı'),T('Arduino · 2021','Arduino · 2021'),T('A scanning and mapping system built around an HC-SR05 ultrasonic sensor.','HC-SR05 ultrasonik sensörle çalışan tarama ve haritalama sistemi.'),'https://www.youtube.com/watch?v=Jgc2ridEr9U',T('Video','Video')],
+ [T('RFID-activated RC vehicle','RFID ile etkinleşen RC araç'),T('Arduino · 2019','Arduino · 2019'),T('A three-wheel remote-controlled vehicle whose systems unlock only after an RFID card is authenticated.','Sistemleri ancak RFID kart doğrulandıktan sonra açılan üç tekerlekli uzaktan kumandalı araç.'),'','']];
+
+const EXP=()=>[
+ [T('Jul – Aug 2022','Tem – Ağu 2022'),T('R&D intern','Ar-Ge stajyeri'),'KSB Pompa Armatür, Ankara',T('Together with my supervisor, designed and built a machine that noticeably reduced the radial runout of pump impellers. Worked with technical drawings, test and measurement systems and motor tests.','Süpervizörümle birlikte pompa çarklarının radyal salgısını fark edilir ölçüde azaltan bir makine tasarlayıp ürettik. Teknik resim, test ve ölçüm sistemleri ve motor testleriyle çalıştım.')],
+ [T('Feb – Mar 2022','Şub – Mar 2022'),T('R&D intern','Ar-Ge stajyeri'),'InterProbe Bilgi Teknolojileri, Ankara',T('Researched machine-learning methods for recognition and reconstruction, adapted an open-source repository to a new target system, and took an experimental project from development to report and presentation (Python, Bash).','Tanıma ve yeniden yapılandırma için makine öğrenmesi yöntemlerini araştırdım, açık kaynak bir repoyu yeni bir hedef sisteme uyarladım, deneysel bir projeyi geliştirmeden rapor ve sunuma kadar yürüttüm (Python, Bash).')],
+ [T('Aug 2022 – Feb 2023','Ağu 2022 – Şub 2023'),T('Student mentor','Öğrenci mentörü'),T('Izmir University of Economics','İzmir Ekonomi Üniversitesi'),T('Guided first-year mechatronics students through the department and orientation.','Mekatronik birinci sınıf öğrencilerine bölüm ve oryantasyon sürecinde rehberlik ettim.')]];
+
+const EDU=()=>[
+ [T('Sep 2024 – Jun 2026','Eyl 2024 – Haz 2026'),T('M.Sc. Electrical and Electronics Engineering','Elektrik ve Elektronik Mühendisliği, yüksek lisans'),T('Izmir University of Economics · GPA 3.79 / 4','İzmir Ekonomi Üniversitesi · GNO 3,79 / 4'),T('Thesis on game-driven EEG brain–computer interfaces (National Thesis Center no. 10719014). Literature survey on open-source large language models.','Oyun destekli EEG beyin-bilgisayar arayüzleri üzerine tez (Ulusal Tez Merkezi no. 10719014). Açık kaynak büyük dil modelleri üzerine literatür taraması.')],
+ [T('Sep 2019 – Jun 2023','Eyl 2019 – Haz 2023'),T('B.Sc. Mechatronics Engineering','Mekatronik Mühendisliği, lisans'),T('Izmir University of Economics','İzmir Ekonomi Üniversitesi'),T('Final project: autonomous mecanum-wheel forklift. Term projects: ultrasonic scanner, RFID-activated RC vehicle.','Bitirme: mecanum tekerlekli otonom forklift. Dönem projeleri: ultrasonik tarayıcı, RFID ile etkinleşen uzaktan kumandalı araç.')]];
+
+const PUBS=[
+ ['Video game-driven EEG signal classification for rehabilitation applications using LSTM networks','ICMV 2025, International Conference on Machine Vision','https://doi.org/10.1117/12.3096307'],
+ ['Deep-learning-driven classification of bone fractures for emergency and disaster response applications','ICMV 2025, International Conference on Machine Vision','https://doi.org/10.1117/12.3096315']];
+
+const SKILLS=()=>[
+ [T('Programming','Programlama'),['C++','C#','Python','MATLAB','Java / Kotlin',T('OOP and design patterns','OOP ve tasarım kalıpları'),'Git']],
+ [T('Games and graphics','Oyun ve grafik'),['Unity','Unreal Engine','HLSL / Shader Graph','OpenGL / GLSL',T('Compute shaders','Compute shader'),'Photon Fusion','Blender']],
+ [T('Embedded and hardware','Gömülü ve donanım'),['Raspberry Pi','Arduino',T('Sensor integration','Sensör entegrasyonu'),'LIDAR',T('PID control','PID kontrol'),'Altium','KiCAD','OrCAD','SolidWorks']],
+ [T('Test and measurement','Test ve ölçüm'),['LabVIEW','NI-DAQmx','NI MAX','Modbus TCP','TDMS',T('Fault injection','Hata enjeksiyonu')]],
+ [T('Signals and ML','Sinyal ve ML'),['EEG / BCI','OpenBCI',T('Digital filtering','Sayısal filtreleme'),'LSTM / CNN',T('Cross-validation','Çapraz doğrulama'),'RAG']],
+ [T('Web, tools, languages','Web, araçlar, diller'),['Next.js','FastAPI','PostgreSQL','Jira','Miro',T('Turkish (native)','Türkçe (ana dil)'),T('English (B2)','İngilizce (B2)')]]];
+
+const zb=(s,c,k)=>`<figure><button class="zb${k?' '+k:''}" data-zoom="${s}" aria-label="${esc(c)}"><img src="${s}" alt="${esc(c)}" loading="lazy"></button><figcaption>${c}</figcaption></figure>`;
+
+const heroSheet=()=>`<section class="sheet hero" aria-label="${T('Introduction','Giriş')}">
+ <div><h1>Abdullah Yiğit Sağlam</h1>
+  <p class="role">${T('Engineer and developer for games, simulation and embedded systems','Oyun, simülasyon ve gömülü sistemler için mühendis ve geliştirici')}</p>
+  <p class="pitch">${T('Mechatronics engineer with an M.Sc. in Electrical and Electronics Engineering. I build games and the engineering underneath them: my own engine and shaders, netcode, signal processing, experiment rigs and test automation.','Mekatronik mühendisi, Elektrik-Elektronik Mühendisliği yüksek lisans mezunu. Oyunları ve altındaki mühendisliği kuruyorum: kendi motorum ve shader\'larım, netcode, sinyal işleme, deney düzenekleri ve test otomasyonu.')}</p>
+  <p class="where">${T('Based in Ankara. Open to remote work and relocation.','Ankara\'da yaşıyorum. Uzaktan çalışmaya ve taşınmaya açığım.')}</p>
+  <div class="cta"><a class="btn solid" href="mailto:${MAIL}">${T('Email me','E-posta gönder')}</a><a class="btn" href="${LI}">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div></div>
+ <figure class="fig"><div class="frame"><video src="${A}periapsis.mp4#t=6" poster="${A}peri_8_5.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${T('Black hole rendered in my own C++ engine','Kendi C++ motorumda render edilen kara delik')}"></video></div>
+ <figcaption class="cap"><b>Fig. 1</b>${T('Schwarzschild black hole rendered in real time in my own C++ / OpenGL engine','Kendi C++ / OpenGL motorumda gerçek zamanlı render edilen Schwarzschild kara deliği')}</figcaption></figure>
+</section>`;
+
+const matrixSheet=ps=>{const cols=['periapsis','magicduel','pawduo','skies','bci','labview','forklift'].map(id=>ps.find(p=>p.id===id));
+ return `<section class="sheet" id="about">
+ <div class="sec-h"><h2>${T('Where engineering meets games','Mühendisliğin oyunla buluştuğu yer')}</h2>
+ <p>${T('Each row is something I can do; each filled square is a project on this page that proves it. Select a project to jump to its sheet.','Her satır yapabildiğim bir iş; her dolu kare onu kanıtlayan, bu sayfadaki bir proje. Sayfasına gitmek için projenin adına dokunun.')}</p></div>
+ <div class="mwrap"><div class="matrix" role="table" aria-label="${T('Capabilities by project','Projelere göre yetkinlikler')}">
+  <div role="columnheader" class="colh" style="justify-content:flex-start;cursor:default">${T('Capability','Yetkinlik')}</div>
+  ${cols.map(p=>`<button class="colh" role="columnheader" data-to="${p.id}">${p.short}</button>`).join('')}
+  ${CAPS().map(([l,ids,key])=>`<div class="cap0" role="rowheader">${l}</div>${cols.map(p=>`<div class="cell" role="cell">${ids.includes(p.id)?`<i class="on${p.id===key?' key':''}" title="${esc(p.name)}"></i>`:'<i class="off"></i>'}</div>`).join('')}`).join('')}
+ </div></div>
+ <div class="legend"><span><i style="background:var(--mark)"></i>${T('strongest evidence','en güçlü kanıt')}</span><span><i style="background:var(--blue)"></i>${T('also shown in','ayrıca kanıtlayan')}</span></div>
+ <div class="about"><p>${T('Games are what excite me most. My engineering background is how I approach them: I verify with tests, measure before I trust a result, and design experiments instead of guessing. My M.Sc. research and two R&D internships made that habit concrete; my game projects are where I put it to work.','Beni en çok heyecanlandıran oyunlar. Mühendislik geçmişim onlara nasıl yaklaştığımı belirliyor: testle doğruluyorum, bir sonuca güvenmeden önce ölçüyorum, tahmin etmek yerine deney kuruyorum. Yüksek lisans araştırmam ve iki Ar-Ge stajım bu alışkanlığı somutlaştırdı; oyun projelerim onu kullandığım yer.')}</p>
+ <p>${T('That combination is what I bring to a team: a game developer who can write an engine, a shader or netcode, and an engineer who can design a circuit, read a sensor, run an experiment and automate the test. I am open to roles on either side of that line.','Bir ekibe getirdiğim şey bu birleşim: motor, shader ya da netcode yazabilen bir oyun geliştiricisi ve devre tasarlayabilen, sensör okuyabilen, deney kurup testi otomatikleştirebilen bir mühendis. Bu çizginin iki tarafındaki rollere de açığım.')}</p></div>
+</section>`};
+
+const projSheet=(p,i)=>`<article class="sheet proj" id="${p.id}">
+ <div class="proj-top">
+  <figure class="fig">${p.phones?`<div class="phones">${p.phones.map(([s,c])=>`<button class="zb" data-zoom="${s}" aria-label="${esc(c)}"><img src="${s}" alt="PawDuo: ${esc(c)}" loading="lazy"></button>`).join('')}</div>`:`<div class="frame${p.contain?' contain':''}">${p.hero}</div><figcaption class="cap"><b>Fig. ${i+2}</b>${p.cap}</figcaption>`}</figure>
+  <div><p class="kicker">${p.kick}</p><h2>${p.name}</h2><p class="lead">${p.lead}</p>
+   <dl class="tb">${p.tb.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+   <div class="nums">${p.nums.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div>
  </div>
- <aside class="rail">
-  <h3>Yetkinlikler</h3>${CV.skills.map(([t,l])=>`<p style="font-weight:600;margin:14px 0 8px">${t}</p><ul class="chips">${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}
-  <h3>Diller</h3><dl class="lang"><dt>Türkçe</dt><dd>Ana dil</dd><dt>İngilizce</dt><dd>B2</dd></dl>
-  <h3>Gönüllülük</h3><p><b>Öğrenci mentörü</b>, İzmir Ekonomi Üniversitesi, Ağu 2022 – Şub 2023. Mekatronik birinci sınıf öğrencilerine bölüm ve oryantasyon sürecinde rehberlik.</p>
-  <h3>Bu sitede</h3><p>Projelerin teknik ayrıntıları, gerçek ekran görüntüleri ve videoları sekmelerde.</p>
- </aside></article>
- <p class="cvnote">Telefon numarası ve referanslar istek üzerine paylaşılır.</p>
-</div></section>`;
+ ${p.works?`<p class="works">${p.works}</p>`:''}
+ <div class="hls">${p.hl.map(([t,d])=>`<div class="hl"><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>
+ ${p.strip?`<div class="strip">${p.strip.map(([s,c,k])=>zb(s,c,k)).join('')}</div>`:''}
+ ${p.links?`<div class="plinks">${p.links.map(([t,u])=>`<a class="btn" href="${u}">${t}</a>`).join('')}</div>`:''}
+</article>`;
 
-const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
-const tabs=document.getElementById('tabs'),main=document.getElementById('main');
-const ids=['genel',...P.map(p=>p.id),'cv'];
-tabs.innerHTML=`<button class="tab" role="tab" data-id="genel" style="--c:var(--ink)"><i></i>Genel bakış</button>`+P.map(p=>`<button class="tab" role="tab" data-id="${p.id}" style="--c:${p.c}"><i></i>${p.name}</button>`).join('')+`<button class="tab cvt" role="tab" data-id="cv" style="--c:var(--ink)">CV</button>`;
+const moreSheet=()=>`<section class="sheet"><div class="sec-h"><h2>${T('More work','Diğer çalışmalar')}</h2><p>${T('Published tools and games, team projects and smaller builds.','Yayımlanmış araçlar ve oyunlar, ekip projeleri ve daha küçük işler.')}</p></div>
+ <div class="more">${MORE().map(([n,k,d,u,lt])=>`<div><h4>${n}</h4><p class="k">${k}</p><p>${d}</p>${u?`<a href="${u}">${lt} →</a>`:''}</div>`).join('')}</div></section>`;
 
-const shot=(src,cap,cls='')=>`<figure${cls?` class="${cls}"`:''}><button data-zoom="${src}" aria-label="Büyüt: ${esc(cap)}"><img src="${src}" alt="${esc(cap)}" loading="lazy"></button><figcaption>${cap}</figcaption></figure>`;
-const heroOf=p=>{const m=MEDIA[p.id];if(!m)return '';
- if(m.hero)return `<figure class="fig${m.contain?' contain':''}">${m.hero}</figure>`;
- if(m.phones)return `<div class="phones">${m.phones.map(([s,c])=>`<button data-zoom="${s}" aria-label="Büyüt: ${c}"><img src="${s}" alt="PawDuo: ${c}" loading="lazy"></button>`).join('')}</div>`;
- if(m.term)return `<pre class="term" style="--c:${p.c}">${m.term}</pre>`;return ''};
-const galOf=p=>{const m=MEDIA[p.id];return m&&m.gal?`<div class="gal">${m.gal.map(([s,c,w])=>shot(s,c,w===1?'wide':w===2?'fit':'')).join('')}</div>`:''};
-const TILES=[['periapsis',`<video src="${A}periapsis.mp4" poster="${A}peri_8_5.jpg" autoplay muted loop playsinline preload="metadata"></video>`,'big'],['magicduel',`<img src="${A}md_gravity.jpg" alt="">`],['skies',`<img src="${A}sky_glint.jpg" alt="">`],['pawduo',`<img src="${A}pd_board.jpg" alt="" style="object-position:center 32%">`],['bci',`<img src="${A}ss_fit.jpg" alt="">`]];
-const FACTS=[['3,79','Elektrik-Elektronik yüksek lisans not ortalaması'],['2','ICMV 2025 konferans bildirisi'],['İlk 25','Mağara Jam, 4.000+ katılımcı'],['4','yayımlanmış oyun ve araç']];
-const overview=()=>`<section class="panel"><div class="band"><div class="wrap">
- <div class="intro"><div><h1>Yiğit Sağlam</h1>
-  <p class="lede">Mekatronik mühendisi ve Elektrik-Elektronik Mühendisliği yüksek lisans mezunuyum. Kendi C++ motorumda kara delik render'ından EEG tabanlı beyin-bilgisayar arayüzü deneylerine ve LabVIEW test otomasyonuna kadar, sistemleri ölçülebilir ve test edilebilir kuruyorum.</p>
-  <div class="cta"><button class="btn solid" data-go="cv">CV'yi incele</button><button class="btn" data-go="periapsis">Projelere başla</button></div></div>
-  <div class="facts">${FACTS.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div>
- <div class="mosaic">${TILES.map(([id,m,c])=>{const p=P.find(x=>x.id===id);return `<button class="tile${c?' '+c:''}" data-go="${id}" aria-label="${p.name} projesini aç">${m}<span>${p.name}</span></button>`}).join('')}</div>
- </div></div>
- <div class="band" style="padding-top:0"><div class="wrap">
- <h2 class="sec">Projeler</h2>
- <div class="grid">${P.map(p=>`<button class="card" data-go="${p.id}" style="--band:${p.band};--c:${p.c}"><div class="mini" style="--bink:${p.bink}">${(MEDIA[p.id]||{}).thumb?`<img src="${MEDIA[p.id].thumb}" alt="" loading="lazy" style="object-position:${MEDIA[p.id].thumbPos||'center'}">`:`<span>${p.name}</span>`}</div><div class="t" style="--c:${p.c}"><b>${p.name}</b><p>${p.pitch.split('. ')[0].replace(/\.$/,'')}.</p></div></button>`).join('')}</div>
- </div></div>
- <div class="band" style="padding-top:0"><div class="wrap"><h2 class="sec">Neler yapıyorum</h2><div class="skills">${SKILLS.map(([t,d])=>`<div><h4>${t}</h4><p>${d}</p></div>`).join('')}</div></div></div>
- <div class="band" style="padding-top:0"><div class="wrap"><h2 class="sec">Diğer çalışmalar</h2><div class="others">${OTHERS.map(([t,d,u])=>`<div><b>${t}</b><p>${d}</p>${u?`<a href="${u}">Bağlantı</a>`:''}</div>`).join('')}</div></div></div></section>`;
+const researchSheet=()=>{const R=[[T('Subject-wise accuracy','Katılımcı bazında doğruluk'),87.81],[T('Window accuracy','Pencere doğruluğu'),87.43],[T('Weighted F1','Ağırlıklı F1'),87.41],[T('Macro F1','Makro F1'),87.01]];
+ const f=v=>L==='tr'?'%'+v.toFixed(2).replace('.',','):v.toFixed(2)+'%';
+ return `<section class="sheet" id="research"><div class="sec-h"><h2>${T('Research and publications','Araştırma ve yayınlar')}</h2><p>${T('M.Sc. thesis: Video Game-Enhanced Deep Learning Framework for EEG-Based Brain–Computer Interfaces in Rehabilitation Applications. Izmir University of Economics, June 2026.','Yüksek lisans tezi: Rehabilitasyon Uygulamaları için EEG Tabanlı Beyin-Bilgisayar Arayüzlerinde Video Oyun Destekli Derin Öğrenme Modeli. İzmir Ekonomi Üniversitesi, Haziran 2026.')}</p></div>
+ <div class="res"><div><h3 style="font-size:22px">${T('LSTM results, 5-fold cross-validation','LSTM sonuçları, 5 katlı çapraz doğrulama')}</h3>
+  <div class="bars">${R.map(([l,v])=>`<div class="bar-r"><span>${l}</span><span class="t"><i style="width:${v}%"></i></span><b>${f(v)}</b></div>`).join('')}</div>
+  <div class="pipe">${[T('EEG 16 ch, 125 Hz','EEG 16 kanal, 125 Hz'),T('Notch 50 Hz','Çentik 50 Hz'),T('Band-pass 8–30 Hz','Bant geçiren 8–30 Hz'),T('0.2 s windows, 85% overlap','0,2 sn pencere, %85 örtüşme'),'LSTM',T('4 commands','4 komut')].map(s=>`<span>${s}</span>`).join('<em>→</em>')}</div></div>
+ <div>${PUBS.map(([t,v,u])=>`<div class="pub"><h4>${t}</h4><p>${v}, ${T('conference paper','konferans bildirisi')}. <a href="${u}">DOI ${u.replace('https://doi.org/','')}</a></p></div>`).join('')}
+  <div class="pub"><h4>${T('Thesis','Tez')}</h4><p>${T('National Thesis Center reference no. 10719014. Five healthy participants, a feasibility-oriented engineering study.','Ulusal Tez Merkezi referans no. 10719014. Beş sağlıklı katılımcı, uygulanabilirlik odaklı mühendislik çalışması.')} <a href="#bci">${T('Project sheet','Proje sayfası')} →</a></p></div>
+  <div class="pub"><h4>${T('Literature survey: open-source large language models','Literatür taraması: açık kaynak büyük dil modelleri')}</h4><p>${T('Graduate course presentation.','Lisansüstü ders sunumu.')} <a href="https://www.youtube.com/watch?v=SmWeIMrsaGM">${T('Watch the video','Videoyu izle')} →</a></p></div></div></div></section>`};
 
-const pager=p=>{const i=P.indexOf(p),a=P[i-1],b=P[i+1]||{id:'cv',name:'CV'};return `<div class="pager">${a?`<button data-go="${a.id}"><small>Önceki</small><b>${a.name}</b></button>`:''}<button data-go="${b.id}"><small>Sonraki</small><b>${b.name}</b></button></div>`};
-const panel=p=>`<section class="panel" style="--c:${p.c}">
- <div class="hero band" style="--band:${p.band};--bink:${p.bink}"><div class="wrap">
-  <div class="head"><div><h2>${p.name}</h2><p class="pitch">${p.pitch}</p></div>
-  <dl class="meta">${p.meta.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
-  ${heroOf(p)}
-  <div class="nums">${p.nums.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
-  <ul class="stack">${p.stack.map(t=>`<li>${t}</li>`).join('')}</ul>
- </div></div>
- <div class="band"><div class="wrap body">${galOf(p)?`<h3>Görüntüler</h3>${galOf(p)}`:''}<h3>Teknik olarak öne çıkanlar</h3>
-  ${p.hl.map(([t,d])=>`<div class="hl"><h4>${t}</h4><p>${d}</p></div>`).join('')}
-  ${p.note?`<p class="note"><b>Süreç:</b> ${p.note}</p>`:''}
-  ${p.links.length?`<div class="links">${p.links.map(([t,u])=>`<a class="btn" href="${u}">${t}</a>`).join('')}</div>`:`<p class="note">Kaynak kod özel repoda; istek üzerine kod incelemesi ve demo paylaşılabilir.</p>`}
-  ${pager(p)}
- </div></div></section>`;
+const rows=a=>a.map(([d,t,o,x])=>`<div class="row"><time>${d}</time><div><h4>${t}</h4><p class="o">${o}</p><p>${x}</p></div></div>`).join('');
+const expSheet=()=>`<section class="sheet" id="experience"><div class="tl">
+ <div><h3>${T('Experience','Deneyim')}</h3>${rows(EXP())}</div>
+ <div><h3>${T('Education','Eğitim')}</h3>${rows(EDU())}</div></div></section>`;
 
-const show=id=>{if(!ids.includes(id))id='genel';const p=P.find(x=>x.id===id);main.innerHTML=p?panel(p):id==='cv'?cvPanel():overview();
- document.documentElement.style.setProperty('--acc',p?p.c:'#d9482b');
- tabs.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.id===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})});
- document.title=(p?p.name+' · ':id==='cv'?'CV · ':'')+'Yiğit Sağlam portföy'};
-const go=(id,scroll)=>{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);show(id);if(scroll)window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'})};
+const skillSheet=()=>`<section class="sheet" id="skills"><div class="sec-h"><h2>${T('Tools and skills','Araçlar ve yetkinlikler')}</h2><p>${T('Grouped by where I use them.','Kullandığım alana göre gruplu.')}</p></div>
+ <div class="skills">${SKILLS().map(([h,l])=>`<div><h4>${h}</h4><ul class="chips">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></section>`;
 
-tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.id,true)});
-tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const cur=ids.indexOf((location.hash||'#genel').slice(1));const n=ids[(Math.max(cur,0)+(e.key==='ArrowRight'?1:ids.length-1))%ids.length];go(n,false);tabs.querySelector(`[data-id="${n}"]`).focus()});
-main.addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(c)go(c.dataset.go,true);const z=e.target.closest('[data-zoom]');if(z){const d=document.getElementById('zoom');const im=d.querySelector('img');im.src=z.dataset.zoom;im.alt=z.getAttribute('aria-label')||'';if(d.showModal)d.showModal();else window.open(z.dataset.zoom)}});
+const contactSheet=()=>`<section class="sheet contact" id="contact"><div><h2>${T('Let\'s talk','Konuşalım')}</h2><p>${T('Game development, simulation, embedded or R&D roles, in Ankara, remote or with relocation. Source code of private projects can be shown on request.','Oyun geliştirme, simülasyon, gömülü sistemler ya da Ar-Ge rolleri; Ankara\'da, uzaktan ya da taşınarak. Özel projelerin kaynak kodu istek üzerine gösterilebilir.')}</p></div>
+ <div class="cta" style="margin:0"><a class="btn solid" href="mailto:${MAIL}">${MAIL}</a><a class="btn" href="${LI}">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div></section>`;
+
+const render=()=>{document.documentElement.lang=L;
+ document.getElementById('navl').innerHTML=NAV().map(([id,t])=>`<a href="#${id}">${t}</a>`).join('');
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ const ps=P();
+ document.getElementById('top').innerHTML=heroSheet()+matrixSheet(ps)+'<div id="projects"></div>'+ps.map(projSheet).join('')+moreSheet()+researchSheet()+expSheet()+skillSheet()+contactSheet();
+ document.getElementById('foot').innerHTML=`<span>© 2026 Abdullah Yiğit Sağlam</span><span>${T('Captures and video are taken from the projects themselves.','Görüntüler ve video projelerin kendisinden alındı.')}</span>`;
+ document.querySelector('.lang').setAttribute('aria-label',T('Language','Dil'));
+ document.getElementById('navl').setAttribute('aria-label',T('Sections','Bölümler'));
+ document.querySelector('#zoom form button').setAttribute('aria-label',T('Close','Kapat'))};
+
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===L)return;L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(x){}const y=scrollY;render();scrollTo(0,y)});
+document.getElementById('top').addEventListener('click',e=>{const c=e.target.closest('[data-to]');if(c){document.getElementById(c.dataset.to).scrollIntoView({block:'start'});return}
+ const z=e.target.closest('[data-zoom]');if(z){const d=document.getElementById('zoom'),im=d.querySelector('img');im.src=z.dataset.zoom;im.alt=z.getAttribute('aria-label')||'';if(d.showModal)d.showModal();else window.open(z.dataset.zoom)}});
 document.getElementById('zoom').addEventListener('click',e=>{if(e.target.id==='zoom')e.target.close()});
-window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
-show(location.hash.slice(1));
+render();
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
 }
 </script>
 </body>
